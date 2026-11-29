@@ -51,7 +51,7 @@ The counts below are author-coded. One researcher assigned them. No annotator ha
 
 Evidence coverage among validated terms:
 
-- `origin_source` filled: 12 of 33
+- `origin_source` filled: 32 of 33
 - `usage_example` filled: 0 of 33
 
 | Domain | Validated | Candidates |
