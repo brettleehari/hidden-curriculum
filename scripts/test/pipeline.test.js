@@ -8,9 +8,10 @@ const { parseIssueBody, evaluateSubmission } = require('../lib/issue');
 
 // A fixed fixture, so the tests do not change as the real dataset grows.
 const records = [
-  { term_id: 'SPORTS-001', term: 'punt', cultural_domain: 'American Sports: Football', domain_id: '1' },
-  { term_id: 'BIZ-001', term: 'sunset/sunsetting', cultural_domain: 'Silicon Valley Business', domain_id: '2' },
-  { term_id: 'HOUSE-003', term: 'lint/linter', cultural_domain: 'American Household', domain_id: '6' },
+  { term_id: 'SPORTS-001', term: 'punt', status: 'validated', domain: 'American Sports', domain_id: '1' },
+  { term_id: 'BIZ-001', term: 'sunset/sunsetting', status: 'validated', domain: 'Silicon Valley Business', domain_id: '2' },
+  { term_id: 'HOUSE-003', term: 'lint/linter', status: 'validated', domain: 'American Household', domain_id: '6' },
+  { term_id: 'SPORTS-009', term: 'home run', status: 'candidate', domain: 'American Sports', domain_id: '1', source_image: 'Baseball over-fence hit', software_meaning: 'Major success' },
 ];
 
 const API_BODY = `## New Term Submission
@@ -89,6 +90,17 @@ test('domain lookup accepts subdomains and rejects unknown domains', () => {
   assert.strictEqual(domainFromText('Roads & Traffic'), null);
 });
 
+test('every coded value in the schema is defined in the codebook', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const book = fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'codebook.md'), 'utf-8');
+  const schema = require('../../data/schema.json');
+  for (const [key, rule] of Object.entries(schema.properties)) {
+    assert.ok(book.includes('`' + key + '`'), `codebook is missing column ${key}`);
+    for (const v of rule.enum || []) assert.ok(book.includes('`' + v + '`'), `codebook is missing value ${v} of ${key}`);
+  }
+});
+
 test('master dataset is healthy', () => {
   const { errors } = checkDataset();
   assert.deepStrictEqual(errors, []);
@@ -109,10 +121,14 @@ test('issue-form-format issue parses and passes the gate', () => {
   const fields = parseIssueBody(FORM_BODY);
   assert.strictEqual(fields.term, 'home run');
   assert.strictEqual(fields.where_it_appears, '');
-  assert.strictEqual(fields.affects_all_non_americans, 'yes');
+  assert.strictEqual(fields.layer_1, 'yes');
   const result = evaluateSubmission(fields, records, { login: 'octocat' });
   assert.strictEqual(result.status, 'ready');
   assert.strictEqual(result.record.contributor, 'octocat');
+  // "home run" sits in the backlog as a candidate, so approval promotes it.
+  assert.strictEqual(result.replaces, 'SPORTS-009');
+  assert.strictEqual(result.record.term_id, 'SPORTS-009');
+  assert.strictEqual(result.record.status, 'validated');
 });
 
 test('duplicate terms are caught, including slash variants', () => {

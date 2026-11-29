@@ -19,27 +19,35 @@ The goal is not to judge. It is to make invisible cultural assumptions visible.
 
 - Site: https://brettleehari.github.io/hidden-curriculum/
 - Dataset mirror: https://huggingface.co/datasets/brettleehari/hidden-curriculum
-- Paper: [paper/The_Hidden_Curriculum.pdf](paper/The_Hidden_Curriculum.pdf)
+- Paper: https://brettleehari.github.io/hidden-curriculum/paper/The_Hidden_Curriculum.pdf (source in `paper/`)
 - Author: Hari Prasad Sudharsan
 
 ## One Source of Truth
 
-`data/hidden-curriculum.csv` is the master file. Everything else is derived from it and never edited by hand.
+`data/hidden-curriculum.csv` is the master file. One row per term, validated and in review together. Every other artifact is generated from it. Nothing downstream is edited by hand.
 
 ```
-data/hidden-curriculum.csv        validated terms (the master file)
-data/candidates.csv               review backlog from the paper's Appendix A
-        |
-        |  node scripts/csv-to-json.js
-        v
-site/src/data/terms.json          the table on the site
-site/src/data/stats.json          every number on the site
-huggingface/README.md             the stats block in the dataset card
-        |
-        v
-GitHub Pages site                 deploy-site.yml
-HuggingFace dataset               sync-huggingface.yml
+                    data/hidden-curriculum.csv
+                    (the only file a person edits)
+                               |
+              a change lands on main (approved issue or merged PR)
+                               |
+                   validate.js: the health gate
+                               |
+        +----------------------+----------------------+
+        |                      |                      |
+  csv-to-json.js        sync_huggingface.py     build-paper.js
+        |                      |                      |
+  Story site             HuggingFace dataset     Paper tables,
+  (for people)           (for machines)          appendix, PDF
+  GitHub Pages                                   (published with the site)
 ```
+
+- **For people:** the site tells each term as a six-step story: the picture, what it teaches, the software meaning, what everyone else sees, what stays lost, the bridge.
+- **For machines:** HuggingFace serves the same rows as a typed table. `data/schema.json` lists the columns. `data/codebook.md` defines every coded value.
+- **For the paper:** counts in the prose are tokens and the tables are data blocks in `paper/paper.src.md`. `scripts/build-paper.js` fills them from the master file.
+
+The pipeline is event driven. A push touching `data/` starts the gate, the site build, the mirror sync, and the paper build. A check in `validate.yml` fails any pull request whose derived files are out of step with the master file.
 
 Current counts live in the [dataset card](huggingface/README.md). They regenerate on every change.
 
@@ -85,6 +93,8 @@ A submission failing the gate at approval time is reopened with the reasons. Not
 - `affects_all_non_americans` is yes or no
 - Domain is one of the 12, and `domain_id` and the `term_id` prefix agree with it
 - No duplicate IDs, no duplicate terms (slash variants count: lint and lint/linter collide)
+- Every coded value is in the codebook; a confirmed mental model is complete
+- A submission matching a candidate promotes the candidate row instead of adding a second one
 - No spreadsheet formula characters, control characters, or oversized fields
 
 ## Run It Locally
@@ -92,7 +102,10 @@ A submission failing the gate at approval time is reopened with the reasons. Not
 ```bash
 node scripts/validate.js                 # health gate
 node --test scripts/test/pipeline.test.js
-node scripts/csv-to-json.js              # regenerate derived files
+node scripts/validate.js --queue         # the maintainer's review queue
+node scripts/csv-to-json.js              # regenerate site data and the dataset card
+node scripts/build-paper.js              # regenerate the paper from the data
+scripts/build-paper-pdf.sh               # paper PDF (needs pandoc and Chrome)
 cd site && npm ci && npm run dev         # site at localhost:5173
 ```
 
@@ -116,20 +129,18 @@ One-time setup for a new repository: `scripts/setup-repo.sh` creates the labels.
 
 ## Dataset Schema
 
-| Field | Description |
-|-------|-------------|
-| term_id | Unique identifier (e.g., SPORTS-003) |
-| term | The software word |
-| cultural_domain | One of 12 domains, with an optional subdomain after a colon |
-| what_americans_see | The cultural meaning Americans absorb through daily life |
-| what_software_means | Technical definition |
-| where_it_appears | Tools, frameworks, platforms |
-| what_non_americans_read | First literal reading without American context |
-| affects_all_non_americans | yes = cultural barrier (Layer 1). no = linguistic only (Layer 2) |
-| neutral_alternative | A culturally neutral replacement, if one exists |
-| domain_id | Numeric domain code, 1 through 12 |
-| contributor | Who documented the term |
-| source_citation | Research source, "Original research", or "Community contribution" |
+The thesis: an American meets a software term and a picture is already there. The picture teaches the meaning for free. Everyone else memorizes. The schema stores both sides.
+
+| Group | Columns |
+|---|---|
+| Identity | term_id, term, status, domain, subdomain, domain_id, term_type |
+| Mental model | source_image, image_teaches, software_meaning, outsider_reading, outsider_reading_type, lost_connotation, acquired_through, insider_transparency, bridge_note, neutral_alternative, mental_model_status |
+| Evidence | origin_confidence, origin_source, where_it_appears, usage_example |
+| Inclusion criteria | is_metaphor, is_american_specific, in_active_use |
+| Classification and measurement | layer_1, n_annotators, guess_rate_us, guess_rate_non_us, intuition_gap |
+| Review trail | reject_reason, notes, contributor, source_citation, reviewed_by, reviewed_on |
+
+Full definitions with examples: [data/codebook.md](data/codebook.md). The measured columns are computed from `data/annotations.csv` and stay empty until annotation runs.
 
 ### Domains
 

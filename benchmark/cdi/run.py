@@ -38,13 +38,15 @@ def load_terms(limit=None):
     rows = []
     with open(TERMS, newline="") as f:
         for r in csv.DictReader(f):
+            if r["status"] != "validated":
+                continue
             rows.append({
                 "id": r["term_id"],
                 "term": r["term"],
-                "domain": r["cultural_domain"],
-                "cultural_source": r["what_americans_see"],
-                "non_american_reading": r["what_non_americans_read"],
-                "layer_1_cultural": r["affects_all_non_americans"] == "yes",
+                "domain": r["domain"],
+                "cultural_source": r["source_image"],
+                "non_american_reading": r["outsider_reading"],
+                "layer_1_cultural": r["layer_1"] == "yes",
             })
     if limit:
         rows = rows[:limit]

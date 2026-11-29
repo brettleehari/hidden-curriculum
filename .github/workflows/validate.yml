@@ -5,7 +5,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ['data/**', 'scripts/**', '.github/workflows/**']
+    paths: ['data/**', 'scripts/**', 'paper/**', 'site/src/data/**', 'huggingface/**', '.github/workflows/**']
   workflow_call:
   workflow_dispatch:
 
@@ -24,3 +24,9 @@ jobs:
         run: node scripts/validate.js
       - name: Test the pipeline scripts
         run: node --test scripts/test/pipeline.test.js
+      - name: Derived files match the master CSV
+        run: |
+          node scripts/csv-to-json.js
+          node scripts/build-paper.js
+          git diff --exit-code -- site/src/data huggingface/README.md paper/ \
+            || (echo "Derived files are stale. Run: node scripts/csv-to-json.js && node scripts/build-paper.js" && exit 1)

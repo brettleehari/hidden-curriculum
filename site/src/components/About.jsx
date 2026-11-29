@@ -1,4 +1,5 @@
 import { ArrowRight, Database, ExternalLink } from 'lucide-react';
+import { PAPER_URL } from '../config';
 
 export default function About() {
   return (
@@ -12,7 +13,7 @@ export default function About() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
-            <a href="https://github.com/brettleehari/hidden-curriculum/blob/main/paper/The_Hidden_Curriculum.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-blue-700 hover:text-blue-900 font-semibold transition">
+            <a href={PAPER_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-blue-700 hover:text-blue-900 font-semibold transition">
               <ArrowRight className="mr-2 w-4 h-4" /> Read the Paper
             </a>
             <a href="https://huggingface.co/datasets/brettleehari/hidden-curriculum" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-blue-700 hover:text-blue-900 font-semibold transition">

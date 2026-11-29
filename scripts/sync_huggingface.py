@@ -1,4 +1,4 @@
-"""Push the master CSV, the candidate backlog and the dataset card to HuggingFace.
+"""Push the master CSV, the schema, the codebook and the dataset card to HuggingFace.
 
 The GitHub repo is the source of truth. This script overwrites the mirror.
 Usage: HF_TOKEN=hf_xxx python3 scripts/sync_huggingface.py
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPO_ID = os.environ.get("HF_REPO", "brettleehari/hidden-curriculum")
 FILES = {
     "data/hidden-curriculum.csv": "hidden-curriculum.csv",
-    "data/candidates.csv": "candidates.csv",
+    "data/codebook.md": "codebook.md",
     "data/schema.json": "schema.json",
     "huggingface/README.md": "README.md",
 }
@@ -34,4 +34,8 @@ for src, dest in FILES.items():
         commit_message=f"Sync {dest} from GitHub ({sha})",
     )
     print(f"Uploaded {dest}")
+# The candidate backlog now lives in the main table. Remove the old file.
+if api.file_exists(REPO_ID, "candidates.csv", repo_type="dataset"):
+    api.delete_file("candidates.csv", repo_id=REPO_ID, repo_type="dataset",
+                    commit_message="Remove candidates.csv: merged into the main table")
 print(f"Synced to https://huggingface.co/datasets/{REPO_ID}")

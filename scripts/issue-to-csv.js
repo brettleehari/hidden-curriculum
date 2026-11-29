@@ -13,9 +13,7 @@
 // markdown report goes to the file named by --report (default: stdout).
 
 const fs = require('fs');
-const {
-  CSV_PATH, CANDIDATES_PATH, COLUMNS, CANDIDATE_COLUMNS, readTable, writeTable, termKeys, checkDataset,
-} = require('./lib/dataset');
+const { CSV_PATH, COLUMNS, readTable, writeTable, checkDataset, plain } = require('./lib/dataset');
 const { parseIssueBody, evaluateSubmission, reportMarkdown } = require('./lib/issue');
 
 const args = process.argv.slice(2);
@@ -48,16 +46,15 @@ const result = evaluateSubmission(fields, records, { login: issue.user && issue.
 let report = reportMarkdown(result);
 
 if (!checkOnly && result.status === 'ready') {
-  const clean = Object.fromEntries(COLUMNS.map((c) => [c, result.record[c]]));
-  writeTable(CSV_PATH, COLUMNS, [...records.map((r) => Object.fromEntries(COLUMNS.map((c) => [c, r[c]]))), clean]);
-
-  // A promoted term leaves the candidate backlog.
-  if (fs.existsSync(CANDIDATES_PATH)) {
-    const keys = termKeys(clean.term);
-    const cands = readTable(CANDIDATES_PATH).records;
-    const kept = cands.filter((c) => !termKeys(c.term).some((k) => keys.includes(k)));
-    if (kept.length !== cands.length) writeTable(CANDIDATES_PATH, CANDIDATE_COLUMNS, kept);
+  const clean = plain(result.record);
+  const rows = records.map(plain);
+  if (result.replaces) {
+    // Promote the candidate row in place.
+    rows[rows.findIndex((r) => r.term_id === result.replaces)] = clean;
+  } else {
+    rows.push(clean);
   }
+  writeTable(CSV_PATH, COLUMNS, rows);
 
   // The whole dataset must still be healthy after the append.
   const health = checkDataset();

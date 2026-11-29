@@ -1,4 +1,5 @@
 import { ArrowRight, Database, ExternalLink } from 'lucide-react';
+import { PAPER_URL } from '../config';
 
 export default function Footer() {
   return (
@@ -13,7 +14,7 @@ export default function Footer() {
             <h3 className="font-bold text-lg mb-4">Resources</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href="https://github.com/brettleehari/hidden-curriculum/blob/main/paper/The_Hidden_Curriculum.pdf" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:text-amber-300 transition flex items-center gap-2">
+                <a href={PAPER_URL} target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:text-amber-300 transition flex items-center gap-2">
                   <ArrowRight className="w-4 h-4" /> Read the Paper
                 </a>
               </li>

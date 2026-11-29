@@ -1,5 +1,12 @@
 # Hidden Curriculum - Project Specification
 
+> **Current state (2026-11-29). Read this first.** The project is live and has moved past parts of this specification. Where this file and the code disagree, the code and `README.md` are right.
+> - Schema v2 replaces the 12-column schema below. See `data/schema.json` and `data/codebook.md`. One table holds validated and candidate terms, with a mental-model block per term.
+> - `data/hidden-curriculum.csv` is the single source of truth. The story site, the HuggingFace mirror, and the paper tables are generated from it. Do not hand-edit derived files.
+> - The site shows stories (`Stories.jsx`, `StoryDetail.jsx`), not the 8-column table. Numbers on the site come from `stats.json`, never from hard-coded text such as "290+".
+> - The contribute form opens a prefilled GitHub issue. The Vercel function is optional and not deployed.
+
+
 ## What This Project Is
 
 A community-driven dataset and web application documenting American cultural metaphors embedded in software engineering terminology. The research paper establishes the thesis. This codebase brings it to life as a living, growing dataset with a contributor pipeline that flows from a web form to GitHub to HuggingFace.

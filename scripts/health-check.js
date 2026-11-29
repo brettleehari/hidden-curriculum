@@ -29,7 +29,7 @@ async function main() {
   }
 
   console.log('### Dataset health check');
-  console.log(`\nValidated terms: ${stats.total}. Layer 1: ${stats.layer1Pct}%.`);
+  console.log(`\nValidated terms: ${stats.validated}. Candidates: ${stats.candidates}. Layer 1 among validated: ${stats.layer1Pct}%.`);
   if (stats.emptyDomains.length) console.log(`\nDomains with no validated terms: ${stats.emptyDomains.join(', ')}.`);
   if (problems.length) {
     console.log('\n**Problems**');

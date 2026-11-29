@@ -1,25 +1,31 @@
 // Shared dataset logic. Every script and workflow reads and checks the
 // master CSV through this file, so the rules live in one place.
+// Column names, coded values and required fields come from data/schema.json.
 
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const CSV_PATH = path.join(ROOT, 'data', 'hidden-curriculum.csv');
-const CANDIDATES_PATH = path.join(ROOT, 'data', 'candidates.csv');
+const ANNOTATIONS_PATH = path.join(ROOT, 'data', 'annotations.csv');
 const SCHEMA_PATH = path.join(ROOT, 'data', 'schema.json');
 
-const COLUMNS = [
-  'term_id', 'term', 'cultural_domain', 'what_americans_see',
-  'what_software_means', 'where_it_appears', 'what_non_americans_read',
-  'affects_all_non_americans', 'neutral_alternative', 'domain_id',
-  'contributor', 'source_citation',
+function loadSchema() {
+  return JSON.parse(fs.readFileSync(SCHEMA_PATH, 'utf-8'));
+}
+
+const SCHEMA = loadSchema();
+const COLUMNS = SCHEMA['x-columns'];
+const MENTAL_MODEL = SCHEMA['x-mental-model-block'];
+const MEASURED = SCHEMA['x-measured'];
+
+const ANNOTATION_COLUMNS = [
+  'term_id', 'annotator_id', 'country_raised', 'first_language', 'years_in_us',
+  'guessed_meaning', 'guessed_correctly', 'annotated_on',
 ];
 
-const CANDIDATE_COLUMNS = ['term', 'cultural_domain', 'american_origin', 'technical_meaning', 'domain_id'];
-
 // The 12 canonical domains. `match` lists the lowercase prefixes a
-// cultural_domain value is allowed to start with.
+// domain value is allowed to start with when it arrives from a form.
 const DOMAINS = [
   { id: 1, prefix: 'SPORTS', name: 'American Sports', match: ['american sports'] },
   { id: 2, prefix: 'BIZ', name: 'Silicon Valley Business', match: ['silicon valley business'] },
@@ -108,60 +114,86 @@ function termKeys(term) {
     .filter(Boolean);
 }
 
-function loadSchema() {
-  return JSON.parse(fs.readFileSync(SCHEMA_PATH, 'utf-8'));
-}
-
 // Checks one record against data/schema.json plus the domain rules.
 // Returns { errors, warnings }. `requireId` is false for a submission
 // with no term_id yet.
-function checkRecord(rec, schema, { requireId = true } = {}) {
+function checkRecord(rec, schema = SCHEMA, { requireId = true } = {}) {
   const errors = [];
   const warnings = [];
   const props = schema.properties;
+  const status = rec.status;
 
-  for (const key of schema.required) {
-    if (key === 'where_it_appears') continue; // optional in the form; warned below
+  if (!props.status.enum.includes(status)) {
+    errors.push(`status is "${status}", expected one of: ${props.status.enum.join(', ')}`);
+  }
+  const required = (schema['x-required-by-status'][status] || ['term', 'domain'])
+    .filter((k) => requireId || (k !== 'term_id' && k !== 'domain_id'));
+  for (const key of required) {
     if (!rec[key]) errors.push(`${key} is empty`);
   }
+
   for (const [key, rule] of Object.entries(props)) {
     const value = rec[key];
     if (!value) continue;
-    if (rule.minLength && value.length < rule.minLength) {
+    // Minimum detail applies to validated rows. Candidates carry short notes.
+    if (rule.minLength && status === 'validated' && value.length < rule.minLength) {
       errors.push(`${key} is too short (${value.length} characters, minimum ${rule.minLength})`);
     }
-    if (rule.enum && !rule.enum.includes(value)) {
-      errors.push(`${key} is "${value}", expected one of: ${rule.enum.join(', ')}`);
+    if (rule.enum) {
+      const values = rule['x-multi'] ? value.split(';').map((v) => v.trim()).filter(Boolean) : [value];
+      for (const v of values) {
+        if (!rule.enum.includes(v)) errors.push(`${key} has "${v}", expected: ${rule.enum.join(', ')}`);
+      }
     }
     if (rule.pattern && !new RegExp(rule.pattern).test(value)) {
       errors.push(`${key} "${value}" does not match ${rule.pattern}`);
     }
+    if ((rule.type === 'number' || rule.type === 'integer') && key !== 'domain_id') {
+      const n = Number(value);
+      if (Number.isNaN(n) || (rule.type === 'integer' && !Number.isInteger(n))
+        || (rule.minimum !== undefined && n < rule.minimum) || (rule.maximum !== undefined && n > rule.maximum)) {
+        errors.push(`${key} "${value}" is not a valid ${rule.type} in range`);
+      }
+    }
   }
 
-  const domain = domainFromText(rec.cultural_domain);
-  if (rec.cultural_domain && !domain) {
-    errors.push(`cultural_domain "${rec.cultural_domain}" is not one of the 12 domains`);
+  const domain = DOMAINS.find((d) => d.name === rec.domain) || null;
+  if (rec.domain && !domain) {
+    errors.push(`domain "${rec.domain}" is not one of the 12 domains`);
   }
   if (requireId) {
-    if (!rec.term_id) errors.push('term_id is empty');
     const id = Number(rec.domain_id);
     if (!Number.isInteger(id) || id < 1 || id > 12) {
       errors.push(`domain_id "${rec.domain_id}" is not an integer from 1 to 12`);
     } else if (domain && domain.id !== id) {
-      errors.push(`domain_id ${id} does not match cultural_domain "${rec.cultural_domain}" (expected ${domain.id})`);
+      errors.push(`domain_id ${id} does not match domain "${rec.domain}" (expected ${domain.id})`);
     }
     if (domain && rec.term_id && !rec.term_id.startsWith(`${domain.prefix}-`)) {
       errors.push(`term_id ${rec.term_id} does not carry the ${domain.prefix}- prefix of its domain`);
     }
+  }
+
+  // A confirmed mental model must be complete.
+  if (rec.mental_model_status === 'confirmed') {
+    for (const key of schema['x-mental-model-block']) {
+      if (!rec[key]) errors.push(`mental_model_status is confirmed but ${key} is empty`);
+    }
+  }
+  if (rec.mental_model_status && !rec.image_teaches) {
+    errors.push('mental_model_status is set but image_teaches is empty');
+  }
+
+  if (status === 'validated') {
+    if (!rec.mental_model_status) warnings.push('mental model block not drafted');
+    for (const key of ['is_metaphor', 'is_american_specific', 'in_active_use']) {
+      if (rec[key] === 'no') warnings.push(`validated, but ${key} is "no". Review against the inclusion criteria`);
+    }
+    if (rec.origin_confidence === 'disputed') warnings.push('origin is disputed');
+    if (!rec.where_it_appears) warnings.push('where_it_appears is empty');
     if (!rec.contributor) warnings.push('contributor is empty');
-    if (!rec.source_citation) warnings.push('source_citation is empty');
   }
-  if (!rec.where_it_appears) warnings.push('where_it_appears is empty');
-  if (!rec.neutral_alternative) warnings.push('neutral_alternative is empty');
-  for (const key of ['what_americans_see', 'what_software_means', 'what_non_americans_read']) {
-    if (rec[key] && /\bhttps?:\/\//i.test(rec[key])) warnings.push(`${key} contains a URL`);
-  }
-  for (const key of COLUMNS) {
+
+  for (const key of schema['x-columns']) {
     const value = rec[key] || '';
     // A cell starting with = + or @ runs as a formula when someone opens the CSV in a spreadsheet.
     if (/^[=+@]/.test(value)) errors.push(`${key} starts with "${value[0]}", a spreadsheet formula character`);
@@ -173,13 +205,12 @@ function checkRecord(rec, schema, { requireId = true } = {}) {
 
 // Full health check of the master CSV.
 function checkDataset() {
-  const schema = loadSchema();
   const { header, records } = readTable(CSV_PATH);
   const errors = [];
   const warnings = [];
 
   if (header.join(',') !== COLUMNS.join(',')) {
-    errors.push(`header mismatch. Expected: ${COLUMNS.join(',')}`);
+    errors.push('header mismatch. Expected the x-columns list in data/schema.json');
   }
   const seenIds = new Map();
   const seenTerms = new Map();
@@ -188,7 +219,7 @@ function checkDataset() {
     if (rec._cells !== COLUMNS.length) {
       errors.push(`${where}: ${rec._cells} columns, expected ${COLUMNS.length}`);
     }
-    const res = checkRecord(rec, schema);
+    const res = checkRecord(rec);
     res.errors.forEach((e) => errors.push(`${where}: ${e}`));
     res.warnings.forEach((w) => warnings.push(`${where}: ${w}`));
 
@@ -204,21 +235,51 @@ function checkDataset() {
     }
   }
 
-  const stats = datasetStats(records);
-  return { errors, warnings, records, stats };
+  // Measured columns come from annotations, never from a hand edit.
+  if (!fs.existsSync(ANNOTATIONS_PATH) || readTable(ANNOTATIONS_PATH).records.length === 0) {
+    for (const rec of records) {
+      if (MEASURED.some((k) => rec[k])) {
+        errors.push(`line ${rec._line} (${rec.term_id}): measured columns are filled but data/annotations.csv has no rows`);
+      }
+    }
+  }
+
+  return { errors, warnings, records, stats: datasetStats(records) };
+}
+
+function countBy(records, key, multi = false) {
+  const out = {};
+  for (const r of records) {
+    const values = multi ? String(r[key] || '').split(';').map((v) => v.trim()).filter(Boolean) : [r[key]];
+    for (const v of values) if (v) out[v] = (out[v] || 0) + 1;
+  }
+  return out;
 }
 
 function datasetStats(records) {
-  const layer1 = records.filter((r) => r.affects_all_non_americans === 'yes').length;
+  const validated = records.filter((r) => r.status === 'validated');
+  const candidates = records.filter((r) => r.status === 'candidate');
+  const layer1 = validated.filter((r) => r.layer_1 === 'yes').length;
   const byDomain = DOMAINS.map((d) => ({
     id: d.id,
     name: d.name,
-    count: records.filter((r) => Number(r.domain_id) === d.id).length,
+    count: validated.filter((r) => Number(r.domain_id) === d.id).length,
+    candidates: candidates.filter((r) => Number(r.domain_id) === d.id).length,
   }));
   return {
     total: records.length,
+    validated: validated.length,
+    candidates: candidates.length,
+    rejected: records.filter((r) => r.status === 'rejected').length,
     layer1,
-    layer1Pct: records.length ? Math.round((layer1 / records.length) * 100) : 0,
+    layer1Pct: validated.length ? Math.round((layer1 / validated.length) * 100) : 0,
+    mentalModel: countBy(validated, 'mental_model_status'),
+    transparency: countBy(validated, 'insider_transparency'),
+    outsiderReading: countBy(validated, 'outsider_reading_type'),
+    acquiredThrough: countBy(validated, 'acquired_through', true),
+    // Terms whose picture comes from childhood, the household, or sport.
+    earlyAcquired: validated.filter((r) => /\b(childhood|household|sport)\b/.test(r.acquired_through || '')).length,
+    annotated: records.filter((r) => Number(r.n_annotators) > 0).length,
     byDomain,
     emptyDomains: byDomain.filter((d) => d.count === 0).map((d) => d.name),
   };
@@ -238,8 +299,13 @@ function nextTermId(domain, records) {
   return `${domain.prefix}-${String(max + 1).padStart(3, '0')}`;
 }
 
+function plain(rec) {
+  return Object.fromEntries(COLUMNS.map((c) => [c, rec[c] === undefined ? '' : rec[c]]));
+}
+
 module.exports = {
-  ROOT, CSV_PATH, CANDIDATES_PATH, SCHEMA_PATH, COLUMNS, CANDIDATE_COLUMNS, DOMAINS,
+  ROOT, CSV_PATH, ANNOTATIONS_PATH, SCHEMA_PATH, SCHEMA, COLUMNS, MENTAL_MODEL, MEASURED,
+  ANNOTATION_COLUMNS, DOMAINS,
   domainFromText, parseCSV, escapeCSV, readTable, writeTable, termKeys,
-  loadSchema, checkRecord, checkDataset, datasetStats, findDuplicate, nextTermId,
+  loadSchema, checkRecord, checkDataset, datasetStats, findDuplicate, nextTermId, plain,
 };

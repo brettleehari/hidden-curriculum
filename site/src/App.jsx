@@ -1,5 +1,5 @@
 import Hero from './components/Hero';
-import TermsTable from './components/TermsTable';
+import Stories from './components/Stories';
 import RepoStats from './components/RepoStats';
 import ContributeForm from './components/ContributeForm';
 import About from './components/About';
@@ -9,7 +9,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white">
       <Hero />
-      <TermsTable />
+      <Stories />
       <RepoStats />
       <ContributeForm />
       <About />

@@ -22,6 +22,7 @@ const initialFormData = {
   term: '',
   cultural_domain: 'American Sports',
   what_americans_see: '',
+  image_teaches: '',
   what_software_means: '',
   where_it_appears: '',
   what_non_americans_read: '',
@@ -150,6 +151,20 @@ export default function ContributeForm() {
               required
               placeholder="What does this word mean in American daily life?"
               rows="3"
+              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-slate-900 mb-2">
+              What the Image Teaches <span className="text-slate-500 font-normal">(optional)</span>
+            </label>
+            <textarea
+              name="image_teaches"
+              value={formData.image_teaches}
+              onChange={handleChange}
+              rows={2}
+              placeholder="What does the picture let an American infer for free? e.g., Contained; safe; mess stays inside; play freely"
               className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
             />
           </div>

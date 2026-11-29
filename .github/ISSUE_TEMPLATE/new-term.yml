@@ -40,6 +40,12 @@ body:
     validations:
       required: true
   - type: textarea
+    id: image_teaches
+    attributes:
+      label: What the Image Teaches (optional)
+      description: What does the American picture let someone infer for free? Short phrases, separated by semicolons.
+      placeholder: "e.g., Contained; safe; mess stays inside; play freely"
+  - type: textarea
     id: what_software_means
     attributes:
       label: What Software Means

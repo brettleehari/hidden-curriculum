@@ -6,3 +6,5 @@ __pycache__/
 .DS_Store
 .claude/
 benchmark/results/mock-*.csv
+site/public/paper/
+paper/*.pdf

@@ -3,19 +3,18 @@
 //   1. The API format written by api/submit-term.js:  **Term:** playbook
 //   2. The issue form format written by GitHub:       ### Term\n\nplaybook
 
-const {
-  loadSchema, checkRecord, findDuplicate, nextTermId, domainFromText,
-} = require('./dataset');
+const { checkRecord, findDuplicate, nextTermId, domainFromText, plain } = require('./dataset');
 
 // field key -> labels used across the two formats
 const FIELD_LABELS = {
   term: ['Term'],
-  cultural_domain: ['Cultural Domain'],
-  what_americans_see: ['What Americans See'],
-  what_software_means: ['What Software Means'],
+  domain: ['Cultural Domain'],
+  source_image: ['What Americans See'],
+  image_teaches: ['What the Image Teaches (optional)', 'What the Image Teaches'],
+  software_meaning: ['What Software Means'],
   where_it_appears: ['Where It Appears'],
-  what_non_americans_read: ['What Non-Americans Read'],
-  affects_all_non_americans: ['Affects All Non-Americans?', 'Affects All Non-Americans'],
+  outsider_reading: ['What Non-Americans Read'],
+  layer_1: ['Affects All Non-Americans?', 'Affects All Non-Americans'],
   neutral_alternative: ['Neutral Alternative'],
   contributor: ['Contributor', 'Your Name (optional)', 'Your Name'],
   country: ['Your Country (optional)', 'Your Country'],
@@ -67,56 +66,71 @@ function parseIssueBody(body) {
   }
   if (/^anonymous$/i.test(fields.contributor)) fields.contributor = '';
 
-  const a = fields.affects_all_non_americans.toLowerCase();
-  fields.affects_all_non_americans = a.startsWith('yes') ? 'yes' : a.startsWith('no') ? 'no' : a;
+  const a = fields.layer_1.toLowerCase();
+  fields.layer_1 = a.startsWith('yes') ? 'yes' : a.startsWith('no') ? 'no' : a;
   return fields;
 }
 
 // Judges a submission against the schema and the current dataset.
 // status: 'ready' | 'needs-changes' | 'duplicate'
+// A submission matching a candidate row promotes that row instead of
+// counting as a duplicate. `replaces` then names the row to overwrite.
 function evaluateSubmission(fields, records, { login = '' } = {}) {
-  const schema = loadSchema();
-  const record = {
-    term_id: '',
-    term: fields.term,
-    cultural_domain: fields.cultural_domain,
-    what_americans_see: fields.what_americans_see,
-    what_software_means: fields.what_software_means,
+  const domain = domainFromText(fields.domain);
+  const existing = fields.term ? findDuplicate(fields.term, records) : null;
+  const promoting = existing && existing.status === 'candidate' ? existing : null;
+
+  const record = plain({
+    ...(promoting ? plain(promoting) : {}),
+    term: promoting ? promoting.term : fields.term,
+    status: 'validated',
+    domain: domain ? domain.name : fields.domain,
+    subdomain: domain && fields.domain.includes(':') ? fields.domain.split(':').slice(1).join(':').trim() : '',
+    source_image: fields.source_image,
+    image_teaches: fields.image_teaches,
+    software_meaning: fields.software_meaning,
+    outsider_reading: fields.outsider_reading,
     where_it_appears: fields.where_it_appears,
-    what_non_americans_read: fields.what_non_americans_read,
-    affects_all_non_americans: fields.affects_all_non_americans,
     neutral_alternative: fields.neutral_alternative,
-    domain_id: '',
+    mental_model_status: fields.image_teaches ? 'draft' : '',
+    layer_1: fields.layer_1,
     contributor: fields.contributor || login || 'Community contributor',
     source_citation: 'Community contribution',
-  };
+  });
+  record.term_id = '';
+  record.domain_id = '';
 
-  const { errors, warnings } = checkRecord(record, schema, { requireId: false });
-  const domain = domainFromText(record.cultural_domain);
-  if (/^other\b/i.test(record.cultural_domain)) {
-    errors.length = 0;
-    const rest = checkRecord({ ...record, cultural_domain: 'American Slang' }, schema, { requireId: false });
-    errors.push(...rest.errors, 'cultural_domain is "Other". A maintainer must assign one of the 12 domains before approval');
+  const { errors, warnings } = checkRecord(record, undefined, { requireId: false });
+  if (/^other\b/i.test(fields.domain)) {
+    const i = errors.findIndex((e) => e.startsWith('domain "'));
+    if (i !== -1) errors.splice(i, 1);
+    errors.push('domain is "Other". A maintainer must assign one of the 12 domains before approval');
   }
 
-  const duplicate = record.term ? findDuplicate(record.term, records) : null;
-  if (duplicate) {
-    return { status: 'duplicate', record, errors, warnings, duplicate };
+  if (existing && !promoting) {
+    return { status: 'duplicate', record, errors, warnings, duplicate: existing, replaces: null };
   }
-  if (errors.length) return { status: 'needs-changes', record, errors, warnings, duplicate: null };
+  if (errors.length) return { status: 'needs-changes', record, errors, warnings, duplicate: null, replaces: null };
 
   record.domain_id = String(domain.id);
-  record.term_id = nextTermId(domain, records);
-  return { status: 'ready', record, errors, warnings, duplicate: null };
+  // A promoted candidate keeps its ID unless the domain changed.
+  const keepId = promoting && promoting.term_id.startsWith(`${domain.prefix}-`);
+  record.term_id = keepId ? promoting.term_id : nextTermId(domain, records);
+  return {
+    status: 'ready', record, errors, warnings, duplicate: null,
+    replaces: promoting ? promoting.term_id : null,
+  };
 }
 
 function reportMarkdown(result) {
   const lines = ['<!-- hidden-curriculum-triage -->', '### Automated review'];
   if (result.status === 'ready') {
     lines.push('', 'All required checks pass. This submission is ready for a maintainer to review.');
-    lines.push('', `Proposed ID: \`${result.record.term_id}\``);
+    lines.push('', result.replaces
+      ? `This term is already in the candidate backlog as \`${result.replaces}\`. Approval promotes it to validated as \`${result.record.term_id}\`.`
+      : `Proposed ID: \`${result.record.term_id}\``);
   } else if (result.status === 'duplicate') {
-    lines.push('', `The dataset already holds this term as \`${result.duplicate.term_id}\` (${result.duplicate.term}).`);
+    lines.push('', `The dataset already holds this term as \`${result.duplicate.term_id}\` (${result.duplicate.term}, ${result.duplicate.status}).`);
     lines.push('', 'If your entry adds a different cultural origin or a correction, say so in a comment. A maintainer will decide.');
   } else {
     lines.push('', 'This submission needs changes before review. Edit the issue and the checks run again.');

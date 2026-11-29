@@ -49,9 +49,10 @@ jobs:
           TERM_ID: ${{ steps.gate.outputs.term_id }}
         run: |
           node scripts/csv-to-json.js
+          node scripts/build-paper.js
           git config user.name "brettleehari"
           git config user.email "26477254+brettleehari@users.noreply.github.com"
-          git add data/ site/src/data/ huggingface/README.md
+          git add data/ site/src/data/ huggingface/README.md paper/
           git commit -m "Add term $TERM_ID from issue #$ISSUE"
           git push
           gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file report.md

@@ -2,7 +2,7 @@ name: Deploy Site
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'data/**', 'scripts/**']
+    paths: ['site/**', 'data/**', 'scripts/**', 'paper/**']
   workflow_call:
   workflow_dispatch:
 
@@ -24,8 +24,14 @@ jobs:
           node-version: 20
       - name: Health gate
         run: node scripts/validate.js
-      - name: Generate site data from the master CSV
-        run: node scripts/csv-to-json.js
+      - name: Generate site data and the paper from the master CSV
+        run: |
+          node scripts/csv-to-json.js
+          node scripts/build-paper.js
+      - name: Build the paper PDF
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pandoc
+          scripts/build-paper-pdf.sh site/public/paper
       - name: Install and build
         run: cd site && npm ci && npm run build
       - uses: actions/upload-pages-artifact@v5

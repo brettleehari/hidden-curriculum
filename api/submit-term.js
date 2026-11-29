@@ -30,6 +30,7 @@ module.exports = async function handler(req, res) {
     term,
     cultural_domain,
     what_americans_see,
+    image_teaches,
     what_software_means,
     where_it_appears,
     what_non_americans_read,
@@ -60,6 +61,7 @@ module.exports = async function handler(req, res) {
 **Term:** ${term}
 **Cultural Domain:** ${cultural_domain}
 **What Americans See:** ${what_americans_see}
+**What the Image Teaches:** ${image_teaches || 'N/A'}
 **What Software Means:** ${what_software_means}
 **Where It Appears:** ${where_it_appears || 'Not specified'}
 **What Non-Americans Read:** ${what_non_americans_read}

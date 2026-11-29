@@ -9,6 +9,7 @@ export function buildIssueUrl(formData) {
     term: formData.term,
     domain: formData.cultural_domain,
     what_americans_see: formData.what_americans_see,
+    image_teaches: formData.image_teaches,
     what_software_means: formData.what_software_means,
     where_it_appears: formData.where_it_appears,
     what_non_americans_read: formData.what_non_americans_read,

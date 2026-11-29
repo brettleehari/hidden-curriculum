@@ -3,7 +3,8 @@ export const OWNER = 'brettleehari';
 export const REPO = 'hidden-curriculum';
 export const REPO_URL = `https://github.com/${OWNER}/${REPO}`;
 export const DATASET_URL = `https://huggingface.co/datasets/${OWNER}/${REPO}`;
-export const PAPER_URL = `${REPO_URL}/blob/main/paper/The_Hidden_Curriculum.pdf`;
+// The paper PDF is built from the master CSV and published with the site.
+export const PAPER_URL = `${import.meta.env.BASE_URL}paper/The_Hidden_Curriculum.pdf`;
 
 // Optional serverless endpoint (api/submit-term.js). When unset, the form
 // hands the contributor to a prefilled GitHub issue instead.

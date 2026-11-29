@@ -1,60 +1,35 @@
 // Health gate for the dataset. Every workflow runs this before it builds,
 // publishes, or commits. Exit code 1 means the data is not fit to ship.
 //
-// Usage: node scripts/validate.js [--strict] [--json]
+// Usage: node scripts/validate.js [--strict] [--json] [--queue]
 //   --strict  treat warnings as errors
 //   --json    print the report as JSON
+//   --queue   list every warning (the maintainer's review queue)
 
-const fs = require('fs');
-const {
-  CANDIDATES_PATH, CANDIDATE_COLUMNS, checkDataset, readTable, termKeys, domainFromText,
-} = require('./lib/dataset');
+const { checkDataset } = require('./lib/dataset');
 
 const strict = process.argv.includes('--strict');
 const asJson = process.argv.includes('--json');
+const showQueue = process.argv.includes('--queue');
 
 const report = checkDataset();
-
-// The candidate backlog gets a lighter check: shape, domain, duplicates.
-const candidates = { total: 0, alreadyValidated: [] };
-if (fs.existsSync(CANDIDATES_PATH)) {
-  const { header, records } = readTable(CANDIDATES_PATH);
-  candidates.total = records.length;
-  if (header.join(',') !== CANDIDATE_COLUMNS.join(',')) {
-    report.errors.push(`candidates.csv header mismatch. Expected: ${CANDIDATE_COLUMNS.join(',')}`);
-  }
-  const validated = new Set(report.records.flatMap((r) => termKeys(r.term)));
-  const seen = new Map();
-  for (const rec of records) {
-    const where = `candidates.csv line ${rec._line} (${rec.term || '?'})`;
-    if (!rec.term) report.errors.push(`${where}: term is empty`);
-    const domain = domainFromText(rec.cultural_domain);
-    if (!domain) report.errors.push(`${where}: cultural_domain "${rec.cultural_domain}" is not one of the 12 domains`);
-    else if (Number(rec.domain_id) !== domain.id) report.errors.push(`${where}: domain_id does not match cultural_domain`);
-    const key = `${termKeys(rec.term).join('/')}|${rec.domain_id}`;
-    if (seen.has(key)) report.errors.push(`${where}: duplicates line ${seen.get(key)}`);
-    seen.set(key, rec._line);
-    if (termKeys(rec.term).some((k) => validated.has(k))) candidates.alreadyValidated.push(rec.term);
-  }
-}
-
 const failed = report.errors.length > 0 || (strict && report.warnings.length > 0);
 
 if (asJson) {
   console.log(JSON.stringify({
-    ok: !failed, errors: report.errors, warnings: report.warnings, stats: report.stats, candidates,
+    ok: !failed, errors: report.errors, warnings: report.warnings, stats: report.stats,
   }, null, 2));
 } else {
   const { stats } = report;
-  console.log(`Validated terms: ${stats.total}`);
-  console.log(`Layer 1 (affects all non-Americans): ${stats.layer1} of ${stats.total} (${stats.layer1Pct}%)`);
-  console.log(`Candidate backlog: ${candidates.total} (${candidates.alreadyValidated.length} already validated)`);
-  console.log('Terms per domain:');
-  for (const d of stats.byDomain) console.log(`  ${String(d.id).padStart(2)}  ${d.name.padEnd(28)} ${d.count}`);
-  if (stats.emptyDomains.length) console.log(`Domains with no validated terms: ${stats.emptyDomains.join(', ')}`);
+  console.log(`Terms: ${stats.total} (${stats.validated} validated, ${stats.candidates} candidates, ${stats.rejected} rejected)`);
+  console.log(`Layer 1 among validated: ${stats.layer1} of ${stats.validated} (${stats.layer1Pct}%)`);
+  console.log(`Mental model: ${stats.mentalModel.confirmed || 0} confirmed, ${stats.mentalModel.draft || 0} draft`);
+  console.log(`Terms with annotations: ${stats.annotated}`);
+  console.log('Per domain (validated / candidates):');
+  for (const d of stats.byDomain) console.log(`  ${String(d.id).padStart(2)}  ${d.name.padEnd(28)} ${String(d.count).padStart(3)} / ${d.candidates}`);
   if (report.warnings.length) {
-    console.log(`\n${report.warnings.length} warning(s):`);
-    report.warnings.forEach((w) => console.log(`  warning: ${w}`));
+    console.log(`\n${report.warnings.length} item(s) in the review queue.${showQueue ? '' : ' Run with --queue to list them.'}`);
+    if (showQueue) report.warnings.forEach((w) => console.log(`  review: ${w}`));
   }
   if (report.errors.length) {
     console.log(`\n${report.errors.length} error(s):`);

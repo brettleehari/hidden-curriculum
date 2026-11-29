@@ -1,4 +1,5 @@
 import { ArrowRight, Database, ExternalLink } from 'lucide-react';
+import { PAPER_URL } from '../config';
 import stats from '../data/stats.json';
 
 export default function Hero() {
@@ -12,14 +13,14 @@ export default function Hero() {
         <div className="max-w-6xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">The Hidden Curriculum of Software Engineering</h1>
           <p className="text-xl md:text-2xl text-blue-100 mb-6">
-            {totalTerms} American cultural metaphors validated, {stats.candidateTerms} more in review. {affectsAllPct}% of validated terms create barriers for ALL non-Americans, not only non-English speakers. Help us find more.
+            {totalTerms} American cultural metaphors validated, {stats.candidates} more in review. {affectsAllPct}% of validated terms create barriers for ALL non-Americans, not only non-English speakers. Help us find more.
           </p>
           <div className="bg-blue-800/50 rounded-lg p-6 mb-8">
             <p className="text-base leading-relaxed text-blue-50 mb-4">
               Software engineering terminology borrows from American sports, food, military, car culture, and Silicon Valley slang. These terms feel transparent to Americans. They create learning barriers for every developer raised outside the United States. The barrier is cultural, not linguistic. A British developer does not know American football. An Australian does not connect "grandfathered" to post-Civil War voting laws. This project documents the problem and invites every developer worldwide to help.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="https://github.com/brettleehari/hidden-curriculum/blob/main/paper/The_Hidden_Curriculum.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded font-semibold transition">
+              <a href={PAPER_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded font-semibold transition">
                 Read the Paper
                 <ArrowRight className="ml-2 w-4 h-4" />
               </a>
@@ -52,7 +53,7 @@ export default function Hero() {
               <div className="text-slate-700 font-medium">Affect All Non-Americans</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-blue-950 mb-2">{stats.candidateTerms}</div>
+              <div className="text-4xl font-bold text-blue-950 mb-2">{stats.candidates}</div>
               <div className="text-slate-700 font-medium">Candidates in Review</div>
             </div>
           </div>

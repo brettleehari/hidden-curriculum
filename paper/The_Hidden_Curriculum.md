@@ -12,7 +12,7 @@ Independent Researcher. Chennai, India; Dallas, USA. github.com/brettleehari
 
 Every culture which pioneers a field leaves its metaphors in the vocabulary. Tamil gave English "catamaran." Persian scholarship gave "algorithm." Japanese manufacturing gave "kaizen" and "kanban." American computing gave "punt," "sandbox," "dashboard," "cowboy coding," and hundreds more. This paper documents the American share and asks what happens when nobody marks it as American.
 
-The paper makes four contributions. First, a taxonomy of 289 unique culturally embedded terms across 12 American cultural domains, printed in full in Appendix A. Second, a two-layer barrier model. Layer 1 is cultural and affects every developer raised outside the United States, including native English speakers from the UK, Australia, and South Africa. Layer 2 is linguistic and compounds on top for non-native English speakers. In a 30-term representative sample, 23 terms (77%) sit in Layer 1. Third, an AI amplification argument backed by a six-term pilot: no explanation gave full cultural disclosure, every explanation presented the term as universal, and none acknowledged a non-American reader. Fourth, a research agenda with five study designs.
+The paper makes four contributions. First, a taxonomy of 298 culturally embedded terms across 12 American cultural domains (32 validated, 266 awaiting review), printed in full in Appendix A. Each validated term carries a mental-model record: the picture an American already holds, what the picture teaches for free, and what everyone else sees instead. Second, a two-layer barrier model. Layer 1 is cultural and affects every developer raised outside the United States, including native English speakers from the UK, Australia, and South Africa. Layer 2 is linguistic and compounds on top for non-native English speakers. In a 30-term representative sample, 23 terms (77%) sit in Layer 1. Third, an AI amplification argument backed by a six-term pilot: no explanation gave full cultural disclosure, every explanation presented the term as universal, and none acknowledged a non-American reader. Fourth, a research agenda with five study designs.
 
 The paper is a reference framework. It supplies the taxonomy, the model, and the testable designs. It does not claim proof of causal effects.
 
@@ -34,7 +34,7 @@ Prior work frames this as an English problem. This paper makes a narrower and st
 
 ### 1.1 Contributions
 
-- **C1.** A taxonomy of American cultural metaphors in software engineering and technology business vocabulary: 289 unique terms, 12 domains, full list in Appendix A.
+- **C1.** A taxonomy of American cultural metaphors in software engineering and technology business vocabulary: 298 terms, 12 domains, full list in Appendix A.
 - **C2.** A two-layer cultural and linguistic barrier model, with a first quantification on 30 terms.
 - **C3.** An AI amplification framework: a five-stage feedback loop, plus a pilot measurement of cultural disclosure in AI-mediated explanations.
 - **C4.** A research agenda with five study designs, each stated so other researchers are able to run it.
@@ -50,7 +50,7 @@ This paper is not anti-American. Vocabulary follows whoever does the pioneering 
 | Indian mathematics, via Arabic | zero as a numeral | Mathematics |
 | Japanese manufacturing | kaizen, kanban | Process improvement |
 | Greek | cybernetics, technology | Science, engineering |
-| American English | punt, sandbox, dashboard, cowboy coding | Computing: 289 terms in this paper |
+| American English | punt, sandbox, dashboard, cowboy coding | Computing: 298 terms in this paper |
 
 *Table 1. Every pioneering culture embeds its vocabulary in the field it builds.*
 
@@ -89,7 +89,15 @@ A term enters the taxonomy when it passes three tests.
 
 ### 4.3 Classification schema
 
-Each term carries six fields: Term, Cultural Domain, What Americans See, What Software Means, What Non-Americans Read, and Affects All Non-Americans (yes or no). The last field is the discriminator for the two-layer model. The released dataset adds identifier, domain code, where the term appears, neutral alternative, contributor, and source.
+Each term is one row in the released dataset. The row has five groups of fields.
+
+- **Identity:** term, domain, subdomain, term type, and review status (validated, candidate, or rejected).
+- **The mental model:** the picture an American already has (`source_image`), the inferences the picture gives for free (`image_teaches`), the software meaning, what a reader raised elsewhere pictures (`outsider_reading`) and why it fails (opaque, misleading, or literal), what stays lost after memorizing the definition, how Americans acquire the picture, and a one-line bridge note for outsiders.
+- **Evidence:** confidence in the origin, a source, where the term appears.
+- **Inclusion:** one yes or no answer per criterion in Section 4.2.
+- **Measurement:** the Layer 1 classification, and guess rates for annotators raised inside and outside the United States. The difference between the two rates is the intuition gap. These fields stay empty until the annotation study in Section 14.2 runs.
+
+The mental-model group encodes the central claim directly. The author's estimate of how guessable a term is for an American (`insider_transparency`) is recorded before any measurement, so the measured gap tests a stated prediction. The codebook in the repository defines every coded value.
 
 ### 4.4 Limits of the method
 
@@ -115,32 +123,31 @@ Table 3 in Section 6 classifies 30 representative terms. By the flags in the tab
 
 The group facing both layers, raised outside the United States and working in a second language, is the global majority of software developers.
 
-## 6. The Hidden Curriculum: 289 Terms in 12 Domains
+## 6. The Hidden Curriculum: 298 Terms in 12 Domains
 
 "Hidden curriculum" is an education term for what learners must absorb alongside the stated content. In software engineering, the hidden curriculum is the cultural context inside the terminology.
 
 ### 6.1 Domain statistics
 
-| # | Domain | Entries | Example terms |
-|---|---|---|---|
-| 1 | American Sports | 55 | punt, MVP, ballpark estimate, playbook, slam dunk |
-| 2 | Silicon Valley Business Jargon | 52 | sunset, grandfathered, elevator pitch, moonshot, unicorn |
-| 3 | Military and Cold War | 42 | blast radius, nuke, DMZ, war room, bastion |
-| 4 | American Food Culture | 26 | hamburger menu, toast, cookbook, kitchen sink |
-| 5 | American Car Culture | 24 | dashboard, throttling, cold start, guardrails |
-| 6 | American Household | 22 | lint, bucket, sandbox, circuit breaker |
-| 7 | Wild West and Frontier | 18 | cowboy coding, bug bounty, pets vs cattle |
-| 8 | American Pop Culture | 17 | showstopper, grok, yak shaving |
-| 9 | American Industrial Trades | 14 | smoke test, golden image, bulkhead |
-| 10 | Cybersecurity and Espionage | 11 | honeypot, watering hole, spear phishing |
-| 11 | American Hacker Subculture | 10 | duck typing, monkey patching, cargo cult, kludge |
-| 12 | American Slang and Idioms | 9 | shebang, bang, LGTM, TL;DR |
-| | **Total entries** | **300** | |
-| | **Unique terms** | **289** | 11 terms are listed under two domains |
+| # | Domain | Validated | Candidates | Total | Example terms |
+|---|---|---|---|---|---|
+| 1 | American Sports | 6 | 50 | 56 | sprint, playbook, punt, Hail Mary, home run |
+| 2 | Silicon Valley Business | 3 | 50 | 53 | sunset/sunsetting, grandfathered, elevator pitch, 10x engineer, ASAP |
+| 3 | Military and Cold War | 4 | 39 | 43 | blast radius, nuke, DMZ, foo/bar, abort |
+| 4 | American Food Culture | 3 | 21 | 24 | vanilla, hamburger menu, toast notification, appetite, bite-sized |
+| 5 | American Car Culture | 4 | 20 | 24 | fork, dashboard, throttling, roadmap, accelerator |
+| 6 | American Household | 4 | 18 | 22 | garbage collection, sandbox, lint/linter, circuit breaker, blackout |
+| 7 | Wild West and Frontier | 3 | 16 | 19 | cowboy coding, bug bounty, stakeholder, brownfield, claim |
+| 8 | American Pop Culture | 1 | 12 | 13 | grok, bootcamp, easter egg, ghost, gremlin |
+| 9 | American Industrial Trades | 1 | 13 | 14 | smoke test, architect, blueprint, drill down, forge |
+| 10 | Cybersecurity | 1 | 10 | 11 | honeypot, backdoor, cloak, man in the middle, masquerade |
+| 11 | American Hacker Subculture | 2 | 9 | 11 | duck typing, shebang, flame, geek, hack |
+| 12 | American Slang | 0 | 8 | 8 | bang, FOMO, hash, LGTM, TL;DR |
+| | **Total** | **32** | **266** | **298** | |
 
-*Table 2. Domain statistics. Counts match Appendix A row for row.*
+*Table 2. Domain statistics, generated from the master dataset. Counts match Appendix A row for row.*
 
-Core version-control vocabulary (fork, merge, branch, checkout, commit, HEAD, push, pull, daemon) sits outside the count. Some of these terms have widely shared metaphorical sources and fail the second inclusion criterion. The dataset tracks them as a separate candidate group.
+Each term carries its review status. Validated terms passed the inclusion review. Candidates await it. Some validated terms carry an open flag against an inclusion criterion or a disputed origin; the dataset lists each flag.
 
 ### 6.2 Representative terms with layer classification
 
@@ -186,6 +193,49 @@ Core version-control vocabulary (fork, merge, branch, checkout, commit, HEAD, pu
 **Whole tools are built on one cultural frame.** Chef names its abstractions cookbook, recipe, knife, and kitchen. Homebrew uses tap, formula, cask, cellar, and bottle. Rancher, lasso, and "pets vs cattle" carry ranching into cluster management. A developer learning one of these tools learns the frame or memorizes every noun as an arbitrary label.
 
 **The metaphors encode value systems, not definitions alone.** "Cowboy coding" carries American ambivalence about individualism. "Grandfathered" carries the weight of racial history. "Moonshot" carries Cold War technological triumph. "Nuke the database" reflects a casual relationship with nuclear vocabulary. A non-American developer memorizes the definition and still misses the emotional freight the word carries for Americans.
+
+### 6.4 The mental model, term by term
+
+Table 8 shows the mental-model record for each validated term: what the picture teaches an American for free, the kind of reading an outsider gets, and the author's estimate of how guessable the term is for an American. Terms rated low are jargon for everyone. They do not support the thesis, and the table reports them as such.
+
+| Term | What the picture teaches | Outsider reading | Guessable for an American |
+|---|---|---|---|
+| Hail Mary | Final seconds; low odds; nothing left to lose; one big attempt | Wrong picture | high |
+| home run | The best possible result; scores at once; unmistakable; everyone cheers | Wrong picture | high |
+| playbook | Plans prepared in advance; one play per situation; the whole team knows each play; chosen fast under pressure | Wrong picture | high |
+| punt | A deliberate choice; gives up the current attempt; hands the problem to a later moment; safer than forcing it | Wrong picture | high |
+| slam dunk | Certain to score; no doubt about the outcome; done with force | No picture | high |
+| sprint | Short; intense; fixed finish line; not sustainable for long | Object without meaning | high |
+| elevator pitch | Brief; a captive listener; one chance; over when the doors open | Object without meaning | high |
+| grandfathered | An old arrangement survives a new rule; applies only to those already inside; closed to newcomers | No picture | medium |
+| sunset/sunsetting | A planned ending; gradual, not sudden; announced in advance; final | Object without meaning | medium |
+| blast radius | Damage spreads outward from one point; closer means worse; the size is estimated in advance | Object without meaning | high |
+| DMZ | A buffer strip between two sides; neither side controls it; watched closely from both sides | Object without meaning | medium |
+| foo/bar | Nothing. The joke on FUBAR is lost on most Americans too | No picture | low |
+| nuke | Total destruction; nothing recoverable; one action | Object without meaning | high |
+| hamburger menu | Three stacked layers; a compact shape | No picture | low |
+| toast notification | Pops up on its own; appears when something finishes; needs no action | Wrong picture | medium |
+| vanilla | The default choice; nothing added; the base other flavors build on | Wrong picture | high |
+| dashboard | Everything at a glance; only the key readings; read while doing something else; warnings light up | Object without meaning | high |
+| fork | One path becomes two; each path continues on its own; the split is a choice point | Wrong picture | medium |
+| roadmap | Shows the route and the stops in order; shows direction, not exact arrival times; planned before the trip starts | Object without meaning | high |
+| throttling | A control you open or close; limits flow on purpose; slows without stopping | Wrong picture | medium |
+| circuit breaker | Trips automatically on overload; cuts the connection to prevent damage; stays off until reset; protects the rest of the house | Object without meaning | high |
+| garbage collection | Happens on a schedule without your effort; you put things out and they vanish; someone else does the hauling | Object without meaning | high |
+| lint/linter | Small bits; they build up unnoticed; harmless one by one; cleaned out regularly | No picture | medium |
+| sandbox | Contained; safe; mess stays inside; play freely | Object without meaning | high |
+| bug bounty | A public reward; open to anyone; paid on delivery; the target is named in advance | Wrong picture | high |
+| cowboy coding | Works alone; ignores rules; fast and improvised; skilled but reckless | Wrong picture | high |
+| stakeholder | Someone with something to gain or lose | Object without meaning | low |
+| grok | Nothing, unless you read the novel | No picture | low |
+| smoke test | Quick; crude; done first; a pass means only "safe to continue" | Wrong picture | medium |
+| honeypot | Bait; sweet enough to attract; the visitor is exposed by coming | Object without meaning | high |
+| duck typing | Judge by behavior, not by label; if it acts the part, treat it as the part | No picture | medium |
+| shebang | Little about function. The pun on "the whole shebang" makes the name stick | No picture | low |
+
+*Table 8. Mental-model records for validated terms, generated from the master dataset. 32 of 32 records are drafts awaiting the author's confirmation.*
+
+Three counts summarize the table. 18 of 32 terms rate high: an American guesses the meaning from the picture alone. 13 pictures are acquired through childhood, the household, or sport, years before any programming. 11 terms hand the outsider a wrong picture, not a blank.
 
 ## 7. Case Studies
 
@@ -434,7 +484,7 @@ The taxonomy is released as an open dataset. One master CSV in the GitHub reposi
 ## 15. Limitations
 
 1. **Single annotator.** One researcher built and classified the taxonomy. A researcher with a different background would include and classify differently. My two passes over the 30-term sample disagree on three labels.
-2. **Unreviewed entries.** Appendix A is the full working list. Some entries, such as "coach," "draft," and "bottleneck," are doubtful under the second inclusion criterion and are under review. Eleven terms are cross-listed.
+2. **Unreviewed entries.** Appendix A is the full working list. Some entries, such as "coach," "draft," and "bottleneck," are doubtful under the second inclusion criterion and are under review. Eleven carry a note on a second possible domain.
 3. **Etymology.** Several origins are folk etymologies or disputed. "Stakeholder" predates the American frontier in the sense of holding wagered stakes. "MVP" in product work is an acronym collision with the sports award, not a derivation from it. "Fork" has no settled road origin. The barrier claim depends on what readers picture today, not on first coinage, but each origin field needs a source.
 4. **Non-random sample.** The Layer 1 proportion rests on 30 terms chosen for domain spread.
 5. **Pilot scale.** The disclosure pilot covers six terms, one scorer, and mixed sources.
@@ -447,7 +497,7 @@ These limits fit the paper's position as a reference framework. The contribution
 
 Software engineering vocabulary is not culturally neutral. It grew in a specific place and time and borrowed from the life around it: football fields, highways, kitchens, ranches, Cold War bunkers, and startup offices. The borrowing was natural. Leaving it unmarked is the problem.
 
-This paper contributes four things. A taxonomy of 289 terms in 12 domains, printed in full. A two-layer model in which the cultural layer reaches every developer raised outside the United States and the linguistic layer compounds for those working in a second language. A feedback loop explaining how AI turns a learnable barrier into an invisible one, with a first measurement. And five study designs open to anyone with a participant pool.
+This paper contributes four things. A taxonomy of 298 terms in 12 domains, printed in full, with a mental-model record for each validated term. A two-layer model in which the cultural layer reaches every developer raised outside the United States and the linguistic layer compounds for those working in a second language. A feedback loop explaining how AI turns a learnable barrier into an invisible one, with a first measurement. And five study designs open to anyone with a participant pool.
 
 The paper does not argue for replacing the vocabulary wholesale. It argues for awareness: what feels universal is often cultural, and what feels neutral is often the product of one place and one period.
 
@@ -461,7 +511,7 @@ Send corrections, additions, and translations. There is always room for improvem
 - Dataset mirror: huggingface.co/datasets/brettleehari/hidden-curriculum
 - Website and submission form: brettleehari.github.io/hidden-curriculum
 
-The dataset has two parts. The validated set holds terms with the full schema, reviewed against the inclusion criteria: 30 terms at the time of writing. The candidate set holds the remaining Appendix A entries with their cultural source and technical meaning, awaiting review. Counts on the website and the dataset card regenerate from the master file, so they will move ahead of the numbers printed here. The CDi benchmark code is in the same repository.
+One master file holds every term with a review status. This build holds 32 validated terms with the full schema and 266 candidates with a cultural source and a technical meaning, awaiting review. Table 2, Table 8, and Appendix A of this paper are generated from the master file by the same pipeline which builds the website and the HuggingFace mirror, so a change to the data changes all three. The CDi benchmark code is in the same repository.
 
 ## References
 
@@ -511,11 +561,11 @@ The dataset has two parts. The validated set holds terms with the full schema, r
 
 ## Appendix A. Complete Taxonomy
 
-This appendix lists every entry behind Table 2: 300 entries, 289 unique terms. A dagger (†) marks the 11 terms listed under two domains. Each row gives the term, its American cultural source, and its technical or business meaning. The machine-readable version ships with the dataset: reviewed terms in the validated set with the full schema, the rest in the candidate set.
+This appendix lists every term in the dataset: 298 terms, 32 validated and 266 awaiting review. It is generated from the master file. A check mark (✓) marks a validated term. Each row gives the term, the picture an American holds, and the technical or business meaning.
 
 This is a living list. Send additions, corrections, and translations through github.com/brettleehari/hidden-curriculum.
 
-### A.1 American Sports (55 entries)
+### A.1 American Sports (56 terms)
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
@@ -535,10 +585,11 @@ This is a living list. Send additions, corrections, and translations through git
 | game plan | Sports strategy | Project or product strategy |
 | go to bat for | Baseball support | Advocate for someone |
 | goal | Sports objective | Target or objective |
+| Hail Mary ✓ | Desperate long-distance pass in final seconds | Last-resort attempt at saving a failing system |
 | halftime | Sports mid-game break | Midpoint review |
 | heavy hitter | Powerful baseball player | Important person |
 | hit it out of the park | Baseball home run | Exceed expectations |
-| home run | Baseball over-fence hit | Major success |
+| home run ✓ | A baseball hit over the outfield fence, the best result of an at-bat | A major success on a project, launch, or release |
 | huddle | Football team circle | Quick team meeting |
 | in the bullpen | Baseball waiting area | Ready and waiting |
 | in the weeds | Golf rough grass | Stuck in details |
@@ -557,14 +608,14 @@ This is a living list. Send additions, corrections, and translations through git
 | pass | Sports ball transfer | Skip or transfer |
 | pinch hitter | Baseball substitute | Last-minute replacement |
 | play hardball | Baseball vs softball | Negotiate aggressively |
-| playbook | Football strategy book | Collection of standard procedures |
-| punt | Football kick retreat | Deliberately defer a decision |
+| playbook ✓ | Coach's book of strategic plays studied before every game | Documented set of automated procedures |
+| punt ✓ | Kicking ball away on 4th down as strategic retreat | Deliberately deferring a difficult decision |
 | rookie | First-year player | Inexperienced person |
 | saved by the bell | Boxing round end | Rescued at last moment |
 | score | Sports points | Achieve success |
 | scrum | Rugby formation | Agile framework with daily standups |
-| slam dunk | Basketball easy score | Guaranteed success |
-| sprint | Track and field race | Time-boxed development period |
+| slam dunk ✓ | A basketball shot forced down through the hoop from above, a guaranteed score | An obvious, easy win. A decision or fix with no real risk |
+| sprint ✓ | Short exhausting burst of running in track and field | Time-boxed development period usually 2 weeks |
 | step up to the plate | Baseball batting position | Take responsibility |
 | strike out | Baseball three misses | Fail completely |
 | sucker punch | Unexpected boxing hit | Unfair surprise attack |
@@ -573,9 +624,9 @@ This is a living list. Send additions, corrections, and translations through git
 | team player | Cooperative athlete | Collaborative worker |
 | throw in the towel | Boxing surrender | Give up |
 | timeout | Sports pause | System pause or break |
-| touch base † | Baseball tag base | Brief check-in communication |
+| touch base | Baseball tag base | Brief check-in communication |
 
-### A.2 Silicon Valley Business Jargon (52 entries)
+### A.2 Silicon Valley Business (53 terms)
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
@@ -591,54 +642,55 @@ This is a living list. Send additions, corrections, and translations through git
 | deep dive | Scuba exploration | Thorough investigation |
 | disagree and commit | Corporate philosophy | Support despite disagreement |
 | disrupt | Break apart | Transform industry with innovation |
-| dogfooding † | Eating own dog food | Using own product internally |
+| dogfooding | Eating own dog food | Using own product internally |
 | drink the Kool-Aid | Jonestown massacre reference | Believe without questioning |
 | drink your own champagne | Self-celebration | Using own premium product |
 | eating your own cooking | Self-consumption | Using own product |
 | ecosystem | Biological environment | Interconnected business network |
+| elevator pitch ✓ | Pitching ideas during Manhattan skyscraper elevator rides | 30 to 120 second compelling product description |
 | EOD/COB | End of Day/Close of Business | Daily deadline |
 | evangelist | Religious spreader | Passionate product advocate |
 | fail fast | Quick failure | Learn rapidly from mistakes |
 | flywheel | Industrial/gym equipment | Self-reinforcing cycle |
 | founder mode | Pioneer leadership | Hands-on visionary style |
 | FYI | For Your Information | Informational notification |
-| guru † | Hindi spiritual teacher (Americanized) | Expert or authority |
+| grandfathered ✓ | Post-Civil War voting laws designed to disenfranchise Black Americans | Existing users retain previous pricing or terms |
+| guru | Hindi spiritual teacher (Americanized) | Expert or authority |
 | heads up | Look above warning | Advance notice |
 | high agency | Self-determination | Proactive initiative |
 | hockey stick | Sports equipment shape | Exponential growth curve |
 | land and expand | Territorial conquest | Enter small, grow organically |
-| leverage † | Physics force multiplier | Use resources strategically |
+| leverage | Physics force multiplier | Use resources strategically |
 | loop in | Include in circle | Add to communication |
-| low-hanging fruit † | Easy orchard picking | Easily achievable goals |
+| low-hanging fruit | Easy orchard picking | Easily achievable goals |
 | moat | Castle defense water | Competitive advantage barrier |
 | moonshot | Apollo space program | Ambitious long-term goal |
 | move the needle | Gauge indicator | Make measurable impact |
-| ninja † | Japanese warrior (Americanized) | Highly skilled specialist |
+| ninja | Japanese warrior (Americanized) | Highly skilled specialist |
 | north star metric | Frontier navigation star | Primary guiding metric |
 | ping | Sonar sound | Send quick message |
 | pivot | Basketball turn | Strategic direction change |
 | pre-wire | Electrical preparation | Align stakeholders beforehand |
-| rockstar † | Music celebrity | Top performer |
+| rockstar | Music celebrity | Top performer |
 | runway | Airport takeoff strip | Time until funding runs out |
 | scale | Measurement device | Grow capacity exponentially |
-| stakeholder | Bet holder | Interested party |
 | strong opinions loosely held | Conviction with flexibility | Confident but open to change |
+| sunset/sunsetting ✓ | Sunset provisions in American laws with built-in expiration | Deliberately phasing out a product or API version |
 | sync up | Synchronize | Align understanding |
 | synergy | Combined effect | Collaborative benefit |
 | take offline | Computer disconnect | Discuss separately |
 | the ask | Direct request noun | Specific request needed |
 | the unlock | Key mechanism | Critical enabling factor |
-| touch base † | Baseball tag base | Brief check-in communication |
-| unicorn † | Mythical rare creature | Billion-dollar startup |
+| unicorn | Mythical rare creature | Billion-dollar startup |
 | win-win | Mutual victory | Mutually beneficial outcome |
 
-### A.3 Military and Cold War (42 entries)
+### A.3 Military and Cold War (43 terms)
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
 | abort | Mission cancellation | Terminate process |
 | battle-tested | Combat proven | Thoroughly proven |
-| blast radius | Nuclear explosion scope | Impact scope of failure |
+| blast radius ✓ | Radius of destruction from a nuclear detonation | Potential scope of damage from a failure or breach |
 | blue team | Friendly forces | Defense/protection team |
 | boots on the ground | Deployed soldiers | People at actual location |
 | breach | Wall break | Security violation |
@@ -649,14 +701,15 @@ This is a living list. Send additions, corrections, and translations through git
 | command line | Military command | Text-based interface |
 | de-escalate | Reduce conflict | Reduce tension |
 | deploy | Troop deployment | Release to production |
-| DMZ | Demilitarized Zone (Korea) | Network security buffer |
+| DMZ ✓ | Korean War buffer zone between North and South Korea | Network subzone between private and public internet |
 | escalate | Increase conflict level | Raise to higher authority |
 | execute | Carry out orders | Run a program |
 | fallback | Retreat position | Backup option |
 | firewall | Fire barrier | Network security barrier |
+| foo/bar ✓ | FUBAR military profanity meaning damaged beyond repair | Universal placeholder variable names in code examples |
 | forward deploy | Advance positioning | Deploy closer to users |
 | friendly fire | Accidental allied attack | Unintended internal harm |
-| guardrails † | Highway barriers + military | Policy constraints |
+| guardrails | Highway barriers + military | Policy constraints |
 | in the trenches | WWI warfare | Doing difficult daily work |
 | kill | Terminate life | Stop a process |
 | kill switch | Emergency stop | Emergency disable mechanism |
@@ -664,7 +717,7 @@ This is a living list. Send additions, corrections, and translations through git
 | lockdown | Secure facility mode | Code freeze period |
 | mission critical | Essential to mission | Business essential |
 | nuclear option | Extreme weapon | Last resort extreme action |
-| nuke | Nuclear bomb | Delete everything |
+| nuke ✓ | Nuclear destruction or microwaving food | Completely destroy data |
 | ops | Military operations | Operations work |
 | post-mortem | After death analysis | Analyze what went wrong |
 | pre-mortem | Before death analysis | Anticipate failure causes |
@@ -677,9 +730,9 @@ This is a living list. Send additions, corrections, and translations through git
 | target | Aim point | Goal or objective |
 | tiger team | Special ops unit | Elite problem-solving group |
 | war room | Pentagon planning | Crisis response space |
-| zombie † | Undead creature | Orphaned process |
+| zombie | Undead creature | Orphaned process |
 
-### A.4 American Food Culture (26 entries)
+### A.4 American Food Culture (24 terms)
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
@@ -693,24 +746,22 @@ This is a living list. Send additions, corrections, and translations through git
 | cookbook | Recipe collection | Guide or manual |
 | cookie | Baked sweet treat | Browser data file |
 | couch potato | Lazy person on couch | Inactive user |
-| dogfooding † | Eating own dog food | Using own product internally |
 | eat your own cooking | Self-consumption | Use own product |
 | flavor | Taste variety | Variant or version |
 | half-baked | Undercooked | Incomplete or poorly thought out |
-| hamburger menu | Fast food sandwich icon | Three-line navigation icon |
+| hamburger menu ✓ | Three lines resembling burger layers: bun patty bun | Navigation icon revealing a hidden menu |
 | hot potato | Too hot to hold food | Controversial issue passed around |
 | ingredient | Food component | Component or element |
-| low-hanging fruit † | Easy orchard picking | Easily achievable goals |
 | meat and potatoes | Basic American meal | Core fundamental features |
 | recipe | Cooking instructions | Step-by-step procedure |
 | spaghetti code | Tangled pasta | Messy unstructured code |
 | spicy | Flavorful hot | Controversial or risky |
 | strawberry | Berry flavor | Another variant |
-| toast notification | Toaster pop-up bread | Auto-dismissing notification |
+| toast notification ✓ | Bread popping up from an electric toaster when done | Brief notification popping up from screen edge |
 | two-pizza team | Pizza delivery sizing | Small enough team for 2 pizzas |
-| vanilla | Plain ice cream flavor | Default/unmodified version |
+| vanilla ✓ | Most common basic ice cream flavor in America | Default unmodified plain version of software |
 
-### A.5 American Car Culture (24 entries)
+### A.5 American Car Culture (24 terms)
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
@@ -722,43 +773,43 @@ This is a living list. Send additions, corrections, and translations through git
 | congestion | Too many vehicles | System overload |
 | crash | Vehicle collision | System failure |
 | cruise control | Automatic speed | Automatic steady operation |
-| dashboard | Car instrument panel | Visual metrics display |
+| dashboard ✓ | Car instrument panel showing speed fuel temperature | Visual interface displaying key metrics at a glance |
 | dead end | No exit road | No viable path forward |
 | detour | Alternate route | Workaround |
 | fast lane | High-speed lane | Quick path to success |
-| fork | Highway road split | Create independent copy |
-| guardrails † | Highway barriers + military | Policy constraints |
+| fork ✓ | A road splitting into two paths while driving | Creating a copy of a repository |
 | in the driver's seat | Controlling vehicle | In control |
 | kick the tires | Test vehicle | Preliminary testing |
 | merge | Lane combining | Combine code branches |
 | milestone | Distance marker | Progress checkpoint |
 | offboarding | Getting off vehicle | User departure process |
 | onboarding | Getting on vehicle | New user introduction |
-| roadmap | Travel route plan | Product/project plan |
+| roadmap ✓ | Rand McNally highway maps for Interstate system | Strategic document outlining product evolution |
 | throttle | Engine speed control | Rate limiting |
+| throttling ✓ | Controlling fuel flow to car engine to regulate speed | Intentionally limiting rate of requests or resource usage |
 | traffic | Vehicle congestion | Network data flow |
 | under the hood | Engine compartment | Internal implementation |
 
-### A.6 American Household (22 entries)
+### A.6 American Household (22 terms)
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
 | blackout | Complete power loss | Total outage |
 | brownout | Partial power loss | Degraded service |
-| circuit breaker | Electrical protection | Overload protection |
+| circuit breaker ✓ | Electrical panel tripping during overcurrent to prevent fires | Pattern monitoring service calls and tripping on failures |
 | clean up | Tidying home | Remove unnecessary items |
 | footprint | Floor space used | Resource usage |
 | fuse | Electrical safety device | Protection mechanism |
-| garbage collection | Weekly trash pickup | Automatic memory cleanup |
+| garbage collection ✓ | Weekly trash pickup by trucks in suburban America | Automatic memory management freeing unused data |
 | hardwired | Permanently connected | Fixed/unchangeable |
 | housekeeping | Home maintenance | Maintenance tasks |
-| lint/linter | Dryer lint trap | Code static analysis |
+| lint/linter ✓ | Fibers accumulating in a clothes dryer lint trap | Static code analysis tool catching small errors |
 | overhead | Attic/above storage | Additional resource cost |
 | plug-in | Electrical outlet device | Software extension |
 | power cycle | Turn off and on | Full restart |
 | reboot | Restart (kick again) | Restart system |
 | recycle bin | Recycling container | Recoverable deleted items |
-| sandbox | Children's play area | Isolated test environment |
+| sandbox ✓ | Children's play area filled with sand in suburban backyards | Isolated environment where code runs safely |
 | socket | Electrical outlet | Network connection point |
 | spring cleaning | Annual deep clean | Major cleanup effort |
 | switch | Light switch | Toggle control |
@@ -766,15 +817,15 @@ This is a living list. Send additions, corrections, and translations through git
 | unplug | Remove from outlet | Disconnect |
 | wire/wiring | Electrical cables | Connections |
 
-### A.7 Wild West and Frontier (18 entries)
+### A.7 Wild West and Frontier (19 terms)
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
 | brownfield | Previously developed | Existing codebase work |
-| bug bounty | Wanted poster rewards | Vulnerability finding rewards |
+| bug bounty ✓ | Reward posters for capturing outlaws: Wanted Dead or Alive | Monetary reward for finding security vulnerabilities |
 | claim | Territory assertion | Request for ownership |
 | corral | Animal enclosure | Contain or organize |
-| cowboy coding | Lone individualist | Unstructured solo development |
+| cowboy coding ✓ | Rugged individualist operating outside law and norms | Unstructured development without code review or testing |
 | frontier | Unexplored territory | Cutting edge |
 | gold rush | California 1849 | Rapid opportunity pursuit |
 | greenfield | Undeveloped land | New project from scratch |
@@ -786,10 +837,11 @@ This is a living list. Send additions, corrections, and translations through git
 | rustler | Cattle thief | Resource thief |
 | sheriff | Town law enforcement | Security administrator |
 | stake | Land claim marker | Investment or interest |
+| stakeholder ✓ | Gold Rush claim staking: driving stake into ground to mark claim | Anyone with interest in a project outcome |
 | trailblazer | Path creator | Innovator |
 | wild west | Lawless frontier | Unregulated environment |
 
-### A.8 American Pop Culture (17 entries)
+### A.8 American Pop Culture (13 terms)
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
@@ -797,21 +849,17 @@ This is a living list. Send additions, corrections, and translations through git
 | easter egg | Hidden holiday treat | Hidden feature |
 | ghost | Supernatural spirit | Deleted but visible |
 | gremlin | Mischievous creature | Bug or problem |
-| guru † | Hindi spiritual teacher (Americanized) | Expert or authority |
+| grok ✓ | Heinlein 1961 sci-fi novel Martian word for deep understanding | To deeply intuitively understand a system |
 | influencer | Social media celebrity | Person with reach |
 | magic | Supernatural power | Impressive capability |
-| ninja † | Japanese warrior (Americanized) | Highly skilled specialist |
-| rockstar † | Music celebrity | Top performer |
 | skeleton | Bone structure | Minimal framework |
 | spam | Monty Python sketch | Unwanted messages |
 | thought leader | Celebrity intellectual | Industry expert to follow |
-| troll † | Internet harasser (evolved) | Disruptive person |
-| unicorn † | Mythical rare creature | Billion-dollar startup |
+| troll | Internet harasser (evolved) | Disruptive person |
 | vampire | Blood-drinking creature | Resource draining |
 | wizard | Fantasy magic user | Expert at something |
-| zombie † | Undead creature | Orphaned process |
 
-### A.9 American Industrial Trades (14 entries)
+### A.9 American Industrial Trades (14 terms)
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
@@ -822,21 +870,21 @@ This is a living list. Send additions, corrections, and translations through git
 | foundation | Building base | Core infrastructure |
 | framework | Building structure | Code foundation |
 | hammer | Tool | Command line tool |
-| leverage † | Physics force multiplier | Use resources strategically |
 | nuts and bolts | Hardware basics | Fundamental details |
 | pipeline | Oil/gas transport | Data processing sequence |
 | refactor | Factory reorganization | Code restructuring |
 | scaffolding | Construction support | Temporary supporting code |
+| smoke test ✓ | Pumping smoke through pipes to detect leaks in plumbing | Preliminary test verifying basic functions work |
 | toolbox | Tool container | Collection of utilities |
 | wrench | Tool | Configuration tool |
 
-### A.10 Cybersecurity and Espionage (11 entries)
+### A.10 Cybersecurity (11 terms)
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
 | backdoor | Secret house entrance | Hidden access point |
 | cloak | Concealing garment | Hide or conceal |
-| honeypot | Bee trap | Decoy to attract attackers |
+| honeypot ✓ | Cold War honey trap espionage operations for extracting secrets | Decoy system designed to attract and study hackers |
 | man in the middle | Interception spy | Communication interception |
 | masquerade | Costume party | Pretending to be another |
 | phishing | Fishing with ph | Deceptive data theft |
@@ -846,10 +894,11 @@ This is a living list. Send additions, corrections, and translations through git
 | trojan | Greek horse trick | Hidden malicious code |
 | whaling | Big game hunting | Targeting executives |
 
-### A.11 American Hacker Subculture (10 entries)
+### A.11 American Hacker Subculture (11 terms)
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
+| duck typing ✓ | If it walks like a duck and quacks like a duck (folk proverb) | Type system where suitability is determined by methods not declared type |
 | flame | Angry fire | Hostile message |
 | geek | Carnival performer | Technical enthusiast |
 | hack | Rough cut | Clever solution or breach |
@@ -859,9 +908,9 @@ This is a living list. Send additions, corrections, and translations through git
 | nerd | 1950s slang | Intellectual enthusiast |
 | noob | Newbie abbreviation | Inexperienced person |
 | pwn | Typo of own | Defeat or compromise |
-| troll † | Internet harasser (evolved) | Disruptive person |
+| shebang ✓ | The whole shebang: Civil War frontier slang plus hash-bang | The #! line at start of Unix scripts specifying interpreter |
 
-### A.12 American Slang and Idioms (9 entries)
+### A.12 American Slang (8 terms)
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
@@ -869,9 +918,7 @@ This is a living list. Send additions, corrections, and translations through git
 | FOMO | Social media anxiety | Fear of Missing Out |
 | hash | Pound symbol evolution | Number sign (#) |
 | LGTM | Casual approval | Looks Good To Me |
-| shebang | Civil War shelter/whole thing | Script interpreter line (#!) |
 | TL;DR | Reddit/forum | Too Long; Did Not Read |
 | touch grass | Gen Z meme | Engage with physical world |
 | vibe coding | Feeling-based | Intent-described programming |
 | YOLO | Drake song | You Only Live Once |
-
