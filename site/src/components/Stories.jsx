@@ -162,23 +162,29 @@ export default function Stories() {
           </div>
         </div>
 
-        {/* What the data says so far */}
+        {/* Author-coded counts. Labelled as such until annotation runs. */}
+        <div className="mb-4">
+          <h3 className="text-xl font-bold text-slate-900">The author's coding so far</h3>
+          <p className="text-slate-700">One researcher coded these three counts from draft stories. No reader has tested them yet. Treat them as predictions, not findings.</p>
+        </div>
         <div className="grid md:grid-cols-3 gap-4 mb-12">
           <div className="rounded-xl bg-blue-950 text-white p-6">
+            <div className="text-xs font-semibold uppercase tracking-wide opacity-80 mb-2">Author-coded</div>
             <div className="text-4xl font-bold mb-1">{highCount} of {stats.validated}</div>
-            <p className="text-blue-100 text-sm">validated terms where an American guesses the meaning from the picture alone.</p>
+            <p className="text-blue-100 text-sm">validated terms where the author expects an American to guess the meaning from the picture alone.</p>
           </div>
           <div className="rounded-xl bg-amber-400 text-slate-900 p-6">
+            <div className="text-xs font-semibold uppercase tracking-wide opacity-80 mb-2">Author-coded</div>
             <div className="text-4xl font-bold mb-1">{early}</div>
             <p className="text-slate-800 text-sm">pictures come from childhood, the household, or sport. The intuition was in place years before the first line of code.</p>
           </div>
           <div className="rounded-xl bg-rose-600 text-white p-6">
+            <div className="text-xs font-semibold uppercase tracking-wide opacity-80 mb-2">Author-coded</div>
             <div className="text-4xl font-bold mb-1">{stats.outsiderReading.misleading || 0}</div>
             <p className="text-rose-50 text-sm">terms give everyone else a wrong picture, not an empty one. {topAcquired ? `The most common source of pictures: ${ACQUIRED[topAcquired[0]] || topAcquired[0]}.` : ''}</p>
           </div>
         </div>
 
-        <p className="text-xs text-slate-500 -mt-8 mb-12">These three counts are the author's estimates from draft stories. They are predictions, not measurements. Annotation by readers will test them.</p>
 
         {aiTerms.length > 0 && (
           <div className="mb-12 rounded-2xl border border-indigo-200 bg-indigo-50 p-6 md:p-8">

@@ -30,6 +30,8 @@ fs.writeFileSync(path.join(outDir, 'stats.json'), JSON.stringify(stats, null, 2)
 
 const tally = (obj) => Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ') || 'none yet';
 
+const filled = (col) => records.filter((r) => r.status === 'validated' && r[col]).length;
+
 // Dataset card: replace the block between the two markers.
 const cardPath = path.join(ROOT, 'huggingface', 'README.md');
 const card = fs.readFileSync(cardPath, 'utf-8');
@@ -37,12 +39,20 @@ const block = [
   '<!-- stats:start -->',
   `- Validated terms: ${stats.validated}`,
   `- Candidate terms awaiting review: ${stats.candidates}`,
-  `- Layer 1 among validated (author classification): ${stats.layer1} of ${stats.validated} (${stats.layer1Pct}%)`,
-  `- Mental model block: ${stats.mentalModel.confirmed || 0} confirmed by the author, ${stats.mentalModel.draft || 0} draft`,
   `- Terms with annotator measurements: ${stats.annotated}`,
+  '',
+  'The counts below are author-coded. One researcher assigned them. No annotator has tested them. Cite them as classifications, not findings.',
+  '',
+  `- Layer 1 among validated: ${stats.layer1} of ${stats.validated} (${stats.layer1Pct}%)`,
+  `- Mental model block: ${stats.mentalModel.confirmed || 0} confirmed by the author, ${stats.mentalModel.draft || 0} draft`,
   `- Insider transparency among validated: ${tally(stats.transparency)}`,
   `- Outsider reading among validated: ${tally(stats.outsiderReading)}`,
   `- How Americans acquire the image: ${tally(stats.acquiredThrough)}`,
+  '',
+  'Evidence coverage among validated terms:',
+  '',
+  `- \`origin_source\` filled: ${filled('origin_source')} of ${stats.validated}`,
+  `- \`usage_example\` filled: ${filled('usage_example')} of ${stats.validated}`,
   '',
   '| Domain | Validated | Candidates |',
   '|---|---|---|',

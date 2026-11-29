@@ -39,12 +39,20 @@ This block is generated from the master CSV on every sync.
 <!-- stats:start -->
 - Validated terms: 33
 - Candidate terms awaiting review: 288
-- Layer 1 among validated (author classification): 27 of 33 (82%)
-- Mental model block: 0 confirmed by the author, 33 draft
 - Terms with annotator measurements: 0
+
+The counts below are author-coded. One researcher assigned them. No annotator has tested them. Cite them as classifications, not findings.
+
+- Layer 1 among validated: 27 of 33 (82%)
+- Mental model block: 0 confirmed by the author, 33 draft
 - Insider transparency among validated: high 18, medium 9, low 5
 - Outsider reading among validated: literal 13, misleading 11, opaque 8
 - How Americans acquire the image: tv_film 11, daily_life 9, sport 6, childhood 6, workplace 5, household 4, school_history 4, subculture 4
+
+Evidence coverage among validated terms:
+
+- `origin_source` filled: 12 of 33
+- `usage_example` filled: 0 of 33
 
 | Domain | Validated | Candidates |
 |---|---|---|
@@ -109,16 +117,26 @@ Human-readable version, one story per term: https://brettleehari.github.io/hidde
 
 ## Review Line
 
-1. A contributor submits a term through the website or the GitHub issue form.
+1. A contributor opens a pull request on the master CSV. The website form writes the row.
 2. An automated review checks required fields, minimum detail, domain, and duplicates.
 3. A maintainer checks three inclusion criteria: the term is a metaphor, it traces to a specific American cultural domain, and it is in active professional use.
 4. On approval the term lands in the master CSV and the full dataset is validated again.
 5. The website, this mirror, and the paper rebuild from the master CSV.
 6. A weekly health check compares this mirror against the master file and opens an issue on any drift.
 
+## How the Counts Relate
+
+Three numbers circulate for this project. They describe three different lists.
+
+- **290+** is the March 2026 preprint. Its appendix lists 300 rows and 289 unique terms.
+- **328** is the author's review sheet: the appendix plus 39 terms from an older working file. 33 of those 39 never entered this dataset. They are Core Git words (branch, commit, rebase, stash, checkout, HEAD), Homebrew names, and literal technical words such as build, compile and deadlock.
+- **The count in Current State** is this dataset: 294 terms carried over from the review sheet, 4 seed terms the sheet lacks, and the AI and Machine Learning proposals added in November 2026.
+
+The twelfth domain is American Slang. Core Git is not a domain here. Slang holds candidates only, with no validated term yet.
+
 ## Limitations
 
-One researcher classified the terms. Inter-rater agreement is unmeasured. Mental-model blocks marked `draft` await the author's review. Rows with `is_american_specific = no` or `origin_confidence = disputed` are open questions, kept visible on purpose. The measured columns are empty until annotation runs. Read the paper's Limitations section before citing a number.
+One researcher classified the terms. Inter-rater agreement is unmeasured. Every percentage and split on this card is author-coded. `usage_example` is empty on every row, and `origin_source` is empty on most. Current State reports the coverage. Mental-model blocks marked `draft` await the author's review. Rows with `is_american_specific = no` or `origin_confidence = disputed` are open questions, kept visible on purpose. The measured columns are empty until annotation runs. Read the paper's Limitations section before citing a number.
 
 ## Citation
 
