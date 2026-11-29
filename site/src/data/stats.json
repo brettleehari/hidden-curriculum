@@ -1,12 +1,12 @@
 {
   "total": 298,
-  "validated": 32,
-  "candidates": 266,
+  "validated": 33,
+  "candidates": 265,
   "rejected": 0,
-  "layer1": 26,
-  "layer1Pct": 81,
+  "layer1": 27,
+  "layer1Pct": 82,
   "mentalModel": {
-    "draft": 32
+    "draft": 33
   },
   "transparency": {
     "medium": 9,
@@ -34,8 +34,8 @@
     {
       "id": 1,
       "name": "American Sports",
-      "count": 6,
-      "candidates": 50
+      "count": 7,
+      "candidates": 49
     },
     {
       "id": 2,

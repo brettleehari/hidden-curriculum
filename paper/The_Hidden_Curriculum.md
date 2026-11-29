@@ -12,7 +12,7 @@ Independent Researcher. Chennai, India; Dallas, USA. github.com/brettleehari
 
 Every culture which pioneers a field leaves its metaphors in the vocabulary. Tamil gave English "catamaran." Persian scholarship gave "algorithm." Japanese manufacturing gave "kaizen" and "kanban." American computing gave "punt," "sandbox," "dashboard," "cowboy coding," and hundreds more. This paper documents the American share and asks what happens when nobody marks it as American.
 
-The paper makes four contributions. First, a taxonomy of 298 culturally embedded terms across 12 American cultural domains (32 validated, 266 awaiting review), printed in full in Appendix A. Each validated term carries a mental-model record: the picture an American already holds, what the picture teaches for free, and what everyone else sees instead. Second, a two-layer barrier model. Layer 1 is cultural and affects every developer raised outside the United States, including native English speakers from the UK, Australia, and South Africa. Layer 2 is linguistic and compounds on top for non-native English speakers. In a 30-term representative sample, 23 terms (77%) sit in Layer 1. Third, an AI amplification argument backed by a six-term pilot: no explanation gave full cultural disclosure, every explanation presented the term as universal, and none acknowledged a non-American reader. Fourth, a research agenda with five study designs.
+The paper makes four contributions. First, a taxonomy of 298 culturally embedded terms across 12 American cultural domains (33 validated, 265 awaiting review), printed in full in Appendix A. Each validated term carries a mental-model record: the picture an American already holds, what the picture teaches for free, and what everyone else sees instead. Second, a two-layer barrier model. Layer 1 is cultural and affects every developer raised outside the United States, including native English speakers from the UK, Australia, and South Africa. Layer 2 is linguistic and compounds on top for non-native English speakers. In a 30-term representative sample, 23 terms (77%) sit in Layer 1. Third, an AI amplification argument backed by a six-term pilot: no explanation gave full cultural disclosure, every explanation presented the term as universal, and none acknowledged a non-American reader. Fourth, a research agenda with five study designs.
 
 The paper is a reference framework. It supplies the taxonomy, the model, and the testable designs. It does not claim proof of causal effects.
 
@@ -131,7 +131,7 @@ The group facing both layers, raised outside the United States and working in a 
 
 | # | Domain | Validated | Candidates | Total | Example terms |
 |---|---|---|---|---|---|
-| 1 | American Sports | 6 | 50 | 56 | sprint, playbook, punt, Hail Mary, home run |
+| 1 | American Sports | 7 | 49 | 56 | sprint, playbook, punt, Hail Mary, home run |
 | 2 | Silicon Valley Business | 3 | 50 | 53 | sunset/sunsetting, grandfathered, elevator pitch, 10x engineer, ASAP |
 | 3 | Military and Cold War | 4 | 39 | 43 | blast radius, nuke, DMZ, foo/bar, abort |
 | 4 | American Food Culture | 3 | 21 | 24 | vanilla, hamburger menu, toast notification, appetite, bite-sized |
@@ -143,7 +143,7 @@ The group facing both layers, raised outside the United States and working in a 
 | 10 | Cybersecurity | 1 | 10 | 11 | honeypot, backdoor, cloak, man in the middle, masquerade |
 | 11 | American Hacker Subculture | 2 | 9 | 11 | duck typing, shebang, flame, geek, hack |
 | 12 | American Slang | 0 | 8 | 8 | bang, FOMO, hash, LGTM, TL;DR |
-| | **Total** | **32** | **266** | **298** | |
+| | **Total** | **33** | **265** | **298** | |
 
 *Table 2. Domain statistics, generated from the master dataset. Counts match Appendix A row for row.*
 
@@ -200,6 +200,7 @@ Table 8 shows the mental-model record for each validated term: what the picture 
 
 | Term | What the picture teaches | Outsider reading | Guessable for an American |
 |---|---|---|---|
+| curveball | Looks routine at first; changes direction late; hard to react to in time; nobody is to blame for missing it |  |  |
 | Hail Mary | Final seconds; low odds; nothing left to lose; one big attempt | Wrong picture | high |
 | home run | The best possible result; scores at once; unmistakable; everyone cheers | Wrong picture | high |
 | playbook | Plans prepared in advance; one play per situation; the whole team knows each play; chosen fast under pressure | Wrong picture | high |
@@ -233,9 +234,9 @@ Table 8 shows the mental-model record for each validated term: what the picture 
 | duck typing | Judge by behavior, not by label; if it acts the part, treat it as the part | No picture | medium |
 | shebang | Little about function. The pun on "the whole shebang" makes the name stick | No picture | low |
 
-*Table 8. Mental-model records for validated terms, generated from the master dataset. 32 of 32 records are drafts awaiting the author's confirmation.*
+*Table 8. Mental-model records for validated terms, generated from the master dataset. 33 of 33 records are drafts awaiting the author's confirmation.*
 
-Three counts summarize the table. 18 of 32 terms rate high: an American guesses the meaning from the picture alone. 13 pictures are acquired through childhood, the household, or sport, years before any programming. 11 terms hand the outsider a wrong picture, not a blank.
+Three counts summarize the table. 18 of 33 terms rate high: an American guesses the meaning from the picture alone. 13 pictures are acquired through childhood, the household, or sport, years before any programming. 11 terms hand the outsider a wrong picture, not a blank.
 
 ## 7. Case Studies
 
@@ -511,7 +512,7 @@ Send corrections, additions, and translations. There is always room for improvem
 - Dataset mirror: huggingface.co/datasets/brettleehari/hidden-curriculum
 - Website and submission form: brettleehari.github.io/hidden-curriculum
 
-One master file holds every term with a review status. This build holds 32 validated terms with the full schema and 266 candidates with a cultural source and a technical meaning, awaiting review. Table 2, Table 8, and Appendix A of this paper are generated from the master file by the same pipeline which builds the website and the HuggingFace mirror, so a change to the data changes all three. The CDi benchmark code is in the same repository.
+One master file holds every term with a review status. This build holds 33 validated terms with the full schema and 265 candidates with a cultural source and a technical meaning, awaiting review. Table 2, Table 8, and Appendix A of this paper are generated from the master file by the same pipeline which builds the website and the HuggingFace mirror, so a change to the data changes all three. The CDi benchmark code is in the same repository.
 
 ## References
 
@@ -561,7 +562,7 @@ One master file holds every term with a review status. This build holds 32 valid
 
 ## Appendix A. Complete Taxonomy
 
-This appendix lists every term in the dataset: 298 terms, 32 validated and 266 awaiting review. It is generated from the master file. A check mark (✓) marks a validated term. Each row gives the term, the picture an American holds, and the technical or business meaning.
+This appendix lists every term in the dataset: 298 terms, 33 validated and 265 awaiting review. It is generated from the master file. A check mark (✓) marks a validated term. Each row gives the term, the picture an American holds, and the technical or business meaning.
 
 This is a living list. Send additions, corrections, and translations through github.com/brettleehari/hidden-curriculum.
 
@@ -575,7 +576,7 @@ This is a living list. Send additions, corrections, and translations through git
 | champion | Sports winner | Advocate strongly for |
 | coach | Sports trainer | Mentor or guide |
 | cover all bases | Baseball defense | Consider all possibilities |
-| curveball | Baseball pitch type | Unexpected challenge |
+| curveball ✓ | A baseball pitch thrown with spin so it bends away from the batter at the last moment | An unexpected problem or change arriving late in a project |
 | down for the count | Boxing knocked down | Defeated or exhausted |
 | draft | Sports player selection | Initial version |
 | drop the ball | Fumble/error | Fail to follow through |

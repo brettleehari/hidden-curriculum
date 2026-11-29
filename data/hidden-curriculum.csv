@@ -37,7 +37,7 @@ SPORTS-010,block,candidate,American Sports,,1,,Sports obstruction,,Prevent progr
 SPORTS-011,champion,candidate,American Sports,,1,,Sports winner,,Advocate strongly for,,,,,,,,,,,,,,,,,,,,,,,Hari Prasad Sudharsan,Paper Appendix A,,
 SPORTS-012,coach,candidate,American Sports,,1,,Sports trainer,,Mentor or guide,,,,,,,,,,,,,,,,,,,,,,,Hari Prasad Sudharsan,Paper Appendix A,,
 SPORTS-013,cover all bases,candidate,American Sports,,1,,Baseball defense,,Consider all possibilities,,,,,,,,,,,,,,,,,,,,,,,Hari Prasad Sudharsan,Paper Appendix A,,
-SPORTS-014,curveball,candidate,American Sports,,1,,Baseball pitch type,,Unexpected challenge,,,,,,,,,,,,,,,,,,,,,,,Hari Prasad Sudharsan,Paper Appendix A,,
+SPORTS-014,curveball,validated,American Sports,Baseball,1,,A baseball pitch thrown with spin so it bends away from the batter at the last moment,Looks routine at first; changes direction late; hard to react to in time; nobody is to blame for missing it,An unexpected problem or change arriving late in a project,A ball with a curved shape,,,,,,unexpected problem,draft,,,"Project updates, incident reviews, planning meetings",,,,,yes,,,,,,,Hari Prasad Sudharsan,Community contribution,,
 SPORTS-015,down for the count,candidate,American Sports,,1,,Boxing knocked down,,Defeated or exhausted,,,,,,,,,,,,,,,,,,,,,,,Hari Prasad Sudharsan,Paper Appendix A,,
 SPORTS-016,draft,candidate,American Sports,,1,,Sports player selection,,Initial version,,,,,,,,,,,,,,,,,,,,,,,Hari Prasad Sudharsan,Paper Appendix A,,
 SPORTS-017,drop the ball,candidate,American Sports,,1,,Fumble/error,,Fail to follow through,,,,,,,,,,,,,,,,,,,,,,,Hari Prasad Sudharsan,Paper Appendix A,,

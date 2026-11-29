@@ -37,10 +37,10 @@ Each row stores the picture (`source_image`), what it teaches (`image_teaches`),
 This block is generated from the master CSV on every sync.
 
 <!-- stats:start -->
-- Validated terms: 32
-- Candidate terms awaiting review: 266
-- Layer 1 among validated (author classification): 26 of 32 (81%)
-- Mental model block: 0 confirmed by the author, 32 draft
+- Validated terms: 33
+- Candidate terms awaiting review: 265
+- Layer 1 among validated (author classification): 27 of 33 (82%)
+- Mental model block: 0 confirmed by the author, 33 draft
 - Terms with annotator measurements: 0
 - Insider transparency among validated: high 18, medium 9, low 5
 - Outsider reading among validated: literal 13, misleading 11, opaque 8
@@ -48,7 +48,7 @@ This block is generated from the master CSV on every sync.
 
 | Domain | Validated | Candidates |
 |---|---|---|
-| 1. American Sports | 6 | 50 |
+| 1. American Sports | 7 | 49 |
 | 2. Silicon Valley Business | 3 | 50 |
 | 3. Military and Cold War | 4 | 39 |
 | 4. American Food Culture | 3 | 21 |
