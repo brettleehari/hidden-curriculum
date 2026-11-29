@@ -1,6 +1,5 @@
 // Display vocabulary for the coded values in the dataset. The codes come
 // from data/schema.json; the definitions live in data/codebook.md.
-import { REPO_URL } from '../config';
 
 export const DOMAIN_STYLE = {
   1: { badge: 'bg-blue-100 text-blue-800', bar: 'bg-blue-500' },
@@ -73,15 +72,17 @@ export function relatedTerms(term, all, limit = 6) {
     .map((x) => x.t);
 }
 
-// A prefilled submission for a term still in review.
+// A term still in review is completed through the contribute form.
 export function reviewUrl(term) {
-  const params = new URLSearchParams({
-    template: 'new-term.yml',
-    title: `New Term: ${term.term}`,
-    term: term.term,
-    domain: term.domain,
-    what_americans_see: term.source_image || '',
-    what_software_means: term.software_meaning || '',
-  });
-  return `${REPO_URL}/issues/new?${params}`;
+  return `#/contribute/${term.term_id}`;
+}
+
+// Open questions on a validated term. Shown on the card and in the story.
+export function openQuestions(term) {
+  if (term.status !== 'validated') return [];
+  return [
+    term.is_american_specific === 'no' && 'The picture is not specific to American life. Under review against the inclusion criteria.',
+    term.is_metaphor === 'no' && 'This is an invented word or placeholder, not a metaphor. Under review against the inclusion criteria.',
+    term.origin_confidence === 'disputed' && 'Sources disagree on the origin of this term.',
+  ].filter(Boolean);
 }

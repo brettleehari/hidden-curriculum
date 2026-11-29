@@ -1,7 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { X, ArrowRight, Eye, Lightbulb, Code2, Globe, CloudOff, Link2, PenLine } from 'lucide-react';
 import {
-  DOMAIN_STYLE, ACQUIRED, OUTSIDER, TRANSPARENCY, ORIGIN, split, termHash, relatedTerms, reviewUrl,
+  DOMAIN_STYLE, ACQUIRED, OUTSIDER, TRANSPARENCY, ORIGIN, split, termHash, relatedTerms, reviewUrl, openQuestions,
 } from '../lib/story';
 
 function Beat({ icon, step, title, tone, children }) {
@@ -28,10 +28,12 @@ export function StoryArc({ term }) {
   const next = () => String(++n);
   return (
     <div>
-      <Beat icon={Eye} step={next()} title="The picture" tone="bg-blue-100 text-blue-800">
-        <p className="text-slate-500 text-sm mb-1">An American already has this picture.</p>
-        <p className="text-lg text-slate-900">{term.source_image}</p>
-      </Beat>
+      {term.source_image && (
+        <Beat icon={Eye} step={next()} title="The picture" tone="bg-blue-100 text-blue-800">
+          <p className="text-slate-500 text-sm mb-1">An American already has this picture.</p>
+          <p className="text-lg text-slate-900">{term.source_image}</p>
+        </Beat>
+      )}
 
       {teaches.length > 0 && (
         <Beat icon={Lightbulb} step={next()} title="What the picture teaches" tone="bg-amber-100 text-amber-800">
@@ -85,30 +87,40 @@ function Fact({ label, children }) {
 }
 
 export default function StoryDetail({ term, all, onClose }) {
+  const panel = useRef(null);
+  // Move focus into the story, keep Tab inside it, and give focus back on close.
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    const before = document.activeElement;
+    const focusable = () => [...panel.current.querySelectorAll('a[href], button:not([disabled])')];
+    focusable()[0]?.focus();
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key !== 'Tab') return;
+      const items = focusable();
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
     window.addEventListener('keydown', onKey);
     document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
+      if (before && before.focus) before.focus();
     };
-  }, [onClose]);
+  }, [onClose, term.term_id]);
 
   const style = DOMAIN_STYLE[term.domain_id];
   const isCandidate = term.status === 'candidate';
   const related = isCandidate ? [] : relatedTerms(term, all);
   const transparency = TRANSPARENCY[term.insider_transparency];
-  const flags = [
-    term.is_american_specific === 'no' && 'The picture is not specific to American life. Under review against the inclusion criteria.',
-    term.is_metaphor === 'no' && 'This is an invented word or placeholder, not a metaphor. Under review against the inclusion criteria.',
-    term.origin_confidence === 'disputed' && 'Sources disagree on the origin of this term.',
-  ].filter(Boolean);
+  const flags = openQuestions(term);
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 overflow-y-auto" onClick={onClose} role="dialog" aria-modal="true" aria-label={term.term}>
       <div className="max-w-3xl mx-auto my-6 md:my-12 px-4" onClick={(e) => e.stopPropagation()}>
-        <article className="bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <article ref={panel} className="bg-white rounded-2xl shadow-2xl overflow-hidden">
           <header className="bg-gradient-to-r from-blue-950 to-blue-900 text-white p-6 md:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -135,10 +147,10 @@ export default function StoryDetail({ term, all, onClose }) {
               <div className="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-5">
                 <h4 className="font-bold text-amber-950 mb-1 flex items-center gap-2"><PenLine className="w-4 h-4" /> The rest of this story is not written yet</h4>
                 <p className="text-sm text-amber-900 mb-4">
-                  This term comes from the research backlog. It has a picture and a meaning. It still needs a reviewer: what does everyone else see, and does the term confuse native English speakers outside the United States?
+                  This term comes from the research backlog. It has a meaning and, in most cases, a picture. It still needs your first reading: what did the word mean to you before someone explained it?
                 </p>
                 {term.notes && <p className="text-sm text-amber-900 mb-4">Reviewer note: {term.notes}.</p>}
-                <a href={reviewUrl(term)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded font-semibold transition">
+                <a href={reviewUrl(term)} className="inline-flex items-center bg-amber-400 hover:bg-amber-300 text-slate-900 px-4 py-2 rounded font-semibold transition">
                   Help write this story <ArrowRight className="ml-2 w-4 h-4" />
                 </a>
               </div>

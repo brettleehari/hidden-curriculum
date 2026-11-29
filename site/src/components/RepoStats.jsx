@@ -48,7 +48,7 @@ export default function RepoStats() {
   return (
     <section className="py-16 px-4 bg-gray-50 border-t border-gray-200">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Project Dashboard</h2>
+        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Project Status</h2>
         <p className="text-slate-600 mb-8">Live data from the GitHub repository. Every contribution flows through this pipeline.</p>
 
         {rateLimited && (
@@ -79,10 +79,10 @@ export default function RepoStats() {
           <h3 className="text-lg font-bold text-slate-900 mb-4">Contribution Pipeline</h3>
           <div className="flex flex-col md:flex-row items-center md:items-start gap-2 md:gap-0">
             {[
-              { step: '1', title: 'Submit Term', desc: 'Via website form or GitHub issue', color: 'bg-amber-500' },
-              { step: '2', title: 'GitHub Issue Created', desc: 'Labeled "new-term" and "pending-review"', color: 'bg-blue-500' },
-              { step: '3', title: 'Reviewed and Approved', desc: 'Maintainer reviews, approves, merges', color: 'bg-green-500' },
-              { step: '4', title: 'Live in Dataset', desc: 'CSV updated, HuggingFace synced, site rebuilt', color: 'bg-purple-500', count: live.length },
+              { step: '1', title: 'Build a Row', desc: 'The site form writes the CSV row', color: 'bg-amber-500' },
+              { step: '2', title: 'Open a Pull Request', desc: 'An automated check validates and reports the change', color: 'bg-blue-500' },
+              { step: '3', title: 'Reviewed and Merged', desc: 'A maintainer checks the inclusion criteria', color: 'bg-green-500' },
+              { step: '4', title: 'Live in Dataset', desc: 'Site, HuggingFace mirror and paper rebuild', color: 'bg-purple-500', count: live.length },
             ].map((item, i) => (
               <div key={i} className="flex items-center flex-1">
                 <div className="text-center px-2 flex-1">

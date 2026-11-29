@@ -24,9 +24,9 @@ jobs:
         run: node scripts/validate.js
       - name: Test the pipeline scripts
         run: node --test scripts/test/pipeline.test.js
-      - name: Derived files match the master CSV
+      - name: Report what the pull request changes
+        if: github.event_name == 'pull_request'
         run: |
-          node scripts/csv-to-json.js
-          node scripts/build-paper.js
-          git diff --exit-code -- site/src/data huggingface/README.md paper/ \
-            || (echo "Derived files are stale. Run: node scripts/csv-to-json.js && node scripts/build-paper.js" && exit 1)
+          git fetch --quiet origin "${{ github.base_ref }}" --depth=1
+          git show "origin/${{ github.base_ref }}:data/hidden-curriculum.csv" > "$RUNNER_TEMP/base.csv"
+          node scripts/pr-report.js "$RUNNER_TEMP/base.csv" | tee -a "$GITHUB_STEP_SUMMARY"

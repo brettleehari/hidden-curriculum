@@ -1,0 +1,43 @@
+name: Refresh Derived Files
+# A merged pull request changes only the master CSV. This workflow brings
+# the committed copies of the generated files back in step with it. The
+# site, the mirror and the paper PDF rebuild from the CSV on their own.
+on:
+  push:
+    branches: [main]
+    paths: ['data/**', 'paper/paper.src.md', 'scripts/**']
+
+concurrency:
+  group: dataset-write
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Health gate
+        run: node scripts/validate.js
+      - name: Regenerate
+        run: |
+          node scripts/csv-to-json.js
+          node scripts/build-paper.js
+      - name: Commit when something changed
+        run: |
+          if git diff --quiet -- site/src/data huggingface/README.md paper/; then
+            echo "Derived files already match the master CSV."
+            exit 0
+          fi
+          git config user.name "brettleehari"
+          git config user.email "26477254+brettleehari@users.noreply.github.com"
+          git add site/src/data huggingface/README.md paper/
+          git commit -m "Refresh derived files from the master CSV"
+          git push

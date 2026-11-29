@@ -11,7 +11,9 @@ permissions:
 
 jobs:
   triage:
-    if: contains(github.event.issue.labels.*.name, 'new-term') && github.event.issue.state == 'open'
+    # Issue submissions are off. Contributions arrive as pull requests.
+    # Set the repository variable ISSUE_SUBMISSIONS to "on" to reopen this path.
+    if: vars.ISSUE_SUBMISSIONS == 'on' && contains(github.event.issue.labels.*.name, 'new-term') && github.event.issue.state == 'open'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

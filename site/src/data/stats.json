@@ -35,83 +35,134 @@
       "id": 1,
       "name": "American Sports",
       "count": 7,
-      "candidates": 49
+      "candidates": 49,
+      "nextId": "SPORTS-058"
     },
     {
       "id": 2,
       "name": "Silicon Valley Business",
       "count": 3,
-      "candidates": 50
+      "candidates": 50,
+      "nextId": "BIZ-054"
     },
     {
       "id": 3,
       "name": "Military and Cold War",
       "count": 4,
-      "candidates": 39
+      "candidates": 39,
+      "nextId": "MIL-044"
     },
     {
       "id": 4,
       "name": "American Food Culture",
       "count": 3,
-      "candidates": 21
+      "candidates": 21,
+      "nextId": "FOOD-025"
     },
     {
       "id": 5,
       "name": "American Car Culture",
       "count": 4,
-      "candidates": 20
+      "candidates": 20,
+      "nextId": "CAR-025"
     },
     {
       "id": 6,
       "name": "American Household",
       "count": 4,
-      "candidates": 18
+      "candidates": 18,
+      "nextId": "HOUSE-023"
     },
     {
       "id": 7,
       "name": "Wild West and Frontier",
       "count": 3,
-      "candidates": 16
+      "candidates": 16,
+      "nextId": "FRONTIER-020"
     },
     {
       "id": 8,
       "name": "American Pop Culture",
       "count": 1,
-      "candidates": 12
+      "candidates": 12,
+      "nextId": "POP-014"
     },
     {
       "id": 9,
       "name": "American Industrial Trades",
       "count": 1,
-      "candidates": 13
+      "candidates": 13,
+      "nextId": "TRADE-015"
     },
     {
       "id": 10,
       "name": "Cybersecurity",
       "count": 1,
-      "candidates": 10
+      "candidates": 10,
+      "nextId": "CYBER-012"
     },
     {
       "id": 11,
       "name": "American Hacker Subculture",
       "count": 2,
-      "candidates": 9
+      "candidates": 9,
+      "nextId": "HACK-012"
     },
     {
       "id": 12,
       "name": "American Slang",
       "count": 0,
-      "candidates": 7
+      "candidates": 7,
+      "nextId": "SLANG-009"
     },
     {
       "id": 13,
       "name": "AI and Machine Learning",
       "count": 0,
-      "candidates": 24
+      "candidates": 24,
+      "nextId": "AI-025"
     }
   ],
   "emptyDomains": [
     "American Slang",
     "AI and Machine Learning"
+  ],
+  "columns": [
+    "term_id",
+    "term",
+    "status",
+    "domain",
+    "subdomain",
+    "domain_id",
+    "term_type",
+    "source_image",
+    "image_teaches",
+    "software_meaning",
+    "outsider_reading",
+    "outsider_reading_type",
+    "lost_connotation",
+    "acquired_through",
+    "insider_transparency",
+    "bridge_note",
+    "neutral_alternative",
+    "mental_model_status",
+    "origin_confidence",
+    "origin_source",
+    "where_it_appears",
+    "usage_example",
+    "is_metaphor",
+    "is_american_specific",
+    "in_active_use",
+    "layer_1",
+    "n_annotators",
+    "guess_rate_us",
+    "guess_rate_non_us",
+    "intuition_gap",
+    "reject_reason",
+    "notes",
+    "contributor",
+    "source_citation",
+    "reviewed_by",
+    "reviewed_on"
   ]
 }

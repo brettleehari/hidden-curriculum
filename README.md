@@ -47,39 +47,47 @@ The goal is not to judge. It is to make invisible cultural assumptions visible.
 - **For machines:** HuggingFace serves the same rows as a typed table. `data/schema.json` lists the columns. `data/codebook.md` defines every coded value.
 - **For the paper:** counts in the prose are tokens and the tables are data blocks in `paper/paper.src.md`. `scripts/build-paper.js` fills them from the master file.
 
-The pipeline is event driven. A push touching `data/` starts the gate, the site build, the mirror sync, and the paper build. A check in `validate.yml` fails any pull request whose derived files are out of step with the master file.
+The pipeline is event driven. A push touching `data/` starts the gate, the site build, the mirror sync, and the paper build. Contributors change the CSV only. On merge, a workflow regenerates the committed copies of the derived files.
 
 Current counts live in the [dataset card](huggingface/README.md). They regenerate on every change.
 
 ## The Review Line
 
+Contributions arrive as pull requests against the master CSV. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ```
-Contributor submits a term (site form or GitHub issue form)
+Contributor fills the form on the site
+  the form writes the CSV row; new terms enter as "candidate"
         |
         v
-Triage (triage-submission.yml)
-  automated review: required fields, minimum detail, domain, duplicates
-  label: ready-for-review, needs-changes, or duplicate
+Pull request (GitHub web editor makes the fork)
+        |
+        v
+Validate Dataset check
+  schema, coded values, domains, duplicates
+  change report: rows added, changed, removed
+  blocks deleted rows and hand-edited measurement columns
         |
         v
 Maintainer review
-  three inclusion criteria, then the "approved" label, then close the issue
+  three inclusion criteria; status moves to "validated" when all hold
         |
         v
-Process (process-approved.yml)
-  gate runs again, term gets an ID, row lands in the master CSV,
-  full dataset is validated, candidate backlog shrinks
+Merge to main  (the event everything else follows)
+        |
+        +--> story site rebuilds, with the paper PDF
+        +--> HuggingFace mirror syncs
+        +--> generated files in the repo refresh
         |
         v
-Site rebuilds, HuggingFace mirror syncs
-        |
-        v
-Weekly health check (health-check.yml)
+Weekly health check
   master CSV valid, mirror identical to master, site serving
   opens an issue on any failure
 ```
 
-A submission failing the gate at approval time is reopened with the reasons. Nothing reaches the master file without passing `scripts/validate.js`.
+Nothing reaches the site, the mirror, or the paper without passing `scripts/validate.js`.
+
+Submission through GitHub issues is built and switched off. Set the repository variable `ISSUE_SUBMISSIONS` to `on` and move the template back from `.github/ISSUE_TEMPLATE_disabled/` to reopen it.
 
 ### Inclusion criteria
 
@@ -94,7 +102,6 @@ A submission failing the gate at approval time is reopened with the reasons. Not
 - Domain is one of the 13, and `domain_id` and the `term_id` prefix agree with it
 - No duplicate IDs, no duplicate terms (slash variants count: lint and lint/linter collide)
 - Every coded value is in the codebook; a confirmed mental model is complete
-- A submission matching a candidate promotes the candidate row instead of adding a second one
 - No spreadsheet formula characters, control characters, or oversized fields
 
 ## Run It Locally
@@ -117,15 +124,14 @@ node scripts/issue-to-csv.js --check --file issue.json
 
 ## Maintainer Guide
 
-1. Open the issue. Read the automated review comment.
-2. Check the three inclusion criteria and the Layer 1 answer.
-3. Edit the issue body to fix small problems. The review reruns on every edit.
-4. Add the `approved` label and close the issue.
-5. The term appears on the site and on HuggingFace within a few minutes.
+1. Open the pull request. Read the change report in the summary of the "Validate Dataset" check.
+2. Check the three inclusion criteria.
+3. Edit the row in the pull request if needed. To validate a term, set `status` to `validated`; the check then requires the full record.
+4. Merge. The term appears on the site, on HuggingFace, and in the paper within a few minutes.
 
-To reject, close the issue without the `approved` label.
+`node scripts/validate.js --queue` lists every open review question in the dataset.
 
-One-time setup for a new repository: `scripts/setup-repo.sh` creates the labels. Add an `HF_TOKEN` secret with write access to the HuggingFace dataset. Set GitHub Pages to deploy from GitHub Actions.
+One-time setup for a new repository: add an `HF_TOKEN` secret with write access to the HuggingFace dataset, and set GitHub Pages to deploy from GitHub Actions.
 
 ## Dataset Schema
 

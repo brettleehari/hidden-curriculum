@@ -1,314 +1,243 @@
-import { useState } from 'react';
-import { Send, CheckCircle, AlertCircle } from 'lucide-react';
-import { submitTerm } from '../utils/submitTerm';
+import { useState, useEffect, useMemo } from 'react';
+import { Copy, Check, ExternalLink, ChevronDown } from 'lucide-react';
+import terms from '../data/terms.json';
+import stats from '../data/stats.json';
+import { REPO_URL } from '../config';
 
-const domains = [
-  'American Sports',
-  'Silicon Valley Business',
-  'Military and Cold War',
-  'American Food Culture',
-  'American Car Culture',
-  'American Household',
-  'Wild West and Frontier',
-  'American Pop Culture',
-  'American Industrial Trades',
-  'Cybersecurity',
-  'American Hacker Subculture',
-  'American Slang',
-  'AI and Machine Learning',
-  'Other',
-];
+const EDIT_URL = `${REPO_URL}/edit/main/data/hidden-curriculum.csv`;
+const byId = Object.fromEntries(terms.map((t) => [t.term_id, t]));
 
-const initialFormData = {
-  term: '',
-  cultural_domain: 'American Sports',
-  what_americans_see: '',
-  image_teaches: '',
-  what_software_means: '',
-  where_it_appears: '',
-  what_non_americans_read: '',
-  affects_all_non_americans: 'yes',
-  neutral_alternative: '',
-  contributor_name: '',
-  contributor_country: '',
-  personal_story: '',
+const blank = {
+  term: '', domain_id: '1', software_meaning: '', outsider_reading: '',
+  source_image: '', image_teaches: '', where_it_appears: '', layer_1: '',
+  neutral_alternative: '', contributor: '', country: '',
 };
 
+// Keep a pasted value on one CSV line and stop spreadsheet formulas.
+// \s covers line breaks and tabs; the filter drops any other control character.
+const tidy = (v) => [...String(v || '')].filter((c) => c >= ' ' || /\s/.test(c)).join('').replace(/\s+/g, ' ').trim().replace(/^[=+@]+/, '');
+const csvCell = (v) => (/[",]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+
+function readHash() {
+  const m = window.location.hash.match(/^#\/contribute\/([A-Z]+-\d{3})$/);
+  return m && byId[m[1]] && byId[m[1]].status === 'candidate' ? byId[m[1]] : null;
+}
+
+// A term in review arrives with what the backlog already knows about it.
+const fromTerm = (t) => (t ? {
+  ...blank,
+  term: t.term,
+  domain_id: String(t.domain_id),
+  software_meaning: t.software_meaning || '',
+  source_image: t.source_image || '',
+} : blank);
+
+const field = 'w-full px-4 py-2 border border-slate-400 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500';
+const label = 'block text-sm font-semibold text-slate-900 mb-1';
+const hint = 'text-sm text-slate-600 mb-2';
+
+// Contributions arrive as pull requests. This form builds the CSV row and
+// walks the contributor through GitHub's web editor. No account on any
+// other service, no server.
 export default function ContributeForm() {
-  const [formData, setFormData] = useState(initialFormData);
-  const [status, setStatus] = useState(null); // null | 'success' | 'error'
-  const [submitting, setSubmitting] = useState(false);
-  const [lastSubmission, setLastSubmission] = useState(null);
+  const [existing, setExisting] = useState(readHash);
+  const [form, setForm] = useState(() => fromTerm(readHash()));
+  const [built, setBuilt] = useState(false);
+  const [copied, setCopied] = useState(false);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-  };
+  useEffect(() => {
+    const scroll = () => document.getElementById('contribute')?.scrollIntoView({ behavior: 'smooth' });
+    const onHash = () => {
+      const t = readHash();
+      setExisting(t);
+      setForm(fromTerm(t));
+      setBuilt(false);
+      if (t) scroll();
+    };
+    window.addEventListener('hashchange', onHash);
+    if (readHash()) scroll();
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setSubmitting(true);
-    setStatus(null);
+  const set = (e) => { setBuilt(false); setForm((f) => ({ ...f, [e.target.name]: e.target.value })); };
+  const domain = stats.byDomain.find((d) => String(d.id) === form.domain_id);
 
+  const { row, termId } = useMemo(() => {
+    // An existing candidate keeps its ID while its domain is unchanged.
+    const keep = existing && String(existing.domain_id) === form.domain_id;
+    const id = keep ? existing.term_id : domain.nextId;
+    const note = form.country ? `Contributor raised in ${tidy(form.country)}` : '';
+    const record = {
+      ...(existing || {}),
+      term_id: id,
+      term: tidy(form.term),
+      status: 'candidate',
+      domain: domain.name,
+      domain_id: String(domain.id),
+      source_image: tidy(form.source_image),
+      image_teaches: tidy(form.image_teaches),
+      software_meaning: tidy(form.software_meaning),
+      outsider_reading: tidy(form.outsider_reading),
+      where_it_appears: tidy(form.where_it_appears),
+      neutral_alternative: tidy(form.neutral_alternative),
+      mental_model_status: tidy(form.image_teaches) ? 'draft' : '',
+      layer_1: form.layer_1,
+      notes: [existing?.notes, note].filter(Boolean).join('. '),
+      contributor: tidy(form.contributor) || existing?.contributor || 'Community contributor',
+      source_citation: existing?.source_citation || 'Community contribution',
+    };
+    return { termId: id, row: stats.columns.map((c) => csvCell(String(record[c] ?? ''))).join(',') };
+  }, [form, existing, domain]);
+
+  const duplicate = !existing && form.term.trim()
+    && terms.find((t) => t.term.toLowerCase().split('/').map((s) => s.trim()).includes(form.term.trim().toLowerCase()));
+
+  const copy = async () => {
     try {
-      const result = await submitTerm(formData);
-      if (result.success) {
-        setLastSubmission({ ...formData, issueUrl: result.issueUrl, mode: result.mode });
-        setStatus('success');
-        setFormData(initialFormData);
-      } else {
-        setStatus('error');
-      }
+      await navigator.clipboard.writeText(row);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
     } catch {
-      setStatus('error');
-    } finally {
-      setSubmitting(false);
+      setCopied(false);
     }
   };
 
   return (
-    <section className="py-16 px-4 bg-gradient-to-br from-blue-50 to-slate-50">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">Contribute a Term</h2>
-        <p className="text-slate-600 mb-8">Found a culturally-embedded term in software engineering? Share it. An automated check reviews your submission first, then a maintainer. Approved terms enter the dataset, this site, and the HuggingFace mirror.</p>
+    <section id="contribute" className="py-16 px-4 bg-slate-50 border-t border-slate-200">
+      <div className="max-w-3xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Add a Term</h2>
+        <p className="text-lg text-slate-700 mb-2">
+          You only need two things: a term, and what you first thought it meant. If you grew up outside the United States, your first reading is the evidence this project needs.
+        </p>
+        <p className="text-slate-600 mb-8">
+          Terms arrive as pull requests on GitHub. This form writes the row for you. You need a GitHub account.
+        </p>
 
-        {status === 'success' && lastSubmission && (
-          <div className="mb-8 bg-green-50 border border-green-200 rounded-lg p-6">
-            <div className="flex items-start gap-3">
-              <CheckCircle className="w-6 h-6 text-green-600 flex-shrink-0 mt-0.5" />
-              <div className="flex-1">
-                <h3 className="text-lg font-bold text-green-900 mb-2">{lastSubmission.mode === 'github' ? 'One Step Left' : 'Submission Received'}</h3>
-                <p className="text-green-800 mb-4">{lastSubmission.mode === 'github' ? 'A GitHub issue opened in a new tab with your answers filled in. Press "Submit new issue" there to send your term for review.' : 'Your term is recorded and waiting for review. Thank you for contributing to the Hidden Curriculum.'}</p>
-                <div className="bg-white p-4 rounded border border-green-100 text-sm space-y-1">
-                  <div><span className="font-semibold text-slate-900">Term:</span> {lastSubmission.term}</div>
-                  <div><span className="font-semibold text-slate-900">Domain:</span> {lastSubmission.cultural_domain}</div>
-                  {lastSubmission.contributor_name && (
-                    <div><span className="font-semibold text-slate-900">From:</span> {lastSubmission.contributor_name}{lastSubmission.contributor_country && ` (${lastSubmission.contributor_country})`}</div>
-                  )}
-                  {lastSubmission.issueUrl && (
-                    <div>
-                      <a href={lastSubmission.issueUrl} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
-                        {lastSubmission.mode === 'github' ? 'Open the prefilled issue again' : 'View your submission on GitHub'}
-                      </a>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
+        {existing && (
+          <div className="mb-6 bg-amber-50 border border-amber-300 rounded-lg p-4 text-amber-950">
+            You are completing <strong>{existing.term}</strong> ({existing.term_id}), a term already in review.{' '}
+            <a href="#contribute" className="underline font-semibold">Start a new term instead</a>
           </div>
         )}
 
-        {status === 'error' && (
-          <div className="mb-8 bg-red-50 border border-red-200 rounded-lg p-6">
-            <div className="flex items-start gap-3">
-              <AlertCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <h3 className="text-lg font-bold text-red-900 mb-2">Submission Failed</h3>
-                <p className="text-red-800">Something went wrong. Please try again.</p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-md p-8 space-y-6">
+        <form onSubmit={(e) => { e.preventDefault(); setBuilt(true); }} className="bg-white rounded-xl border border-slate-200 p-6 md:p-8 space-y-6">
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-semibold text-slate-900 mb-2">
-                Term <span className="text-red-600">*</span>
-              </label>
-              <input
-                type="text"
-                name="term"
-                value={formData.term}
-                onChange={handleChange}
-                required
-                placeholder="e.g., playbook, sprint, fork"
-                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
-              />
+              <label className={label} htmlFor="c-term">The term</label>
+              <input id="c-term" name="term" value={form.term} onChange={set} required readOnly={!!existing} placeholder="e.g. ballpark figure" className={field} />
+              {duplicate && (
+                <p className="text-sm text-rose-700 mt-2">
+                  Already in the dataset as {duplicate.term_id}.{' '}
+                  {duplicate.status === 'candidate'
+                    ? <a className="underline font-semibold" href={`#/contribute/${duplicate.term_id}`}>Complete it instead</a>
+                    : <a className="underline font-semibold" href={`#/term/${duplicate.term_id}`}>Read its story</a>}
+                </p>
+              )}
             </div>
             <div>
-              <label className="block text-sm font-semibold text-slate-900 mb-2">
-                Cultural Origin / Domain <span className="text-red-600">*</span>
-              </label>
-              <select
-                name="cultural_domain"
-                value={formData.cultural_domain}
-                onChange={handleChange}
-                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
-              >
-                {domains.map(d => <option key={d} value={d}>{d}</option>)}
+              <label className={label} htmlFor="c-domain">Where does the picture come from?</label>
+              <select id="c-domain" name="domain_id" value={form.domain_id} onChange={set} className={field}>
+                {stats.byDomain.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
               </select>
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-slate-900 mb-2">
-              What Americans See <span className="text-red-600">*</span>
-            </label>
-            <textarea
-              name="what_americans_see"
-              value={formData.what_americans_see}
-              onChange={handleChange}
-              required
-              placeholder="What does this word mean in American daily life?"
-              rows="3"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
-            />
+            <label className={label} htmlFor="c-outsider">What did you think it meant the first time?</label>
+            <p className={hint}>Your honest first reading, even if it was "nothing at all".</p>
+            <textarea id="c-outsider" name="outsider_reading" value={form.outsider_reading} onChange={set} required minLength={10} rows={2} className={field} />
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-slate-900 mb-2">
-              What the Image Teaches <span className="text-slate-500 font-normal">(optional)</span>
-            </label>
-            <textarea
-              name="image_teaches"
-              value={formData.image_teaches}
-              onChange={handleChange}
-              rows={2}
-              placeholder="What does the picture let an American infer for free? e.g., Contained; safe; mess stays inside; play freely"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
-            />
+            <label className={label} htmlFor="c-meaning">What does it mean at work?</label>
+            <textarea id="c-meaning" name="software_meaning" value={form.software_meaning} onChange={set} required minLength={10} rows={2} className={field} />
           </div>
 
-          <div>
-            <label className="block text-sm font-semibold text-slate-900 mb-2">
-              What Software Means <span className="text-red-600">*</span>
-            </label>
-            <textarea
-              name="what_software_means"
-              value={formData.what_software_means}
-              onChange={handleChange}
-              required
-              placeholder="The technical definition in software engineering"
-              rows="3"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-slate-900 mb-2">
-              Where It Appears
-            </label>
-            <input
-              type="text"
-              name="where_it_appears"
-              value={formData.where_it_appears}
-              onChange={handleChange}
-              placeholder="Tools, frameworks, contexts (e.g., Ansible, Git, AWS)"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-slate-900 mb-2">
-              What Non-Americans Read <span className="text-red-600">*</span>
-            </label>
-            <textarea
-              name="what_non_americans_read"
-              value={formData.what_non_americans_read}
-              onChange={handleChange}
-              required
-              placeholder="What would someone outside America think this means?"
-              rows="3"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-slate-900 mb-3">
-              Affects All Non-Americans? <span className="text-red-600">*</span>
-            </label>
-            <p className="text-sm text-slate-600 mb-3">Does this confuse even native English speakers outside the US?</p>
-            <div className="flex gap-6">
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="radio"
-                  name="affects_all_non_americans"
-                  value="yes"
-                  checked={formData.affects_all_non_americans === 'yes'}
-                  onChange={handleChange}
-                  className="w-4 h-4"
-                />
-                <span className="text-slate-700">Yes (Cultural barrier, Layer 1)</span>
-              </label>
-              <label className="flex items-center gap-2 cursor-pointer">
-                <input
-                  type="radio"
-                  name="affects_all_non_americans"
-                  value="no"
-                  checked={formData.affects_all_non_americans === 'no'}
-                  onChange={handleChange}
-                  className="w-4 h-4"
-                />
-                <span className="text-slate-700">No (Linguistic only, Layer 2)</span>
-              </label>
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-semibold text-slate-900 mb-2">
-              Neutral Alternative
-            </label>
-            <input
-              type="text"
-              name="neutral_alternative"
-              value={formData.neutral_alternative}
-              onChange={handleChange}
-              placeholder="A culturally-neutral replacement, if one exists"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
-            />
-          </div>
-
-          <div className="border-t border-slate-200 pt-6">
-            <p className="text-sm font-semibold text-slate-700 mb-4">Optional Information</p>
-            <div className="grid md:grid-cols-2 gap-6 mb-6">
+          <details className="group border border-slate-200 rounded-lg">
+            <summary className="flex items-center justify-between cursor-pointer px-4 py-3 font-semibold text-slate-900 select-none">
+              More detail, if you have it
+              <ChevronDown className="w-5 h-5 transition group-open:rotate-180" />
+            </summary>
+            <div className="px-4 pb-4 space-y-5">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">Your Name</label>
-                <input
-                  type="text"
-                  name="contributor_name"
-                  value={formData.contributor_name}
-                  onChange={handleChange}
-                  placeholder="Your name"
-                  className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
-                />
+                <label className={label} htmlFor="c-image">The picture an American has</label>
+                <p className={hint}>The scene from American life, not the software.</p>
+                <textarea id="c-image" name="source_image" value={form.source_image} onChange={set} rows={2} className={field} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-2">Your Country</label>
-                <input
-                  type="text"
-                  name="contributor_country"
-                  value={formData.contributor_country}
-                  onChange={handleChange}
-                  placeholder="Where you are based"
-                  className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
-                />
+                <label className={label} htmlFor="c-teaches">What the picture teaches</label>
+                <p className={hint}>Short phrases separated by semicolons. e.g. Contained; safe; mess stays inside</p>
+                <textarea id="c-teaches" name="image_teaches" value={form.image_teaches} onChange={set} rows={2} className={field} />
+              </div>
+              <div>
+                <label className={label} htmlFor="c-where">Where you met it</label>
+                <input id="c-where" name="where_it_appears" value={form.where_it_appears} onChange={set} placeholder="A tool, a meeting, a document" className={field} />
+              </div>
+              <fieldset>
+                <legend className={label}>Would a native English speaker from outside the United States understand it?</legend>
+                <div className="flex flex-wrap gap-6 mt-1">
+                  {[['yes', 'No, they would be lost too'], ['no', 'Yes, they would manage'], ['', 'Not sure']].map(([v, text]) => (
+                    <label key={text} className="flex items-center gap-2 cursor-pointer">
+                      <input type="radio" name="layer_1" value={v} checked={form.layer_1 === v} onChange={set} className="w-4 h-4" />
+                      <span className="text-slate-800">{text}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <div>
+                <label className={label} htmlFor="c-alt">A plain alternative</label>
+                <input id="c-alt" name="neutral_alternative" value={form.neutral_alternative} onChange={set} className={field} />
+              </div>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label className={label} htmlFor="c-name">Your name, for credit</label>
+                  <input id="c-name" name="contributor" value={form.contributor} onChange={set} className={field} />
+                </div>
+                <div>
+                  <label className={label} htmlFor="c-country">Where you grew up</label>
+                  <input id="c-country" name="country" value={form.country} onChange={set} className={field} />
+                </div>
               </div>
             </div>
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">Your Story</label>
-              <textarea
-                name="personal_story"
-                value={formData.personal_story}
-                onChange={handleChange}
-                placeholder="Share your personal experience with this term"
-                rows="3"
-                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
-              />
-            </div>
-          </div>
+          </details>
 
-          <div>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="flex items-center gap-2 bg-amber-500 hover:bg-amber-600 disabled:bg-amber-300 text-white font-bold py-3 px-6 rounded-lg transition"
-            >
-              <Send className="w-5 h-5" />
-              {submitting ? 'Submitting...' : 'Submit Your Term'}
-            </button>
-          </div>
+          <button type="submit" className="bg-amber-400 hover:bg-amber-300 text-slate-900 px-6 py-3 rounded-lg font-semibold transition">
+            Build my row
+          </button>
         </form>
+
+        {built && (
+          <div className="mt-8 bg-white rounded-xl border-2 border-green-300 p-6 md:p-8" aria-live="polite">
+            <h3 className="text-xl font-bold text-slate-900 mb-1">Your row is ready</h3>
+            <p className="text-slate-700 mb-4">ID <code className="bg-slate-100 px-1.5 py-0.5 rounded">{termId}</code>. Three steps turn it into a pull request.</p>
+            <pre className="bg-slate-900 text-slate-100 text-xs rounded-lg p-4 overflow-x-auto whitespace-pre-wrap break-all mb-4">{row}</pre>
+            <ol className="space-y-4 text-slate-800">
+              <li className="flex flex-wrap items-center gap-3">
+                <span className="font-bold">1.</span>
+                <button onClick={copy} className="inline-flex items-center bg-slate-900 hover:bg-slate-700 text-white px-4 py-2 rounded font-semibold transition">
+                  {copied ? <Check className="mr-2 w-4 h-4" /> : <Copy className="mr-2 w-4 h-4" />}{copied ? 'Copied' : 'Copy row'}
+                </button>
+              </li>
+              <li className="flex flex-wrap items-center gap-3">
+                <span className="font-bold">2.</span>
+                <a href={EDIT_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-slate-900 hover:bg-slate-700 text-white px-4 py-2 rounded font-semibold transition">
+                  Open the file on GitHub <ExternalLink className="ml-2 w-4 h-4" />
+                </a>
+                <span className="basis-full text-sm text-slate-600">
+                  {existing && termId === existing.term_id
+                    ? `Find the line starting with ${termId} and replace the whole line with your row.`
+                    : 'Scroll to the end of the file and paste your row on a new line.'}
+                </span>
+              </li>
+              <li>
+                <span className="font-bold">3.</span> Press "Commit changes", then "Create pull request". Suggested title: <em>Add term: {tidy(form.term)}</em>
+              </li>
+            </ol>
+            <p className="mt-5 text-sm text-slate-600">
+              An automated check validates your row and reports what changed. A maintainer reviews it. After the merge, your term appears here, on HuggingFace, and in the paper's appendix.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

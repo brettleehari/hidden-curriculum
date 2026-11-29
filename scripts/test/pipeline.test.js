@@ -147,3 +147,28 @@ test('thin, malformed and formula-injection submissions are rejected', () => {
   const empty = evaluateSubmission(parseIssueBody('hello'), records);
   assert.strictEqual(empty.status, 'needs-changes');
 });
+
+test('site copy does not use the terms the dataset documents', () => {
+  // The site explains these words. It should not lean on them in its own
+  // prose. A line may opt out with the comment: copy-check-ignore
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const { readTable, CSV_PATH, termKeys } = require('../lib/dataset');
+  const words = readTable(CSV_PATH).records
+    .filter((r) => r.status === 'validated')
+    .flatMap((r) => termKeys(r.term))
+    .filter((w) => w.length >= 4);
+  const dir = path.join(__dirname, '..', '..', 'site', 'src', 'components');
+  const hits = [];
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.jsx'))) {
+    fs.readFileSync(path.join(dir, file), 'utf-8').split('\n').forEach((line, i) => {
+      if (line.includes('copy-check-ignore')) return;
+      // Only text a visitor reads: JSX text and quoted strings with a space in them.
+      const visible = [...line.matchAll(/>([^<>{}]+)</g), ...line.matchAll(/'([^']* [^']*)'/g)].map((m) => m[1]).join(' ').toLowerCase();
+      for (const w of words) {
+        if (new RegExp(`\\b${w.replace(/[^a-z0-9 ]/g, '.')}\\b`).test(visible)) hits.push(`${file}:${i + 1} uses "${w}"`);
+      }
+    });
+  }
+  assert.deepStrictEqual(hits, []);
+});

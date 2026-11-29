@@ -6,7 +6,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { ROOT, CSV_PATH, readTable, datasetStats, plain } = require('./lib/dataset');
+const { ROOT, CSV_PATH, COLUMNS, DOMAINS, readTable, datasetStats, nextTermId, plain } = require('./lib/dataset');
 
 const outDir = path.join(ROOT, 'site', 'src', 'data');
 fs.mkdirSync(outDir, { recursive: true });
@@ -22,6 +22,10 @@ const terms = records.filter((r) => r.status !== 'rejected').map((r) => {
 fs.writeFileSync(path.join(outDir, 'terms.json'), JSON.stringify(terms) + '\n');
 
 const stats = datasetStats(records);
+// The contribute form builds a CSV row in the browser. It needs the column
+// order and the next free ID in each domain.
+stats.columns = COLUMNS;
+for (const d of stats.byDomain) d.nextId = nextTermId(DOMAINS.find((x) => x.id === d.id), records);
 fs.writeFileSync(path.join(outDir, 'stats.json'), JSON.stringify(stats, null, 2) + '\n');
 
 const tally = (obj) => Object.entries(obj).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(', ') || 'none yet';

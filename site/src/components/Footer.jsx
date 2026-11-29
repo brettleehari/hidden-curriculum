@@ -28,6 +28,11 @@ export default function Footer() {
                   <ExternalLink className="w-4 h-4" /> GitHub Repository
                 </a>
               </li>
+              <li>
+                <a href="#/project" className="text-amber-400 hover:text-amber-300 transition flex items-center gap-2">
+                  <ArrowRight className="w-4 h-4" /> Project status
+                </a>
+              </li>
             </ul>
           </div>
           <div>

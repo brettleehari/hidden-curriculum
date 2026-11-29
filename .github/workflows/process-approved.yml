@@ -12,7 +12,8 @@ concurrency:
 
 jobs:
   process:
-    if: contains(github.event.issue.labels.*.name, 'approved') && contains(github.event.issue.labels.*.name, 'new-term')
+    # Off unless the repository variable ISSUE_SUBMISSIONS is "on".
+    if: vars.ISSUE_SUBMISSIONS == 'on' && contains(github.event.issue.labels.*.name, 'approved') && contains(github.event.issue.labels.*.name, 'new-term')
     runs-on: ubuntu-latest
     permissions:
       contents: write

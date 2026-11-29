@@ -4,65 +4,267 @@
   "description": "One row per term. Column order follows x-columns. Human definitions and examples live in data/codebook.md.",
   "type": "object",
   "x-columns": [
-    "term_id", "term", "status", "domain", "subdomain", "domain_id", "term_type",
-    "source_image", "image_teaches", "software_meaning", "outsider_reading",
-    "outsider_reading_type", "lost_connotation", "acquired_through",
-    "insider_transparency", "bridge_note", "neutral_alternative", "mental_model_status",
-    "origin_confidence", "origin_source", "where_it_appears", "usage_example",
-    "is_metaphor", "is_american_specific", "in_active_use",
-    "layer_1", "n_annotators", "guess_rate_us", "guess_rate_non_us", "intuition_gap",
-    "reject_reason", "notes", "contributor", "source_citation", "reviewed_by", "reviewed_on"
+    "term_id",
+    "term",
+    "status",
+    "domain",
+    "subdomain",
+    "domain_id",
+    "term_type",
+    "source_image",
+    "image_teaches",
+    "software_meaning",
+    "outsider_reading",
+    "outsider_reading_type",
+    "lost_connotation",
+    "acquired_through",
+    "insider_transparency",
+    "bridge_note",
+    "neutral_alternative",
+    "mental_model_status",
+    "origin_confidence",
+    "origin_source",
+    "where_it_appears",
+    "usage_example",
+    "is_metaphor",
+    "is_american_specific",
+    "in_active_use",
+    "layer_1",
+    "n_annotators",
+    "guess_rate_us",
+    "guess_rate_non_us",
+    "intuition_gap",
+    "reject_reason",
+    "notes",
+    "contributor",
+    "source_citation",
+    "reviewed_by",
+    "reviewed_on"
   ],
   "x-required-by-status": {
-    "candidate": ["term_id", "term", "status", "domain", "domain_id", "source_image", "software_meaning"],
-    "validated": ["term_id", "term", "status", "domain", "domain_id", "source_image", "software_meaning", "outsider_reading", "layer_1"],
-    "rejected": ["term_id", "term", "status", "domain", "domain_id", "reject_reason"]
+    "candidate": [
+      "term_id",
+      "term",
+      "status",
+      "domain",
+      "domain_id",
+      "software_meaning"
+    ],
+    "validated": [
+      "term_id",
+      "term",
+      "status",
+      "domain",
+      "domain_id",
+      "source_image",
+      "software_meaning",
+      "outsider_reading",
+      "layer_1"
+    ],
+    "rejected": [
+      "term_id",
+      "term",
+      "status",
+      "domain",
+      "domain_id",
+      "reject_reason"
+    ]
   },
   "x-mental-model-block": [
-    "source_image", "image_teaches", "outsider_reading", "outsider_reading_type",
-    "lost_connotation", "acquired_through", "insider_transparency", "bridge_note"
+    "source_image",
+    "image_teaches",
+    "outsider_reading",
+    "outsider_reading_type",
+    "lost_connotation",
+    "acquired_through",
+    "insider_transparency",
+    "bridge_note"
   ],
-  "x-measured": ["n_annotators", "guess_rate_us", "guess_rate_non_us", "intuition_gap"],
+  "x-measured": [
+    "n_annotators",
+    "guess_rate_us",
+    "guess_rate_non_us",
+    "intuition_gap"
+  ],
   "properties": {
-    "term_id": { "type": "string", "pattern": "^[A-Z]+-[0-9]{3}$" },
-    "term": { "type": "string", "minLength": 1 },
-    "status": { "type": "string", "enum": ["validated", "candidate", "rejected"] },
-    "domain": { "type": "string" },
-    "subdomain": { "type": "string" },
-    "domain_id": { "type": "integer", "minimum": 1, "maximum": 13 },
-    "term_type": { "type": "string", "enum": ["technical_term", "tool_name", "workplace_idiom"] },
-    "source_image": { "type": "string", "minLength": 10 },
-    "image_teaches": { "type": "string" },
-    "software_meaning": { "type": "string", "minLength": 10 },
-    "outsider_reading": { "type": "string", "minLength": 10 },
-    "outsider_reading_type": { "type": "string", "enum": ["opaque", "misleading", "literal"] },
-    "lost_connotation": { "type": "string" },
+    "term_id": {
+      "type": "string",
+      "pattern": "^[A-Z]+-[0-9]{3}$"
+    },
+    "term": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "validated",
+        "candidate",
+        "rejected"
+      ]
+    },
+    "domain": {
+      "type": "string"
+    },
+    "subdomain": {
+      "type": "string"
+    },
+    "domain_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 13
+    },
+    "term_type": {
+      "type": "string",
+      "enum": [
+        "technical_term",
+        "tool_name",
+        "workplace_idiom"
+      ]
+    },
+    "source_image": {
+      "type": "string",
+      "minLength": 10
+    },
+    "image_teaches": {
+      "type": "string"
+    },
+    "software_meaning": {
+      "type": "string",
+      "minLength": 10
+    },
+    "outsider_reading": {
+      "type": "string",
+      "minLength": 10
+    },
+    "outsider_reading_type": {
+      "type": "string",
+      "enum": [
+        "opaque",
+        "misleading",
+        "literal"
+      ]
+    },
+    "lost_connotation": {
+      "type": "string"
+    },
     "acquired_through": {
       "type": "string",
       "x-multi": true,
-      "enum": ["childhood", "household", "sport", "daily_life", "tv_film", "school_history", "workplace", "subculture"]
+      "enum": [
+        "childhood",
+        "household",
+        "sport",
+        "daily_life",
+        "tv_film",
+        "school_history",
+        "workplace",
+        "subculture"
+      ]
     },
-    "insider_transparency": { "type": "string", "enum": ["high", "medium", "low"] },
-    "bridge_note": { "type": "string" },
-    "neutral_alternative": { "type": "string" },
-    "mental_model_status": { "type": "string", "enum": ["draft", "confirmed"] },
-    "origin_confidence": { "type": "string", "enum": ["attested", "popular_association", "disputed"] },
-    "origin_source": { "type": "string" },
-    "where_it_appears": { "type": "string" },
-    "usage_example": { "type": "string" },
-    "is_metaphor": { "type": "string", "enum": ["yes", "no"] },
-    "is_american_specific": { "type": "string", "enum": ["yes", "no"] },
-    "in_active_use": { "type": "string", "enum": ["yes", "no"] },
-    "layer_1": { "type": "string", "enum": ["yes", "no"] },
-    "n_annotators": { "type": "integer", "minimum": 0 },
-    "guess_rate_us": { "type": "number", "minimum": 0, "maximum": 1 },
-    "guess_rate_non_us": { "type": "number", "minimum": 0, "maximum": 1 },
-    "intuition_gap": { "type": "number", "minimum": -1, "maximum": 1 },
-    "reject_reason": { "type": "string" },
-    "notes": { "type": "string" },
-    "contributor": { "type": "string" },
-    "source_citation": { "type": "string" },
-    "reviewed_by": { "type": "string" },
-    "reviewed_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+    "insider_transparency": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "bridge_note": {
+      "type": "string"
+    },
+    "neutral_alternative": {
+      "type": "string"
+    },
+    "mental_model_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "confirmed"
+      ]
+    },
+    "origin_confidence": {
+      "type": "string",
+      "enum": [
+        "attested",
+        "popular_association",
+        "disputed"
+      ]
+    },
+    "origin_source": {
+      "type": "string"
+    },
+    "where_it_appears": {
+      "type": "string"
+    },
+    "usage_example": {
+      "type": "string"
+    },
+    "is_metaphor": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "is_american_specific": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "in_active_use": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "layer_1": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "n_annotators": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "guess_rate_us": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "guess_rate_non_us": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "intuition_gap": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+    },
+    "reject_reason": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "contributor": {
+      "type": "string"
+    },
+    "source_citation": {
+      "type": "string"
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "reviewed_on": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    }
   }
 }

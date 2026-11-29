@@ -3,7 +3,7 @@ import { Search, ArrowRight, Database } from 'lucide-react';
 import terms from '../data/terms.json';
 import stats from '../data/stats.json';
 import { DATASET_URL } from '../config';
-import { DOMAIN_STYLE, ACQUIRED, OUTSIDER, TRANSPARENCY, split, termHash } from '../lib/story';
+import { DOMAIN_STYLE, ACQUIRED, OUTSIDER, TRANSPARENCY, split, termHash, openQuestions } from '../lib/story';
 import StoryDetail, { StoryArc } from './StoryDetail';
 
 const validated = terms.filter((t) => t.status === 'validated');
@@ -72,12 +72,17 @@ function StoryCard({ term }) {
     >
       <div className="flex items-center justify-between gap-2 mb-3">
         <span className={`px-2 py-0.5 rounded text-xs font-semibold ${style.badge}`}>{term.domain}</span>
-        {isCandidate && <span className="text-xs font-semibold text-amber-700">In review</span>}
+        {isCandidate && <span className="text-xs font-semibold text-amber-800">In review</span>}
+        {!isCandidate && openQuestions(term).length > 0 && (
+          <span className="text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-300 px-2 py-0.5 rounded" title={openQuestions(term).join(' ')}>Open question</span>
+        )}
       </div>
       <h3 className="text-xl font-bold text-blue-950 mb-3">{term.term}</h3>
-      <p className="text-sm text-slate-700 mb-2">
-        <span className="font-semibold text-blue-800">Americans picture: </span>{term.source_image}
-      </p>
+      {term.source_image && (
+        <p className="text-sm text-slate-700 mb-2">
+          <span className="font-semibold text-blue-800">Americans picture: </span>{term.source_image}
+        </p>
+      )}
       {term.outsider_reading ? (
         <p className="text-sm text-slate-700">
           <span className="font-semibold text-rose-700">Everyone else reads: </span>{term.outsider_reading}
@@ -99,6 +104,7 @@ export default function Stories() {
   const [value, setValue] = useState(null);
   const [query, setQuery] = useState('');
   const [showCandidates, setShowCandidates] = useState(false);
+  const [hideOpen, setHideOpen] = useState(false);
   const open = useHashTerm();
 
   const close = useCallback(() => {
@@ -119,9 +125,10 @@ export default function Stories() {
     return pool.filter((t) => {
       if (q && !`${t.term} ${t.source_image} ${t.software_meaning}`.toLowerCase().includes(q)) return false;
       if (value && !activeLens.match(t, value)) return false;
+      if (hideOpen && openQuestions(t).length > 0) return false;
       return true;
     });
-  }, [query, value, activeLens, candidatesVisible, lens]);
+  }, [query, value, activeLens, candidatesVisible, lens, hideOpen]);
 
   const highCount = stats.transparency.high || 0;
   const [topAcquired] = top(stats.acquiredThrough);
@@ -132,7 +139,7 @@ export default function Stories() {
       <div className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Every Term Is a Short Story</h2>
         <p className="text-lg text-slate-600 max-w-3xl mb-10">
-          An American meets a software term and a picture is already there. The picture teaches the meaning for free. Everyone else memorizes. Each story below shows one term from both sides.
+          An American meets a software term and a picture is already there. The picture teaches the meaning with no effort. Everyone else memorizes. Each story below shows one term from both sides.
         </p>
 
         {/* The opening story, told in full */}
@@ -144,7 +151,7 @@ export default function Stories() {
               Read this one from top to bottom. The six steps are the same for every term in the dataset.
             </p>
             <p className="text-slate-700 mb-6">
-              Steps 1 to 3 are the American experience: picture, free lesson, meaning. Steps 4 to 6 are everyone else: a different reading, a lost nuance, and the bridge.
+              Steps 1 to 3 are the American experience: the picture, what it teaches, the meaning. Steps 4 to 6 are everyone else: a different reading, a lost nuance, and the bridge.
             </p>
             <a href={termHash(featured)} className="inline-flex items-center text-amber-700 hover:text-amber-800 font-semibold">
               Open the full story <ArrowRight className="ml-1 w-4 h-4" />
@@ -161,13 +168,13 @@ export default function Stories() {
             <div className="text-4xl font-bold mb-1">{highCount} of {stats.validated}</div>
             <p className="text-blue-100 text-sm">validated terms where an American guesses the meaning from the picture alone.</p>
           </div>
-          <div className="rounded-xl bg-amber-500 text-white p-6">
+          <div className="rounded-xl bg-amber-400 text-slate-900 p-6">
             <div className="text-4xl font-bold mb-1">{early}</div>
-            <p className="text-amber-50 text-sm">pictures come from childhood, the household, or sport. The intuition was in place years before the first line of code.</p>
+            <p className="text-slate-800 text-sm">pictures come from childhood, the household, or sport. The intuition was in place years before the first line of code.</p>
           </div>
           <div className="rounded-xl bg-rose-600 text-white p-6">
             <div className="text-4xl font-bold mb-1">{stats.outsiderReading.misleading || 0}</div>
-            <p className="text-rose-50 text-sm">terms hand everyone else a wrong picture, not a blank. {topAcquired ? `The most common source of pictures: ${ACQUIRED[topAcquired[0]] || topAcquired[0]}.` : ''}</p>
+            <p className="text-rose-50 text-sm">terms give everyone else a wrong picture, not an empty one. {topAcquired ? `The most common source of pictures: ${ACQUIRED[topAcquired[0]] || topAcquired[0]}.` : ''}</p>
           </div>
         </div>
 
@@ -191,13 +198,12 @@ export default function Stories() {
         )}
 
         {/* Four ways in */}
-        <h3 className="text-2xl font-bold text-slate-900 mb-4">Find Your Way In</h3>
-        <div className="flex flex-wrap gap-2 mb-4" role="tablist">
+        <h3 className="text-2xl font-bold text-slate-900 mb-4">Browse the Stories</h3>
+        <div className="flex flex-wrap gap-2 mb-4" >
           {LENSES.map((l) => (
             <button
               key={l.id}
-              role="tab"
-              aria-selected={lens === l.id}
+              aria-pressed={lens === l.id}
               onClick={() => { setLens(l.id); setValue(null); }}
               className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${lens === l.id ? 'bg-blue-950 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}
             >
@@ -208,7 +214,7 @@ export default function Stories() {
         <div className="flex flex-wrap gap-2 mb-6">
           <button
             onClick={() => setValue(null)}
-            className={`px-3 py-1.5 rounded-full text-sm border transition ${value === null ? 'bg-amber-500 border-amber-500 text-white font-semibold' : 'bg-white border-slate-300 text-slate-700 hover:border-amber-400'}`}
+            className={`px-3 py-1.5 rounded-full text-sm border transition ${value === null ? 'bg-amber-400 border-amber-400 text-slate-900 font-semibold' : 'bg-white border-slate-300 text-slate-700 hover:border-amber-400'}`}
           >
             All
           </button>
@@ -216,9 +222,9 @@ export default function Stories() {
             <button
               key={o.value}
               onClick={() => setValue(value === o.value ? null : o.value)}
-              className={`px-3 py-1.5 rounded-full text-sm border transition ${value === o.value ? 'bg-amber-500 border-amber-500 text-white font-semibold' : 'bg-white border-slate-300 text-slate-700 hover:border-amber-400'}`}
+              className={`px-3 py-1.5 rounded-full text-sm border transition ${value === o.value ? 'bg-amber-400 border-amber-400 text-slate-900 font-semibold' : 'bg-white border-slate-300 text-slate-700 hover:border-amber-400'}`}
             >
-              {o.label} <span className={value === o.value ? 'text-amber-100' : 'text-slate-400'}>{o.count}{showCandidates && o.extra ? ` + ${o.extra}` : ''}</span>
+              {o.label} <span className={value === o.value ? 'text-slate-700' : 'text-slate-500'}>{o.count}{showCandidates && o.extra ? ` + ${o.extra}` : ''}</span>
             </button>
           ))}
         </div>
@@ -238,6 +244,10 @@ export default function Stories() {
             <input type="checkbox" checked={showCandidates} onChange={(e) => setShowCandidates(e.target.checked)} className="w-4 h-4 accent-amber-500" />
             Include {stats.candidates} terms in review
           </label>
+          <label className="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer select-none">
+            <input type="checkbox" checked={hideOpen} onChange={(e) => setHideOpen(e.target.checked)} className="w-4 h-4 accent-amber-500" />
+            Hide terms with open questions
+          </label>
         </div>
 
         <p className="text-sm text-slate-500 mb-4">
@@ -249,7 +259,7 @@ export default function Stories() {
           {shown.map((t) => <StoryCard key={t.term_id} term={t} />)}
         </div>
         {shown.length === 0 && (
-          <p className="text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-6">No story matches. Know the term? Add it with the form below.</p>
+          <p className="text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-6">No story matches. Know the term? Add it below.</p>
         )}
 
         <div className="mt-12 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 text-white rounded-xl p-6">
@@ -257,7 +267,7 @@ export default function Stories() {
             <h3 className="font-bold text-lg mb-1">The same data, for machines</h3>
             <p className="text-slate-300 text-sm">These stories are generated from one master file. HuggingFace serves the same rows as a typed table for models and analysis.</p>
           </div>
-          <a href={DATASET_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded font-semibold transition whitespace-nowrap">
+          <a href={DATASET_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-amber-400 hover:bg-amber-300 text-slate-900 px-4 py-2 rounded font-semibold transition whitespace-nowrap">
             Open the dataset <Database className="ml-2 w-4 h-4" />
           </a>
         </div>

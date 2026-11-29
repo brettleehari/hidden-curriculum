@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Add or improve a term
+    url: https://brettleehari.github.io/hidden-curriculum/#contribute
+    about: Terms arrive as pull requests. The site builds the row for you and walks you through it.
