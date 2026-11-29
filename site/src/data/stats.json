@@ -10,25 +10,25 @@
   },
   "transparency": {
     "medium": 9,
-    "high": 18,
+    "high": 19,
     "low": 5
   },
   "outsiderReading": {
-    "misleading": 11,
+    "misleading": 12,
     "literal": 13,
     "opaque": 8
   },
   "acquiredThrough": {
     "daily_life": 9,
-    "sport": 6,
+    "sport": 7,
     "tv_film": 11,
-    "childhood": 6,
+    "childhood": 7,
     "household": 4,
     "school_history": 4,
     "subculture": 4,
     "workplace": 5
   },
-  "earlyAcquired": 13,
+  "earlyAcquired": 14,
   "annotated": 0,
   "byDomain": [
     {
@@ -162,6 +162,7 @@
     "notes",
     "contributor",
     "source_citation",
+    "review_state",
     "reviewed_by",
     "reviewed_on"
   ]

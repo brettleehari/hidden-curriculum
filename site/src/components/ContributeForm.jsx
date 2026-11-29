@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Copy, Check, ExternalLink, ChevronDown } from 'lucide-react';
+import { Copy, Check, ExternalLink, ChevronDown, Download } from 'lucide-react';
 import terms from '../data/terms.json';
 import stats from '../data/stats.json';
-import { REPO_URL } from '../config';
+import { REPO_URL, REVIEW_SHEET_URL } from '../config';
 
 const EDIT_URL = `${REPO_URL}/edit/main/data/hidden-curriculum.csv`;
 const byId = Object.fromEntries(terms.map((t) => [t.term_id, t]));
@@ -72,6 +72,7 @@ export default function ContributeForm() {
       term_id: id,
       term: tidy(form.term),
       status: 'candidate',
+      review_state: 'unreviewed',
       domain: domain.name,
       domain_id: String(domain.id),
       source_image: tidy(form.source_image),
@@ -112,6 +113,16 @@ export default function ContributeForm() {
         <p className="text-slate-600 mb-8">
           Terms arrive as pull requests on GitHub. This form writes the row for you. You need a GitHub account.
         </p>
+
+        <div className="mb-8 bg-white border border-slate-200 rounded-xl p-6">
+          <h3 className="text-xl font-bold text-slate-900 mb-2">Review the terms, no account needed</h3>
+          <p className="text-slate-700 mb-4">
+            Every term is open for review, including the validated ones. Download the sheet, answer for the terms you know, and send it back to the author. Ten honest rows help more than 300 guesses.
+          </p>
+          <a href={REVIEW_SHEET_URL} download className="inline-flex items-center bg-slate-900 hover:bg-slate-700 text-white px-5 py-2.5 rounded-lg font-semibold transition">
+            <Download className="mr-2 w-4 h-4" /> Download the review sheet (Excel)
+          </a>
+        </div>
 
         {existing && (
           <div className="mb-6 bg-amber-50 border border-amber-300 rounded-lg p-4 text-amber-950">

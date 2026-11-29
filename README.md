@@ -104,6 +104,25 @@ Submission through GitHub issues is built and switched off. Set the repository v
 - Every coded value is in the codebook; a confirmed mental model is complete
 - No spreadsheet formula characters, control characters, or oversized fields
 
+## The Review Round
+
+Every row is open for review, validated terms included. `review_state` tracks it.
+
+```
+master CSV  ->  review workbook (Excel, on the site)  ->  reviewer fills it in
+                                                              |
+data/reviews.csv  <-  scripts/import-reviews.py  <-  workbook sent back
+```
+
+1. Reviewers download the workbook from the site. No account needed.
+2. They answer for the terms they know and send the file to the maintainer.
+3. The maintainer runs `python3 scripts/import-reviews.py filled.xlsx`. Add `--dry-run` to preview.
+4. Commit `data/reviews.csv` and `data/reviewers.csv`. Never commit the workbook: it holds the reviewer's details. `.gitignore` blocks `*.xlsx`.
+
+Importing a second file from the same reviewer replaces their earlier answers.
+
+`data/agent-review.csv` holds the doubts an automated first pass raised on every row. The workbook shows them on a separate sheet so reviewers answer first.
+
 ## Run It Locally
 
 ```bash

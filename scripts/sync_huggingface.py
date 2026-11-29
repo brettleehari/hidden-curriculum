@@ -16,6 +16,10 @@ FILES = {
     "data/codebook.md": "codebook.md",
     "data/schema.json": "schema.json",
     "huggingface/README.md": "README.md",
+    # Review files. Skipped until they exist.
+    "data/agent-review.csv": "agent-review.csv",
+    "data/reviews.csv": "reviews.csv",
+    "data/reviewers.csv": "reviewers.csv",
 }
 
 token = os.environ.get("HF_TOKEN")
@@ -26,6 +30,8 @@ api = HfApi(token=token)
 api.create_repo(REPO_ID, repo_type="dataset", exist_ok=True)
 sha = os.environ.get("GITHUB_SHA", "local")[:7]
 for src, dest in FILES.items():
+    if not (ROOT / src).exists():
+        continue
     api.upload_file(
         path_or_fileobj=str(ROOT / src),
         path_in_repo=dest,

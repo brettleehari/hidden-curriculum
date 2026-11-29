@@ -38,6 +38,7 @@
     "notes",
     "contributor",
     "source_citation",
+    "review_state",
     "reviewed_by",
     "reviewed_on"
   ],
@@ -258,6 +259,14 @@
     },
     "source_citation": {
       "type": "string"
+    },
+    "review_state": {
+      "type": "string",
+      "enum": [
+        "unreviewed",
+        "in_review",
+        "reviewed"
+      ]
     },
     "reviewed_by": {
       "type": "string"

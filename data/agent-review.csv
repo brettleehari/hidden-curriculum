@@ -1,0 +1,851 @@
+term_id,column,verdict,reason,suggestion,source,reviewed_on
+SPORTS-002,domain,doubt,"Sprint running belongs to world athletics, not to American life, and the row itself codes is_american_specific no.",,,2026-11-29
+SPORTS-002,origin_confidence,doubt,The Scrum Guide defines the sprint and does not document why the running word was chosen; the Wikipedia page on the term gives no origin either.,popular_association,https://en.wikipedia.org/wiki/Sprint_(software_development),2026-11-29
+SPORTS-002,origin_source,doubt,"The Scrum Guide is a source for the software meaning, not for the origin of the picture.",,,2026-11-29
+SPORTS-002,insider_transparency,doubt,"The picture gives short and intense. It does not give fixed length, planned scope or repetition without a hint.",medium,,2026-11-29
+SPORTS-002,keep,cut,The row is validated while its own coding says the picture is not American; a sprint is a global athletics image and the outsider reading is correct.,,,2026-11-29
+SPORTS-003,software_meaning,doubt,"Incident response and sales playbooks are documents people follow, not automated procedures; only the Ansible sense is automated.","A documented set of procedures, one per known situation. In Ansible, a file of automated tasks",,2026-11-29
+SPORTS-003,neutral_alternative,doubt,Automation script fits Ansible only and fails for incident response playbooks.,documented procedure,,2026-11-29
+SPORTS-003,keep,keep,"American football picture, attested by Wiktionary, in heavy professional use.",,,2026-11-29
+SPORTS-004,image_teaches,doubt,"A football punt hands the ball to the opponent, not to a later moment, so the third phrase is not true of the picture.",A deliberate choice; gives up the current attempt; accepts a small loss now; safer than forcing it,,2026-11-29
+SPORTS-004,software_meaning,doubt,"The Jargon File sense cited in origin_source is to give up, often with no plan to return; the row only records the deferral sense.",Deliberately deferring or dropping a hard decision or feature,,2026-11-29
+SPORTS-004,keep,keep,"Strong case for the thesis: American football picture, misleading reading for British speakers, attested source.",,,2026-11-29
+SPORTS-005,origin_source,doubt,"The cell names an event, not a document; the phrase was in football use before 1975, and Staubach made it famous.",Cite a dictionary or encyclopedia entry on the Hail Mary pass and keep the Staubach 1975 note as detail,,2026-11-29
+SPORTS-005,software_meaning,doubt,"The idiom covers any long-odds last attempt, such as a deal, a deadline or a rescue, not only a failing system.",A last-resort attempt with low odds of success,,2026-11-29
+SPORTS-005,keep,keep,"American football picture, misleading reading for everyone else, in active use.",,,2026-11-29
+SPORTS-006,outsider_reading,doubt,"Many outsiders know the word from Japan, Korea, Cuba or films and read nothing at all, or read a run to home; the cell fits Europe and India best.",,,2026-11-29
+SPORTS-006,keep,keep,"Baseball picture with a clear gap; overlaps with SPORTS-026, which shares the same image.",,,2026-11-29
+SPORTS-007,image_teaches,doubt,"Done with force is true of the dunk and not true of an easy, low-risk decision.",Certain to score; no doubt about the outcome; the easiest shot in the game,,2026-11-29
+SPORTS-007,outsider_reading_type,doubt,"The cell gives the outsider a vague picture of force, which is a wrong picture and not an absence of one.",misleading,,2026-11-29
+SPORTS-007,layer_1,doubt,"Basketball and the NBA are followed worldwide, so many British and Australian speakers know what a slam dunk is.",no,,2026-11-29
+SPORTS-007,keep,keep,"Basketball picture from the United States, coinage attested on Wikipedia, in active use.",,,2026-11-29
+SPORTS-008,source_image,doubt,"A ball inside the park is often foul and out of play, so the second sentence is wrong about baseball; the idiom rests on being inside the stadium, meaning within range.","A baseball stadium. Anything inside the ballpark is within range, even when far from the exact spot",,2026-11-29
+SPORTS-008,keep,keep,"Baseball word unknown outside North America and East Asia, in daily professional use.",,,2026-11-29
+SPORTS-009,software_meaning,doubt,"The common industry sense is missing: in IT services, staff on the bench are employed and unassigned between projects.","To take a person or component out of active work. In IT services, on the bench means unassigned between projects",,2026-11-29
+SPORTS-009,domain,doubt,"A substitutes bench exists in football, hockey and most team sports worldwide; only the verb to bench is American usage.",,,2026-11-29
+SPORTS-009,keep,unsure,"The bench picture is global; only the verb is American, and the consulting sense is common in India.",,,2026-11-29
+SPORTS-010,source_image,wrong,"Block as obstruct is ordinary English, centuries older than organized sport; no sports picture is needed to read it.",An object placed in the way of movement,,2026-11-29
+SPORTS-010,domain,wrong,The word does not come from American sports.,,,2026-11-29
+SPORTS-010,keep,cut,"Plain English verb, not a live metaphor and not American.",,,2026-11-29
+SPORTS-011,source_image,wrong,"The advocate sense comes from the medieval champion who fought on behalf of another person, not from a sports winner; the winner picture teaches nothing about advocacy.",A fighter who takes the field on behalf of another person or cause,,2026-11-29
+SPORTS-011,domain,wrong,"The picture is medieval European, not American sports.",,,2026-11-29
+SPORTS-011,keep,cut,Old European sense of the word; the American sports picture does not explain the meaning.,,,2026-11-29
+SPORTS-012,domain,wrong,"Wiktionary dates the instructor sense to Oxford University slang around 1830 and the athletic sense to 1861, so the picture is British and now global.",,https://en.wiktionary.org/wiki/coach,2026-11-29
+SPORTS-012,keep,cut,British origin and a worldwide picture; every sporting country has coaches.,,,2026-11-29
+SPORTS-013,source_image,doubt,"Two words, not a scene; the codebook asks for one sentence describing the picture.",Baseball fielders standing at every base so no runner arrives unchallenged,,2026-11-29
+SPORTS-013,keep,keep,"Baseball picture, misleading for outsiders, common in planning and review talk.",,,2026-11-29
+SPORTS-014,software_meaning,doubt,"Late in a project is too narrow; the idiom covers any surprise, at any stage, in interviews as well as projects.","An unexpected problem or change, hard to prepare for",,2026-11-29
+SPORTS-014,image_teaches,doubt,"Batters are expected to hit curveballs, so nobody is to blame is not true of the picture.",Looks routine at first; changes direction late; hard to react to in time; thrown to fool you,,2026-11-29
+SPORTS-014,keep,keep,Baseball picture with no equivalent in cricket or football vocabulary; the row is validated with eight cells empty until this fill.,,,2026-11-29
+SPORTS-015,software_meaning,doubt,Defeated or exhausted is the general idiom; there is no settled software sense beyond casual talk of a server or person being out.,"Out of action for a while, said of a server or a person",,2026-11-29
+SPORTS-015,domain,doubt,Modern boxing and its ten count come from Britain and are followed worldwide.,,,2026-11-29
+SPORTS-015,keep,cut,Boxing is not American-specific and the phrase has no established professional use in software.,,,2026-11-29
+SPORTS-016,source_image,wrong,"Draft as first version comes from drawing or sketching a text, an old English sense; the sports player draft is a separate sense and unrelated.",A rough first drawing or written version,,2026-11-29
+SPORTS-016,domain,wrong,The sense in software_meaning has no link to American sports.,,,2026-11-29
+SPORTS-016,keep,cut,Wrong picture for the stated meaning; the word is plain English worldwide.,,,2026-11-29
+SPORTS-017,source_image,doubt,"Two words joined by a slash, not a scene; also the picture exists in rugby and cricket, where a dropped ball or catch is the same failure.","A player losing hold of the ball during a play, costing the team",,2026-11-29
+SPORTS-017,keep,unsure,"American in origin by most dictionaries, yet the picture is shared by every catching sport and the phrase is transparent; near duplicate of SPORTS-019.",,,2026-11-29
+SPORTS-018,keep,keep,"Basketball tactic, misleading for outsiders who read court as a law court, in use in sales and incident talk.",,,2026-11-29
+SPORTS-019,software_meaning,doubt,Make a mistake is too broad; the word means mishandling something already in your hands.,To mishandle a task or opportunity already in your hands,,2026-11-29
+SPORTS-019,domain,doubt,"Fumble is a plain English verb far older than football, and its ordinary sense already gives the meaning.",,,2026-11-29
+SPORTS-019,keep,unsure,"The football sense adds weight, though the plain English verb carries the meaning for any reader; near duplicate of SPORTS-017.",,,2026-11-29
+SPORTS-020,domain,doubt,"The Wiktionary entry has no etymology and no regional label, and the picture fits any game in any country.",,https://en.wiktionary.org/wiki/game_changer,2026-11-29
+SPORTS-020,keep,unsure,"Likely American sports writing in origin, with no source found; transparent to every English reader, so no barrier.",,,2026-11-29
+SPORTS-021,software_meaning,doubt,A game plan is short range and tied to one situation; strategy overstates it.,"The agreed approach to one task, release or meeting",,2026-11-29
+SPORTS-021,keep,unsure,"American football origin is likely, yet the picture belongs to all team sport and the reading is correct for outsiders.",,,2026-11-29
+SPORTS-022,source_image,doubt,Baseball support is not a scene and does not show the substitute batter the idiom rests on.,A batter stepping up to the plate to hit in place of a teammate,,2026-11-29
+SPORTS-022,keep,keep,"Baseball idiom with a misleading reading; cricket speakers say bat for, a different shape.",,,2026-11-29
+SPORTS-023,domain,wrong,"Goal is a global word used in football, hockey and ordinary English; nothing American in it.",,,2026-11-29
+SPORTS-023,source_image,doubt,The aim sense is ordinary English and needs no sports picture.,,,2026-11-29
+SPORTS-023,keep,cut,"Plain English word, no cultural barrier for anyone.",,,2026-11-29
+SPORTS-024,software_meaning,doubt,Midpoint review is not an established software or workplace term; teams say mid-sprint review or checkpoint.,,,2026-11-29
+SPORTS-024,domain,doubt,"Half-time exists in football, rugby and hockey worldwide.",,,2026-11-29
+SPORTS-024,keep,cut,Global sports word with no settled professional use in software.,,,2026-11-29
+SPORTS-025,software_meaning,doubt,"Too vague, and it misses the technical sense: heavy hitters are the most frequent items in a data stream.","A person or company with large influence. In stream processing, the most frequent items",,2026-11-29
+SPORTS-025,source_image,doubt,Some dictionaries tie the phrase to boxing as well as baseball.,,,2026-11-29
+SPORTS-025,keep,keep,American sports phrase with a real technical sense in stream algorithms; the literal reading gets an outsider close.,,,2026-11-29
+SPORTS-026,source_image,doubt,Same picture as SPORTS-006 home run; the two rows count one image twice.,,,2026-11-29
+SPORTS-026,keep,keep,"Valid baseball idiom; consider merging with SPORTS-006 or cross-referencing, since both rest on one picture.",,,2026-11-29
+SPORTS-027,keep,keep,The between-plays huddle is an American football picture and the word is now a product feature name in Slack.,,,2026-11-29
+SPORTS-028,software_meaning,doubt,Ready and waiting is rare in software talk; the common workplace sense of bullpen is an open shared office area or a pool of staff.,"On standby, ready to step in. Bullpen also names an open shared work area",,2026-11-29
+SPORTS-028,keep,unsure,"Clearly American and opaque, though evidence of professional use in software is thin; a usage example would settle it.",,,2026-11-29
+SPORTS-029,source_image,doubt,"Wiktionary reports only a suggestion from Green's of a US golf image; restaurant slang uses the phrase for an overwhelmed cook or server, a different sense.","A golf ball lost in thick growth off the fairway, by one account",https://en.wiktionary.org/wiki/in_the_weeds,2026-11-29
+SPORTS-029,domain,doubt,The golf link is one dictionary's suggestion; American Slang and Idioms is the safer domain.,American Slang and Idioms,https://en.wiktionary.org/wiki/in_the_weeds,2026-11-29
+SPORTS-029,keep,keep,Wiktionary labels the figurative sense originally US and the phrase is common in engineering meetings; fix the domain.,,,2026-11-29
+SPORTS-030,domain,wrong,"The instruction is given in cricket, tennis, golf and football everywhere; the picture is not American.",,,2026-11-29
+SPORTS-030,keep,cut,Shared by all ball sports and read correctly by any English speaker.,,,2026-11-29
+SPORTS-031,source_image,doubt,"Association football and rugby start with a kick-off too, and British offices hold kick-off meetings with the same reading.","The opening kick of a football match, in the American or the association game",,2026-11-29
+SPORTS-031,domain,doubt,"The picture is shared by every football code, not American.",,,2026-11-29
+SPORTS-031,keep,cut,Outsiders with any football background get the correct picture and meaning.,,,2026-11-29
+SPORTS-032,software_meaning,wrong,"Group of related items is not a software sense of league; the workplace use is the idiom in a different league, a judgement of rank.","A level of quality or scale, as in a different league",,2026-11-29
+SPORTS-032,domain,wrong,Leagues exist in every sporting country and the word is older than sport.,,,2026-11-29
+SPORTS-032,keep,cut,No real software meaning and no American picture.,,,2026-11-29
+SPORTS-033,domain,doubt,"The Wikipedia entry gives no American origin, and the phrase is standard in British and European Union policy language.",,https://en.wikipedia.org/wiki/Level_playing_field,2026-11-29
+SPORTS-033,keep,cut,"Global English phrase, transparent from its words alone.",,,2026-11-29
+SPORTS-034,software_meaning,doubt,Highly professional misses the common use as a marker of scale or seriousness.,"Top tier, large scale or high stakes",,2026-11-29
+SPORTS-034,keep,keep,"Baseball structure specific to North America; the words give outsiders most of the meaning, so the barrier is small.",,,2026-11-29
+SPORTS-035,software_meaning,doubt,"Less important is off; the phrase judges quality or scale, not importance.","Second tier, small scale, below professional standard",,2026-11-29
+SPORTS-035,keep,unsure,"American picture, though professional use in software is rare; if kept, pair it with SPORTS-034 as one entry.",,,2026-11-29
+SPORTS-036,domain,wrong,Wiktionary calls it a metaphor of British origin derived from association football.,,https://en.wiktionary.org/wiki/move_the_goalposts,2026-11-29
+SPORTS-036,software_meaning,doubt,"Unfairly is right; the sense is changing an agreed target after the fact, wider than requirements.",Change an agreed target or acceptance criteria after work has started,https://en.wiktionary.org/wiki/move_the_goalposts,2026-11-29
+SPORTS-036,keep,cut,"British football idiom; American readers are the outsiders here, not the insiders.",,,2026-11-29
+SPORTS-037,software_meaning,doubt,The cell expands the letters and gives no meaning.,Minimum Viable Product: the smallest version of a product worth releasing to learn from users,,2026-11-29
+SPORTS-037,source_image,doubt,"Minimum Viable Product was not named after the sports award; the row records a collision of abbreviations, not a source picture.",The Most Valuable Player award given to the best player of a season or final,,2026-11-29
+SPORTS-037,keep,unsure,"An abbreviation collision, not a metaphor; worth a note in the paper, yet it fails is_metaphor.",,,2026-11-29
+SPORTS-038,domain,doubt,"Boxing is a British and global sport, and the idiom is common in British English.",,,2026-11-29
+SPORTS-038,source_image,doubt,"Two words, not a scene.","A boxer pinned against the ring ropes, taking punches with no room to move",,2026-11-29
+SPORTS-038,keep,cut,"The boxing picture is shared across the English-speaking world, not American-specific.",,,2026-11-29
+SPORTS-039,source_image,doubt,Too thin to show the scene.,"A throw arriving from the far left corner of a baseball field, where nobody was looking",,2026-11-29
+SPORTS-039,keep,keep,"Baseball picture, American-specific, common in meetings.",,,2026-11-29
+SPORTS-040,source_image,wrong,"The labor sense of overtime is older than the sports sense, so the sports picture is not the source.",Hours worked beyond the normal working day,,2026-11-29
+SPORTS-040,domain,wrong,"The term comes from labor practice, not from sport.","American Slang and Idioms, or remove the row",,2026-11-29
+SPORTS-040,keep,cut,"A literal compound from labor practice, used across the English-speaking world, not a sports metaphor.",,,2026-11-29
+SPORTS-041,domain,doubt,Golf is Scottish in origin and the idiom is standard in British English.,,,2026-11-29
+SPORTS-041,keep,cut,"Golf picture is British and global, not American-specific.",,,2026-11-29
+SPORTS-042,source_image,wrong,"The skip sense comes from card games and the transfer sense is plain English, older than ball sports.",A card player declining a turn,,2026-11-29
+SPORTS-042,software_meaning,doubt,"Two unrelated senses in one cell, and in code passing a value is a literal description.","Decline an option, or hand a value to a function",,2026-11-29
+SPORTS-042,domain,wrong,No sports picture is needed to read the word.,,,2026-11-29
+SPORTS-042,keep,cut,"A plain English verb with many senses, not a metaphor and not American-specific.",,,2026-11-29
+SPORTS-043,software_meaning,doubt,Misses the point of the picture: the substitute covers one specific task at a key moment.,Someone who steps in for a colleague on one task at short notice,,2026-11-29
+SPORTS-043,keep,keep,"Clear baseball picture, opaque outside baseball countries.",,,2026-11-29
+SPORTS-044,keep,keep,"The hardball and softball contrast is American, and the idiom is common in vendor and contract talks.",,,2026-11-29
+SPORTS-045,source_image,doubt,The word is first recorded as British army slang for a recruit in the late 1800s. The sports sense came later.,A first-year player in an American professional league,,2026-11-29
+SPORTS-045,domain,doubt,"Origin is British military slang, though Americans today link it to sport.",,,2026-11-29
+SPORTS-045,keep,unsure,"American sport gives the word its current picture, yet the word started as British army slang and is understood in the UK.",,,2026-11-29
+SPORTS-046,domain,doubt,"Boxing is not American-specific, and the phrase is common in British English.",,,2026-11-29
+SPORTS-046,source_image,doubt,"Too thin, and the well known coffin bell story is folk etymology and should be kept out.",A boxer on the floor when the bell ends the round and stops the count,,2026-11-29
+SPORTS-046,keep,cut,"Boxing idiom shared across English-speaking countries, and rare in professional software talk.",,,2026-11-29
+SPORTS-047,source_image,wrong,"Score as a tally is an old English word, from notches cut in a stick. It does not come from American sport.",,,2026-11-29
+SPORTS-047,software_meaning,wrong,"In software a score is a numeric rating, as in relevance score or risk score. Achieve success is general slang.",A numeric rating given to an item,,2026-11-29
+SPORTS-047,domain,wrong,Every sport in every country has a score.,,,2026-11-29
+SPORTS-047,keep,cut,"A global, mostly literal word with no American picture.",,,2026-11-29
+SPORTS-048,domain,wrong,Rugby is a British and Commonwealth sport. Americans are the outsiders for this picture.,"Keep as a counterexample outside the American Sports count, or reject",,2026-11-29
+SPORTS-048,software_meaning,doubt,"Standups are one part. Scrum is a framework of sprints, roles and reviews.","Agile framework built on short sprints, fixed roles and a daily team meeting",,2026-11-29
+SPORTS-048,source_image,doubt,"Too thin, and the software use is documented: Takeuchi and Nonaka, The New New Product Development Game, Harvard Business Review, 1986.","Rugby players locked together, pushing as one unit to win the ball",,2026-11-29
+SPORTS-048,keep,cut,Not American-specific: the picture is rugby and the term entered software through two Japanese authors. Worth a note in the paper as a reverse case.,,,2026-11-29
+SPORTS-049,source_image,doubt,Too thin to show the scene.,"A batter walking to home plate to face the pitcher, alone, with the crowd watching",,2026-11-29
+SPORTS-049,keep,keep,"Strong baseball picture, misleading for outsiders, common in management talk.",,,2026-11-29
+SPORTS-050,software_meaning,doubt,"Completely overstates it. The idiom means the attempt failed, often said lightly.",Fail after trying,,2026-11-29
+SPORTS-050,source_image,doubt,A strike is not always a miss. It also counts when the batter does not swing at a good pitch.,A batter sent back to the bench after three strikes,,2026-11-29
+SPORTS-050,keep,keep,"Baseball picture with a strong misleading reading for British speakers. Overlaps with SPORTS-052, swing and miss.",,,2026-11-29
+SPORTS-051,source_image,wrong,"A sucker punch is a blow outside the rules, typical of a street or bar fight. It is not a boxing move.",A punch thrown with no warning at a person not ready to fight,,2026-11-29
+SPORTS-051,domain,doubt,"The source is American slang, not a sport.",American Slang and Idioms,,2026-11-29
+SPORTS-051,software_meaning,doubt,"This is general English, with no software or business sense of its own.",,,2026-11-29
+SPORTS-051,keep,cut,"Rare in professional software talk, and the phrase is understood across English-speaking countries.",,,2026-11-29
+SPORTS-052,keep,unsure,"Valid baseball metaphor, yet it overlaps with SPORTS-050, strike out. Consider one row with a cross reference.",,,2026-11-29
+SPORTS-053,source_image,wrong,Tackle a task is recorded before modern football and rugby. It comes from tackle as gear and as seizing hold.,Taking firm hold of something with gear or hands,,2026-11-29
+SPORTS-053,domain,wrong,"Not a sports origin, and the sports picture exists in soccer and rugby worldwide.",,,2026-11-29
+SPORTS-053,keep,cut,"Standard English everywhere, with no American picture.",,,2026-11-29
+SPORTS-054,domain,doubt,Team sports are global. Nothing in the picture is American.,,,2026-11-29
+SPORTS-054,keep,cut,"Transparent to any reader who knows a team sport, so it is not American-specific.",,,2026-11-29
+SPORTS-055,domain,doubt,"Boxing idiom shared with Britain, where the older form was throw up the sponge.",,,2026-11-29
+SPORTS-055,keep,cut,Boxing picture is not American-specific.,,,2026-11-29
+SPORTS-056,software_meaning,wrong,A software timeout is not a pause. It is the abandonment of an operation after a time limit expires.,An operation is abandoned because a set time limit expired,,2026-11-29
+SPORTS-056,source_image,wrong,The technical term reads as time ran out. The sports pause is a different sense and misleads.,A clock reaching zero while someone waits for a reply,,2026-11-29
+SPORTS-056,domain,wrong,The technical term has no sports origin.,,,2026-11-29
+SPORTS-056,keep,cut,"The technical term is a literal description. Only the meeting sense, take a timeout, is a sports metaphor, and it is minor.",,,2026-11-29
+SPORTS-057,source_image,doubt,"Tag is a different baseball action, done by a fielder. The runner touches the base.",A baseball runner briefly touching each base on the way around the field,,2026-11-29
+SPORTS-057,keep,keep,A baseball idiom British speakers often name as a typical Americanism. Keep it here in American Sports and drop the Business copy.,,,2026-11-29
+BIZ-001,source_image,doubt,"Most Americans read the term through the natural sunset, the end of a day. Few hold the legal picture.","The sun going down at the end of the day, with sunset clauses in law as a second, rarer picture",,2026-11-29
+BIZ-001,image_teaches,doubt,"Gradual, not sudden is true of a natural sunset and false of a sunset clause, which ends a law on a fixed date.",A planned ending; announced in advance; final,,2026-11-29
+BIZ-001,acquired_through,doubt,Sunset laws from 1976 are not part of school history teaching.,workplace;tv_film,,2026-11-29
+BIZ-001,origin_confidence,doubt,"The source documents sunset laws, not the step from law to software use.",popular_association,,2026-11-29
+BIZ-001,is_american_specific,doubt,"A sunset is a global picture, and sunset clause is also a legal term in the UK, Canada and Australia.",no,,2026-11-29
+BIZ-001,layer_1,doubt,A British or Australian reader gets an ending from sunset on first contact.,no,,2026-11-29
+BIZ-001,keep,unsure,"In active use and a real metaphor, yet the picture is global and the legal source is not uniquely American. Weak support for the thesis.",,,2026-11-29
+BIZ-002,outsider_reading_type,wrong,"The outsider reading is a picture, a family grandfather, and it is the wrong one. The codebook calls this misleading.",misleading,,2026-11-29
+BIZ-002,source_image,doubt,This is the historical origin. Most Americans picture only an old rule kept for people already inside.,"A grandfather clause: a rule exempting people already covered by the old arrangement, first used in Southern voting laws after the Civil War",,2026-11-29
+BIZ-002,origin_source,doubt,States the fact and names no source.,"Guinn v. United States, 238 U.S. 347 (1915), which struck down the Oklahoma grandfather clause; add a dictionary entry for the first use of the phrase",,2026-11-29
+BIZ-002,layer_1,doubt,"Grandfather rights is an established term in British transport and aviation rules, so UK readers know the word.",no,,2026-11-29
+BIZ-002,domain,doubt,"The picture comes from American legal history, not from Silicon Valley.",,,2026-11-29
+BIZ-002,keep,keep,"Documented American origin, in active use, with a live debate over replacing it.",,,2026-11-29
+BIZ-003,bridge_note,doubt,Under a minute conflicts with the 30 to 120 seconds in software_meaning.,"Picture a short elevator ride with an investor. An elevator pitch explains an idea in the time the ride takes, about a minute.",,2026-11-29
+BIZ-003,source_image,doubt,Manhattan is one origin story. The Crosby story has no such setting.,Sharing a short elevator ride with a senior person and pitching an idea before the doors open,,2026-11-29
+BIZ-003,layer_1,doubt,"Elevators and sales pitches exist everywhere, and the row itself codes the outsider reading as literal with high transparency.",no,,2026-11-29
+BIZ-003,is_american_specific,doubt,"The wording is American, yet the scene needs no American knowledge.",,,2026-11-29
+BIZ-003,keep,keep,American coinage in heavy use. The barrier is small and the row should say so.,,,2026-11-29
+BIZ-004,source_image,wrong,"A multiplication factor is arithmetic, not a picture from American life.",,,2026-11-29
+BIZ-004,keep,cut,"A literal numeric claim, not a metaphor.",,,2026-11-29
+BIZ-005,source_image,wrong,"This is the expansion of the letters, not a picture.",,,2026-11-29
+BIZ-005,domain,doubt,"The abbreviation is linked to the US Army, not to Silicon Valley.",,,2026-11-29
+BIZ-005,keep,cut,"An abbreviation, not a metaphor, and global.",,,2026-11-29
+BIZ-006,source_image,doubt,"The picture is from telecommunications engineering, shared by engineers in every country.",,,2026-11-29
+BIZ-006,keep,cut,"The source is a technical concept known to engineers worldwide, not American culture.",,,2026-11-29
+BIZ-007,domain,doubt,"The picture is military. Silicon Valley is where it is used, not where it comes from.",Military and Cold War,,2026-11-29
+BIZ-007,source_image,doubt,"D-Day is a memory shared with Britain and Canada, and beachhead also covers the Pacific landings.","Troops landing on a hostile shore and holding a first strip of beach, as at Normandy in 1944",,2026-11-29
+BIZ-007,keep,unsure,"A strong metaphor in startup strategy since Crossing the Chasm, yet British and Canadian readers hold the same D-Day picture.",,,2026-11-29
+BIZ-008,source_image,doubt,"States the meaning, not a scene.",Trying to heat an entire ocean to boiling point,,2026-11-29
+BIZ-008,keep,unsure,"American consulting jargon in active use, yet the picture is plain exaggeration and needs no American knowledge.",,,2026-11-29
+BIZ-009,software_meaning,doubt,"Covers the startup sense only. Booting a computer, bootstrapping a compiler and the Bootstrap CSS framework use the same picture.","Self-fund a company with no outside capital; also, start a system using only its own minimal resources",,2026-11-29
+BIZ-009,source_image,doubt,The saying began as a joke about an impossible act and later became praise for self-reliance. The row should say so.,Lifting yourself off the ground by pulling on the loops of your own boots,,2026-11-29
+BIZ-009,keep,keep,"American saying tied to the self-reliance ideal, with heavy use in both business and technical senses.",,,2026-11-29
+BIZ-010,keep,cut,Fuel or fire consumption is a global picture. Nothing in it is American.,,,2026-11-29
+BIZ-011,source_image,doubt,"A geometric description, not a picture from American life.",,,2026-11-29
+BIZ-011,keep,cut,"American office speech, yet the picture is plain movement and any English reader decodes it.",,,2026-11-29
+BIZ-012,source_image,doubt,Beginning mythology names no scene. The source is one company's letters.,Jeff Bezos's 1997 Amazon shareholder letter: it is always Day 1,,2026-11-29
+BIZ-012,software_meaning,doubt,Unclear as written.,"Act with the urgency and customer focus of a new company, at any size",,2026-11-29
+BIZ-012,keep,unsure,"Company jargon from Amazon, opaque to Americans outside tech as well. It belongs with the low transparency group if kept.",,,2026-11-29
+BIZ-013,source_image,doubt,"Diving is a global picture, with no American content.",,,2026-11-29
+BIZ-013,keep,cut,Transparent to any English reader and not American-specific.,,,2026-11-29
+BIZ-014,source_image,wrong,"Corporate philosophy is a category, not a picture. The phrase has no picture.",,,2026-11-29
+BIZ-014,keep,cut,"A literal instruction, not a metaphor.",,,2026-11-29
+BIZ-015,source_image,doubt,"Break apart is the Latin root, not a picture an American holds.","Clayton Christensen's theory of disruptive innovation, Harvard Business School, 1995 and 1997",,2026-11-29
+BIZ-015,software_meaning,doubt,"Loses the core of the theory: a cheaper, simpler entrant takes the market from below.","A newcomer overturns an industry, usually with a cheaper or simpler product",,2026-11-29
+BIZ-015,keep,cut,"A sense shift coined in a management theory, not a metaphor drawn from American life.",,,2026-11-29
+BIZ-016,source_image,doubt,Restates the phrase. The scene and the competing origin stories are missing.,"A pet food maker eating the product in public to prove its quality, as in the Alpo television adverts and the Kal Kan story",,2026-11-29
+BIZ-016,keep,keep,"American corporate coinage with a vivid, misleading picture. Keep it here in Business and drop the Food copy.",,,2026-11-29
+BIZ-017,source_image,doubt,"The cell names a reference, not a scene.",Over 900 followers of an American cult leader die at Jonestown in 1978 after drinking a poisoned powdered fruit drink on his order,,2026-11-29
+BIZ-017,domain,doubt,"The picture comes from American news and television history, not from Silicon Valley.",American Pop Culture,,2026-11-29
+BIZ-017,keep,keep,"A true metaphor with an American picture, opaque outside the United States and common in tech offices.",,,2026-11-29
+BIZ-018,source_image,wrong,The phrase is not about celebration. It is a polite rework of eating your own dog food.,A winemaker drinks the wine the house sells,https://en.wikipedia.org/wiki/Eating_your_own_dog_food,2026-11-29
+BIZ-018,software_meaning,doubt,Premium is not part of the meaning. The phrase means a company uses its own product internally.,A company uses its own product internally,https://en.wikipedia.org/wiki/Eating_your_own_dog_food,2026-11-29
+BIZ-018,keep,cut,"Champagne is a French and global picture, and the row duplicates BIZ-019 and the dogfooding entry.",,,2026-11-29
+BIZ-019,source_image,doubt,"The cell is an abstract label, not a scene.",A cook eats the same meal served to the guests,,2026-11-29
+BIZ-019,domain,doubt,Wikipedia ties the phrase to IBM mainframe developers and gives no Silicon Valley source.,,https://en.wikipedia.org/wiki/Eating_your_own_dog_food,2026-11-29
+BIZ-019,keep,cut,"Cooking is a global picture, and the row duplicates BIZ-018 and the dogfooding entry.",,,2026-11-29
+BIZ-020,source_image,doubt,"The picture is school biology, shared worldwide. Wikipedia credits the word to Arthur Roy Clapham in 1935 at the request of British ecologist Arthur Tansley.",,https://en.wikipedia.org/wiki/Ecosystem,2026-11-29
+BIZ-020,software_meaning,doubt,"In software the word mostly means the libraries, tools and community around a platform or language.","A platform plus the tools, libraries, partners and users around it",,2026-11-29
+BIZ-020,keep,cut,The picture is global school science and the word has a British origin.,,,2026-11-29
+BIZ-021,source_image,wrong,The cell expands the abbreviation. There is no picture.,,,2026-11-29
+BIZ-021,keep,cut,"These are abbreviations, not metaphors, and they are office English worldwide.",,,2026-11-29
+BIZ-022,source_image,doubt,The wording is vague. The American version of the picture is the television preacher.,A preacher travels or goes on television to win converts,,2026-11-29
+BIZ-022,keep,unsure,"The job title started at Apple, yet the preacher picture belongs to Christian culture worldwide.",,,2026-11-29
+BIZ-023,source_image,wrong,The cell restates the phrase. There is no picture.,,,2026-11-29
+BIZ-023,software_meaning,doubt,The engineering sense is missing: a fail-fast system stops and reports at the first error.,Business: test ideas cheaply and drop losers early. Engineering: stop and report at the first error.,,2026-11-29
+BIZ-023,keep,cut,"A literal slogan, not a metaphor, with no American picture behind it.",,,2026-11-29
+BIZ-024,source_image,doubt,"The gym link is weak. The picture is a heavy wheel in an engine storing momentum, and business use is commonly traced to Jim Collins, Good to Great, 2001.","A heavy wheel in an engine, slow to start, keeps spinning by its own weight",,2026-11-29
+BIZ-024,domain,doubt,"If kept, the picture is a machine part.",American Industrial Trades,,2026-11-29
+BIZ-024,keep,cut,"The machine is not American, and most Americans hold no picture of a flywheel either.",,,2026-11-29
+BIZ-025,source_image,wrong,There is no pioneer picture. Paul Graham coined the label in a September 2024 essay as the opposite of manager mode.,"No picture. A label from a 2024 Paul Graham essay, set against manager mode.",,2026-11-29
+BIZ-025,software_meaning,doubt,The meaning is narrower than a visionary style.,A founder runs the company hands-on and skips levels instead of delegating everything to managers,,2026-11-29
+BIZ-025,keep,cut,"A recent coined label, not a metaphor, with no picture from American life.",,,2026-11-29
+BIZ-026,source_image,wrong,The cell expands the abbreviation. There is no picture.,,,2026-11-29
+BIZ-026,keep,cut,"An abbreviation known in office English worldwide, not a metaphor.",,,2026-11-29
+BIZ-027,source_image,doubt,"The word is Sanskrit in origin and used across Indian languages, not Hindi alone.","A Sanskrit word for a spiritual teacher, used loosely in American speech",,2026-11-29
+BIZ-027,domain,doubt,"The paper lists the term twice. If kept, the American picture comes from 1960s counterculture.",American Pop Culture,,2026-11-29
+BIZ-027,keep,cut,"The picture is Indian, and many non-American developers know it better than Americans do.",,,2026-11-29
+BIZ-028,source_image,doubt,The wording is unclear. The scene is a shouted warning on a ball field or work site.,Someone shouts a warning on a ball field or work site as a ball or load comes your way,https://en.wiktionary.org/wiki/heads_up,2026-11-29
+BIZ-028,domain,doubt,"The picture is a shout from sport and work sites, not from Silicon Valley.",American Slang,,2026-11-29
+BIZ-028,keep,unsure,"The shout is American in form, yet British and Australian speakers now understand the noun. Wiktionary gives no regional label.",,,2026-11-29
+BIZ-029,source_image,wrong,The cell is a definition. There is no picture.,,,2026-11-29
+BIZ-029,keep,cut,"An abstract term from psychology and philosophy, not a metaphor.",,,2026-11-29
+BIZ-030,source_image,doubt,"The cell does not name the sport. In India, the UK and Australia hockey means field hockey, with a different stick.",An ice hockey stick: a long straight shaft with a blade angled up at the end,,2026-11-29
+BIZ-030,software_meaning,doubt,The curve is flat for a long time and then turns up sharply. Exponential is not the same shape.,"Growth staying flat for a long period, then rising sharply",,2026-11-29
+BIZ-030,domain,doubt,The picture comes from sport. Ice hockey is as much Canadian as American.,"American Sports, subdomain Ice hockey",,2026-11-29
+BIZ-030,keep,keep,A North American sport picture with a real misleading reading for field hockey countries.,,,2026-11-29
+BIZ-031,source_image,doubt,"The scene is a beachhead landing, more specific than conquest.","Troops land on a small strip of coast, then widen their hold",,2026-11-29
+BIZ-031,domain,doubt,"If kept, the picture is military.",Military and Cold War,,2026-11-29
+BIZ-031,keep,cut,"The beachhead picture is not American, and the phrase is a rhyming sales slogan.",,,2026-11-29
+BIZ-032,domain,doubt,The paper lists the term twice. Neither domain holds an American picture.,,,2026-11-29
+BIZ-032,keep,cut,The lever is school physics worldwide. Only the verb form is American business style.,,,2026-11-29
+BIZ-033,source_image,doubt,"The phrase comes from in the loop, whose own origin is unclear: a control loop or a command loop are both claimed.",A closed circle of people passing information among themselves,,2026-11-29
+BIZ-033,keep,cut,The circle picture is not American. The barrier is plain English idiom.,,,2026-11-29
+BIZ-034,source_image,doubt,Fruit trees are a global picture. Nothing in the scene is American.,,,2026-11-29
+BIZ-034,domain,doubt,The paper lists the term twice. Neither domain holds an American picture.,,,2026-11-29
+BIZ-034,keep,cut,The picture is global and outsiders read it correctly.,,,2026-11-29
+BIZ-035,source_image,doubt,"Castles and moats are European. Americans know them from stories, and Europeans know them from home. Business use is commonly traced to Warren Buffett.",,,2026-11-29
+BIZ-035,keep,cut,"The picture is European and medieval, so the American holds no advantage.",,,2026-11-29
+BIZ-036,software_meaning,doubt,Risk and cost are missing from the meaning.,"An ambitious, costly, high-risk project aimed at a breakthrough",,2026-11-29
+BIZ-036,domain,doubt,The picture is the Space Race.,"Military and Cold War, subdomain Space Race",,2026-11-29
+BIZ-036,keep,keep,"The Apollo picture is American and carries pride an outsider does not share, though the literal reading is close.",,,2026-11-29
+BIZ-037,keep,unsure,"Dials are global, yet the phrase is American business speech and the sewing needle misreading is real.",,,2026-11-29
+BIZ-038,domain,doubt,"The paper lists the term twice. If kept, the Americanized picture comes from films and cartoons.",American Pop Culture,,2026-11-29
+BIZ-038,keep,cut,"The picture is Japanese and known worldwide through films, and the title is fading from job adverts.",,,2026-11-29
+BIZ-039,source_image,wrong,Steering by Polaris is ancient and shared across the northern hemisphere. Nothing ties it to the American frontier.,A fixed star in the northern sky used by travelers and sailors to find north,,2026-11-29
+BIZ-039,keep,cut,"The picture is global, not American. Note it fails in Australia and South Africa, where the star is not visible.",,,2026-11-29
+BIZ-040,software_meaning,doubt,The technical sense is missing: ping tests whether a host is reachable.,Network: send a packet to test whether a host answers. Office: send someone a short message.,,2026-11-29
+BIZ-040,domain,doubt,Sonar is a naval picture. Mike Muuss named the 1983 tool after the sonar sound while at a US Army lab.,Military and Cold War,,2026-11-29
+BIZ-040,source_image,doubt,The cell is terse. Give the scene.,A submarine sends a sound pulse and listens for the echo off another vessel,,2026-11-29
+BIZ-040,keep,unsure,"The origin is documented and American, yet sonar is known worldwide through war films.",,,2026-11-29
+BIZ-041,source_image,doubt,"Pivot is a plain English word from French, and netball has the same move. Eric Ries spread the startup sense with a one foot planted image, which fits basketball but does not prove it. Wikipedia lists pivot senses in many sports.",A player keeps one foot planted and turns to face a new direction,https://en.wikipedia.org/wiki/Pivot_(disambiguation),2026-11-29
+BIZ-041,keep,unsure,"The basketball link is an association, and outsiders read the word correctly as a turn.",,,2026-11-29
+BIZ-042,source_image,doubt,"The scene is unclear. The term is consulting jargon, commonly tied to McKinsey.",Builders run wires through a house before the walls are closed,,2026-11-29
+BIZ-042,domain,doubt,"The term comes from management consulting, not Silicon Valley.",,,2026-11-29
+BIZ-042,keep,cut,Consulting jargon with a picture most Americans do not hold. Japanese nemawashi names the same practice.,,,2026-11-29
+BIZ-043,domain,doubt,"The paper lists the term twice. If kept, the picture is entertainment.",American Pop Culture,,2026-11-29
+BIZ-043,keep,cut,Rock stars are known worldwide and outsiders read the word correctly.,,,2026-11-29
+BIZ-044,keep,cut,"Airports are a global picture. The barrier is startup finance knowledge, not American culture.",,,2026-11-29
+BIZ-045,source_image,wrong,"A weighing scale is the wrong sense. The word here means relative size, from the Latin for ladder.",No picture. Scale in the sense of relative size.,,2026-11-29
+BIZ-045,software_meaning,wrong,"Scaling is not exponential growth. It means handling more load, or growing revenue faster than cost.","Handle growing load by adding resources; in business, grow revenue faster than cost",,2026-11-29
+BIZ-045,keep,cut,Not a live metaphor and not American. The current cells are inaccurate.,,,2026-11-29
+BIZ-046,source_image,wrong,The cell restates the phrase. There is no picture.,,,2026-11-29
+BIZ-046,keep,cut,"A maxim, not a metaphor, with no picture from American life.",,,2026-11-29
+BIZ-047,source_image,wrong,The cell restates the word. If a picture exists it is two devices or two watches set to match.,Two devices or two watches set to match each other,,2026-11-29
+BIZ-047,keep,cut,"The term moves from computing into office speech, so developers everywhere share the picture.",,,2026-11-29
+BIZ-048,source_image,wrong,The cell is a definition. There is no picture.,,,2026-11-29
+BIZ-048,keep,cut,"A Greek-derived abstract word used in business worldwide, not a metaphor.",,,2026-11-29
+BIZ-049,keep,cut,"The picture comes from computing, which developers everywhere share.",,,2026-11-29
+BIZ-050,source_image,wrong,The cell describes grammar. There is no picture.,,,2026-11-29
+BIZ-050,keep,cut,"A noun made from a verb, not a metaphor. Australian and British English have a big ask too.",,,2026-11-29
+BIZ-051,source_image,doubt,"Locks and keys are a global picture, and video games use the same word for opened levels.",A key opens a locked door or a locked game level,,2026-11-29
+BIZ-051,keep,cut,"A verb used as a noun over a global picture. The barrier is grammar fashion, not culture.",,,2026-11-29
+BIZ-052,software_meaning,doubt,The definition needs privately held and the currency.,A privately held startup valued at over one billion US dollars,,2026-11-29
+BIZ-052,domain,doubt,"The paper lists the term twice. The coinage is venture capital speech, so this domain fits better than pop culture.",Silicon Valley Business,,2026-11-29
+BIZ-052,keep,unsure,"The coinage is American and documented, yet the unicorn is a European myth known worldwide.",,,2026-11-29
+BIZ-053,source_image,doubt,The cell restates the meaning and describes no scene an American holds.,,,2026-11-29
+BIZ-053,keep,cut,"A compound of two plain words with no picture behind it, understood worldwide.",,,2026-11-29
+MIL-001,subdomain,wrong,The row's own note says the source shows no nuclear or Cold War link.,Explosives,,2026-11-29
+MIL-001,source_image,doubt,The nuclear framing is unsupported; any bomb or shell gives the same picture.,The circle of damage around a bomb explosion,,2026-11-29
+MIL-001,origin_confidence,doubt,"Wiktionary attests the sense, not an American origin.",popular_association,,2026-11-29
+MIL-001,acquired_through,doubt,No American school history lesson teaches this phrase; war films and news do.,tv_film,,2026-11-29
+MIL-001,term_type,doubt,"The phrase appears in architecture documents and cloud design guides, not only in meetings.",technical_term,,2026-11-29
+MIL-001,layer_1,wrong,A British or Australian developer reads the phrase correctly; the row codes the reading literal and is_american_specific no.,no,,2026-11-29
+MIL-001,keep,cut,"The picture of an explosion is global, and the row already codes is_american_specific as no.",,,2026-11-29
+MIL-002,source_image,doubt,"Two pictures share one cell, and the microwave sense is not the source of the delete sense.",A nuclear bomb wiping a city off the map,,2026-11-29
+MIL-002,software_meaning,doubt,"Too narrow: engineers nuke directories, branches, environments and processes, not only data.","Delete or destroy something completely: a directory, a database, an environment",,2026-11-29
+MIL-002,is_american_specific,doubt,"The clipping is American by origin, yet the picture is a nuclear bomb, known worldwide.",,,2026-11-29
+MIL-002,layer_1,doubt,British and Australian speakers know nuke as slang and guess the meaning; the reading type is coded literal.,no,,2026-11-29
+MIL-002,keep,unsure,"The slang is American in origin and tone, but the picture is global and native English speakers guess it.",,,2026-11-29
+MIL-003,image_teaches,wrong,Neither side controls it and watched from both sides are false for software; the organization owns and runs its DMZ.,A buffer strip between two sides; sits between trusted and hostile ground; crossing is restricted,,2026-11-29
+MIL-003,software_meaning,doubt,Private and public internet is imprecise; a DMZ is a perimeter subnetwork for public-facing services.,"Perimeter subnetwork holding public-facing services, placed between the internal network and the internet",,2026-11-29
+MIL-003,origin_confidence,doubt,"The row's note says the Korean zone is the best-known example, not the documented origin of the computing term.",popular_association,,2026-11-29
+MIL-003,layer_1,doubt,The reading is coded literal and is_american_specific is no; British and Australian readers know the abbreviation from news.,no,,2026-11-29
+MIL-003,keep,unsure,"The Korean zone is strong in American memory, yet demilitarized zones are a global military concept and the row codes is_american_specific no.",,,2026-11-29
+MIL-004,domain,doubt,"RFC 3092 lists several origins, and foo appears in 1930s American comics before FUBAR; the term lives in hacker culture.",American Hacker Subculture,,2026-11-29
+MIL-004,subdomain,doubt,"WWII covers only the FUBAR theory, one of several.",,,2026-11-29
+MIL-004,source_image,doubt,The cell states the FUBAR link as fact while origin_confidence is disputed.,"Nonsense word foo from 1930s American comic strips, later tied to army slang FUBAR",,2026-11-29
+MIL-004,keep,unsure,"Fails is_metaphor; keep only as a low-transparency control row beside grok, under the hacker domain.",,,2026-11-29
+MIL-005,domain,doubt,"Abort is a general English verb from Latin; mission abort is one use among many, not the source.",,,2026-11-29
+MIL-005,source_image,doubt,"The cell names a use, not a scene; the American scene is a NASA launch called off on television.",Flight controllers calling off a rocket launch seconds before liftoff,,2026-11-29
+MIL-005,keep,cut,"A plain English verb used in its ordinary sense, with no American-only picture.",,,2026-11-29
+MIL-006,keep,cut,"The picture of combat is global, and British English has the same phrase.",,,2026-11-29
+MIL-007,source_image,doubt,Friendly forces is a definition; the documented scene is US Cold War war games with blue for the United States and red for the Soviet Union.,"US Cold War war games: blue marks the home side, red marks the Soviet side",https://en.wikipedia.org/wiki/Red_team,2026-11-29
+MIL-007,keep,keep,"US military origin is documented, though most Americans outside security do not hold the picture, so report it with the low-transparency terms.",,,2026-11-29
+MIL-008,source_image,doubt,The cell is terse; the source ties the phrase to a US general speaking in 1980 about the Iran hostage crisis.,"US soldiers sent into a country on foot, as opposed to air strikes",https://en.wiktionary.org/wiki/boots_on_the_ground,2026-11-29
+MIL-008,keep,unsure,"The coinage is American and attested, but British and Australian news use the phrase daily, so the Layer 1 claim is weak.",,,2026-11-29
+MIL-009,domain,doubt,"Breach is old general English, used in law and siege warfare long before the United States existed.",,,2026-11-29
+MIL-009,keep,cut,An old English word with a global picture and no American content.,,,2026-11-29
+MIL-010,software_meaning,doubt,Bunker is not a standard software term; it appears in a few vendor storage products only.,,,2026-11-29
+MIL-010,keep,cut,"Rare in software, and the picture belongs to European wars as much as to American life.",,,2026-11-29
+MIL-011,software_meaning,doubt,"Camouflage is not an established software term; the field says obfuscation, cloaking or masquerading.",,,2026-11-29
+MIL-011,keep,cut,A French loanword with a global picture and little professional software use.,,,2026-11-29
+MIL-012,source_image,doubt,An inspection point teaches stop and search; the software sense matches a race or game checkpoint where progress is recorded.,A marked point on a race route where each runner's passage is recorded,,2026-11-29
+MIL-012,software_meaning,doubt,Vague; in databases and machine learning a checkpoint is a saved state used for recovery or resuming.,Saved snapshot of state from which a system or a training run resumes,,2026-11-29
+MIL-012,keep,cut,"The word and its picture are global, with no American-only content.",,,2026-11-29
+MIL-013,keep,unsure,"The euphemism is American military in origin, but world news spread it and native English speakers everywhere know it.",,,2026-11-29
+MIL-014,domain,wrong,Command here is an instruction typed to a computer; no military source is documented.,,,2026-11-29
+MIL-014,source_image,wrong,No military picture sits behind the term; it is a literal description of a line holding a command.,,,2026-11-29
+MIL-014,keep,cut,"A literal description, not a metaphor, and not American-specific.",,,2026-11-29
+MIL-015,software_meaning,doubt,Incomplete; in incident work it also means lowering severity or handing an issue back down.,"Calm a dispute, or lower the severity of an incident",,2026-11-29
+MIL-015,source_image,doubt,This row is the mirror of MIL-017 escalate and adds no separate picture.,,,2026-11-29
+MIL-015,keep,cut,Near duplicate of MIL-017; merge as escalate/de-escalate if either stays.,,,2026-11-29
+MIL-016,keep,cut,"A French-derived military word shared by every English-speaking army, with no American-only picture.",,,2026-11-29
+MIL-017,source_image,doubt,"The word is a back-formation from escalator, an American trade name; the conflict sense came later, in Cold War strategy.",Riding an escalator up one floor at a time,,2026-11-29
+MIL-017,keep,unsure,"The word is global now, yet the office sense carries a tone outsiders misread; MIL-015 duplicates it.",,,2026-11-29
+MIL-018,domain,wrong,"Execute meaning carry out is general and legal English from Latin, with no military source.",,,2026-11-29
+MIL-018,source_image,doubt,"Carry out orders is a definition of the verb, not a scene Americans hold.",,,2026-11-29
+MIL-018,keep,cut,"A plain English verb in its ordinary sense, not a metaphor and not American.",,,2026-11-29
+MIL-019,keep,cut,General English with a global military picture; nothing American in it.,,,2026-11-29
+MIL-020,domain,wrong,"The source gives a building wall, then vehicle and aircraft engine walls; no military origin.",American Industrial Trades,https://en.wikipedia.org/wiki/Firewall_(computing),2026-11-29
+MIL-020,keep,cut,"The picture comes from building construction worldwide, not from American or military life.",,,2026-11-29
+MIL-021,software_meaning,doubt,"The main current use is the forward deployed engineer, a person embedded with a customer, not servers near users.","Place engineers or systems at the customer site or the edge, away from headquarters",,2026-11-29
+MIL-021,keep,keep,"US military doctrine wording, now a common job title; list the term as forward deployed.",,,2026-11-29
+MIL-022,keep,cut,"Known across the English-speaking world through war news, and rare in software writing.",,,2026-11-29
+MIL-023,domain,wrong,"The picture is a highway barrier; no military sense exists, and the note flags a second row under car culture.",American Car Culture,,2026-11-29
+MIL-023,source_image,doubt,The military half has no basis.,"Steel barrier along the edge of an American highway, keeping cars on the road",,2026-11-29
+MIL-023,software_meaning,doubt,"Too narrow; the term covers technical limits on pipelines, cloud accounts and AI model output.","Limits built into a system or process, keeping users, pipelines or AI models inside safe behavior",,2026-11-29
+MIL-023,keep,cut,"Duplicate row: keep guardrails once, under American Car Culture, and drop this military copy.",,,2026-11-29
+MIL-024,keep,cut,"Trench warfare is British, French and German memory before it is American; the idiom is shared across English.",,,2026-11-29
+MIL-025,domain,doubt,"The verb is universal and the computing use comes from the Unix kill command, not from military speech.",American Hacker Subculture,,2026-11-29
+MIL-025,keep,cut,The picture is universal; only the casual tone is cultural.,,,2026-11-29
+MIL-026,domain,doubt,"A kill switch is a machine and engine safety device, not a military one.",American Industrial Trades,,2026-11-29
+MIL-026,source_image,doubt,"Emergency stop is a definition; the scene is the cutoff on a mower, motorcycle or factory machine.","The red cutoff on a motorcycle or lawn mower, stopping the engine at once",,2026-11-29
+MIL-026,keep,unsure,"The name is American machine slang where British English says emergency stop, but the meaning is easy to guess anywhere.",,,2026-11-29
+MIL-027,source_image,doubt,"Launching ships and products predates rockets; the missile picture is one association, not the source.","A ship sliding into the water, or a rocket leaving the pad",,2026-11-29
+MIL-027,software_meaning,doubt,Incomplete; launch also means starting a program or an instance.,Release a product; also start a program or instance,,2026-11-29
+MIL-027,keep,cut,Global business English with a picture every country shares.,,,2026-11-29
+MIL-028,domain,doubt,The scene is a prison or school under emergency confinement; the source shows no military sense.,,https://en.wiktionary.org/wiki/lockdown,2026-11-29
+MIL-028,software_meaning,doubt,A change stop is usually called a code freeze; lockdown more often means restricting access or hardening a system.,Restrict access or changes to a system for a period,,2026-11-29
+MIL-028,keep,cut,"Since 2020 the word is global, and the source gives it no US label.",,,2026-11-29
+MIL-029,keep,cut,"American in flavor but transparent to any English reader, so it creates no Layer 1 barrier.",,,2026-11-29
+MIL-030,source_image,doubt,"The idiom's American layer is the Senate procedure named by Senator Trent Lott in 2003, which the cell omits.","Nuclear weapons as the last resort, and the US Senate rule fight named after them",https://en.wikipedia.org/wiki/Nuclear_option,2026-11-29
+MIL-030,keep,unsure,"The Senate layer is American, but the weapon picture is global and British media use the phrase freely; overlaps with MIL-002 nuke.",,,2026-11-29
+MIL-031,source_image,doubt,"Ops in software comes from computer operations departments; the military link is an association, not a source.",,,2026-11-29
+MIL-031,domain,doubt,"A clipping of a business word, with no documented military origin for the software use.",Silicon Valley Business,,2026-11-29
+MIL-031,keep,cut,"A clipping, not a metaphor, and used in every English-speaking workplace.",,,2026-11-29
+MIL-032,domain,wrong,Post-mortem is Latin and medical; the source mentions no military origin.,,https://en.wikipedia.org/wiki/Postmortem_documentation,2026-11-29
+MIL-032,keep,cut,A medical term used worldwide; British English uses post-mortem for autopsy every day.,,,2026-11-29
+MIL-033,domain,wrong,"The source places the method in management writing, citing a 2007 Harvard Business Review article by Gary Klein, with no military origin.",Silicon Valley Business,https://en.wikipedia.org/wiki/Pre-mortem,2026-11-29
+MIL-033,source_image,doubt,No real-world scene exists; the word is a coined play on post-mortem.,,,2026-11-29
+MIL-033,keep,cut,"A coined management word with no picture, equally unclear to Americans and everyone else.",,,2026-11-29
+MIL-034,software_meaning,doubt,"The professional use is the idiom on my radar or under the radar, meaning aware of or unnoticed, not a monitoring system.","Awareness: on the radar means noticed and tracked, under the radar means unnoticed",,2026-11-29
+MIL-034,keep,cut,Radar is known in every country and the idiom is shared across English.,,,2026-11-29
+MIL-035,source_image,doubt,The cell only expands the abbreviation; the source labels recon chiefly US military slang and gives recce as the British and Canadian form.,"US soldiers scouting ahead of the main force, called recon in American military slang",https://en.wiktionary.org/wiki/recon,2026-11-29
+MIL-035,keep,keep,"The clipping is documented as chiefly US, and British English uses a different word.",,,2026-11-29
+MIL-036,source_image,doubt,Too thin to show a scene; name the war game and the colors.,American Cold War war games where a red team plays the Soviet side against a blue team playing the United States,https://en.wikipedia.org/wiki/Red_team,2026-11-29
+MIL-036,keep,keep,"Wikipedia dates red teaming to the United States in the 1960s, with red for the Soviet Union, and the term is standard in security and AI testing.",,,2026-11-29
+MIL-037,domain,doubt,The picture is not American: the English phrase first appears in a 1937 report on the Second Sino-Japanese War.,,https://en.wikipedia.org/wiki/Scorched_earth,2026-11-29
+MIL-037,software_meaning,doubt,"The idiom means destroying everything, not strong competition in general.","Destroying everything of value in a dispute or a rewrite, at any cost",,2026-11-29
+MIL-037,keep,cut,"The picture is global military history and the phrase is general business and legal speech, not software vocabulary.",,,2026-11-29
+MIL-038,software_meaning,doubt,"In incident response the phrase means ending an alert and releasing responders, not stopping aggression.",End an alert state and release the response team,,2026-11-29
+MIL-038,keep,cut,"British and Commonwealth forces use the same phrase, so the picture is not American.",,,2026-11-29
+MIL-039,source_image,doubt,"Stealth is a Middle English word for secret action, so the software sense reads as a plain description without the aircraft.",,,2026-11-29
+MIL-039,domain,doubt,"The word predates the aircraft by centuries, so a Cold War source is one association among several.",,,2026-11-29
+MIL-039,keep,cut,"The word means secret in ordinary English everywhere, so it is not a metaphor needing an American picture.",,,2026-11-29
+MIL-040,domain,wrong,"The word comes from medieval shields and archery, not from the American military or the Cold War.","Reject, no fitting domain",,2026-11-29
+MIL-040,software_meaning,doubt,"The technical senses are missing: build target, deployment target, target platform.","A goal, or the platform or output a build or deployment aims at",,2026-11-29
+MIL-040,keep,cut,"A dead metaphor shared by all English speakers, with no American picture behind it.",,,2026-11-29
+MIL-041,source_image,wrong,"The term comes from a 1964 aerospace engineering paper defining a team of undomesticated and uninhibited technical specialists, not from special operations units.","A small group of fierce, uninhibited engineers hunting every source of failure in a 1960s American spacecraft program",https://en.wikipedia.org/wiki/Tiger_team,2026-11-29
+MIL-041,domain,doubt,"The source is American aerospace engineering, which sits closer to industry than to the military, though later military security use exists.",,https://en.wikipedia.org/wiki/Tiger_team,2026-11-29
+MIL-041,keep,keep,"American origin is documented (Dempsey, Davis, Crossfield and Williams, 1964) and the term is in daily use, though the picture gives an American little help.",,,2026-11-29
+MIL-042,source_image,doubt,"The best known war rooms include Churchill's Cabinet War Rooms in London, and many Americans know the image from the film Dr. Strangelove, not from the Pentagon.","Leaders around a big table with maps and live reports, as in Second World War command rooms and the film Dr. Strangelove",,2026-11-29
+MIL-042,keep,unsure,"Heavy professional use and a clear picture, yet the picture is shared with Britain and readable by any English speaker.",,,2026-11-29
+MIL-043,domain,wrong,A horror film creature has no link to the military or the Cold War; the row's own note flags the double listing.,American Pop Culture,,2026-11-29
+MIL-043,software_meaning,wrong,"A zombie process has finished and still holds a process table entry; an orphan is a different thing, a running process whose parent died.",A process which has finished running and still has an entry in the process table,https://en.wikipedia.org/wiki/Zombie_process,2026-11-29
+MIL-043,keep,unsure,"Fix the domain and the meaning first; zombie films are American made and watched worldwide, so the American-specific test is weak.",,,2026-11-29
+FOOD-001,outsider_reading,doubt,"Vanilla ice cream is sold worldwide, so most outsiders picture the flavor, not an exotic orchid spice.","A sweet flavor, pleasant, not a synonym for plain",,2026-11-29
+FOOD-001,outsider_reading_type,doubt,"If the outsider pictures the flavor, the failure is a missing connotation, not a wrong picture.",literal,,2026-11-29
+FOOD-001,keep,keep,Strong case with a named source; only the outsider picture is overstated.,,,2026-11-29
+FOOD-002,is_american_specific,doubt,"Hamburgers are sold and recognized worldwide, so the picture is not limited to American life.",no,,2026-11-29
+FOOD-002,outsider_reading,doubt,Most outsiders know what a hamburger is and see the food link once told the name.,"A menu of hamburgers, as at a fast food counter",,2026-11-29
+FOOD-002,origin_confidence,doubt,"The cited source documents who drew the icon, not who named it or when.",popular_association,,2026-11-29
+FOOD-002,keep,unsure,"In active use, yet the food is global and the row's own low transparency rating says the picture teaches no function.",,,2026-11-29
+FOOD-003,layer_1,wrong,"Toasters are common in Britain, Australia and South Africa, and the row itself codes is_american_specific as no.",no,,2026-11-29
+FOOD-003,domain,doubt,"A pop-up toaster is a household appliance, not American food culture.",American Household,,2026-11-29
+FOOD-003,keep,cut,The row codes is_american_specific as no and its note says the origin has no primary source.,,,2026-11-29
+FOOD-004,domain,wrong,"Appetite is a general English word from Latin and French, with a figurative sense centuries old; nothing in it is American.","Reject, no fitting domain",,2026-11-29
+FOOD-004,keep,cut,"A general English figure of speech, also standard in British finance as risk appetite.",,,2026-11-29
+FOOD-005,domain,doubt,Nothing in the picture is American; any English speaker reads it the same way.,,,2026-11-29
+FOOD-005,keep,cut,The phrase is transparent to every English speaker and has no American picture.,,,2026-11-29
+FOOD-006,source_image,wrong,"The term has no link to meal menus; it comes from rolled steel for boilers, then from ready-made printing plates sent to small newspapers.","Ready-made metal printing plates of syndicated stories shipped to small American newspapers, named after steel boiler plate",https://en.wikipedia.org/wiki/Boilerplate_text,2026-11-29
+FOOD-006,domain,wrong,"The source is steelmaking and newspaper printing, not food.",American Industrial Trades,https://en.wikipedia.org/wiki/Boilerplate_text,2026-11-29
+FOOD-006,keep,unsure,"The origin is American and documented, yet few Americans today know the picture, so the term is jargon for everyone and belongs in the low transparency group.",,,2026-11-29
+FOOD-007,domain,wrong,"The picture comes from Hansel and Gretel, a German fairy tale collected by the Brothers Grimm and known across Europe and beyond.","Reject, or a fairy tale subdomain outside the American domains",,2026-11-29
+FOOD-007,keep,cut,"A European fairy tale supplies the picture, so the term fails the American-specific test.",,,2026-11-29
+FOOD-008,domain,wrong,Fishing bait is not food culture; the row is an everyday idiom.,American Slang and Idioms,,2026-11-29
+FOOD-008,keep,unsure,"An American idiom by origin and common in meetings, yet British and Australian speakers use it too and it is general speech, not software vocabulary.",,,2026-11-29
+FOOD-009,software_meaning,doubt,In git the command applies chosen commits from one branch to another; best is not part of the meaning.,Apply selected commits from one branch onto another,,2026-11-29
+FOOD-009,domain,doubt,"Picking fruit is a universal picture, and the idiom is common in British English too.",,,2026-11-29
+FOOD-009,keep,cut,The picture is universal and any English speaker guesses the meaning.,,,2026-11-29
+FOOD-010,software_meaning,wrong,No established software sense of chocolate means dark mode or a variant; uses are product names such as Chocolatey.,,,2026-11-29
+FOOD-010,domain,doubt,"Chocolate is a global food, not an American one.",,,2026-11-29
+FOOD-010,keep,cut,"Not in professional use as a term, and it repeats the flavor and vanilla rows in this batch.",,,2026-11-29
+FOOD-011,software_meaning,doubt,"A cookbook is a set of task-by-task worked solutions, and in Chef a unit of configuration, not any guide or manual.","A collection of worked solutions to common tasks; in Chef, a package of configuration recipes",,2026-11-29
+FOOD-011,domain,doubt,"Recipe books exist in every culture; only the single word form is American, where British English said cookery book.",,,2026-11-29
+FOOD-011,keep,cut,The picture is global and it duplicates the recipe row in this batch.,,,2026-11-29
+FOOD-012,software_meaning,doubt,"A cookie is a small piece of data a site stores in the browser and gets back with later requests, not a file as such.",Small piece of data a website stores in the browser and receives back with each request,https://en.wikipedia.org/wiki/HTTP_cookie,2026-11-29
+FOOD-012,source_image,doubt,"The name was taken from the Unix term magic cookie, not straight from the baked treat, and the picture teaches nothing about the function.","A small token handed over and returned unchanged, called a magic cookie by Unix programmers",https://en.wikipedia.org/wiki/HTTP_cookie,2026-11-29
+FOOD-012,domain,doubt,"The direct source is hacker jargon, so American Hacker Subculture fits better than food.",American Hacker Subculture,,2026-11-29
+FOOD-012,keep,unsure,"The coinage by Lou Montulli from magic cookie is documented, yet the picture helps nobody, American or not, so it does not support the thesis.",,,2026-11-29
+FOOD-013,software_meaning,wrong,Inactive user is not a recognized software sense of couch potato; the phrase appears in software only as product names.,,,2026-11-29
+FOOD-013,domain,wrong,"The phrase is slang about television habits, not food culture.",American Slang and Idioms,,2026-11-29
+FOOD-013,keep,cut,"American slang, yet not in professional software use with the stated meaning.",,,2026-11-29
+FOOD-014,software_meaning,doubt,Software teams say dogfooding or eat your own dog food for this; eat your own cooking is mainly an investment phrase.,"Use your own product, more often said as dogfooding in software",,2026-11-29
+FOOD-014,keep,cut,The picture is universal and the software world uses dogfooding instead; check for a duplicate dogfooding row elsewhere in the dataset.,,,2026-11-29
+FOOD-015,domain,doubt,"Flavors of food are a global picture; only the hacker tie to ice cream shops, and the spelling, are American.",,,2026-11-29
+FOOD-015,keep,unsure,"It pairs with the validated vanilla row and hacker lore ties it to ice cream, yet any English speaker reads variety from the word.",,,2026-11-29
+FOOD-016,domain,wrong,The figurative sense is centuries old in British English; nothing in it is American.,"Reject, no fitting domain",,2026-11-29
+FOOD-016,keep,cut,"An old general English idiom, clear to every English speaker.",,,2026-11-29
+FOOD-017,domain,doubt,"The idiom drop like a hot potato is 19th century British English, and the passing game is played in many countries.",,,2026-11-29
+FOOD-017,software_meaning,doubt,A technical sense is missing: hot-potato routing hands traffic to another network at the first chance.,"An unwanted issue passed quickly from one owner to the next; in networking, routing which hands traffic off as early as possible",,2026-11-29
+FOOD-017,keep,cut,The picture is shared across the English-speaking world.,,,2026-11-29
+FOOD-018,software_meaning,doubt,"Ingredient is not a software term; engineers say component, dependency, or module.",,,2026-11-29
+FOOD-018,domain,wrong,A general English word with no American picture.,"Reject, no fitting domain",,2026-11-29
+FOOD-018,keep,cut,Not a software term and not American.,,,2026-11-29
+FOOD-019,keep,keep,"An American idiom, where British speakers say bread and butter, and it is heard in product meetings; it is general business speech, so rate it a weaker row.",,,2026-11-29
+FOOD-020,domain,wrong,Recipes exist in every food culture; nothing in the picture is American.,"Reject, no fitting domain",,2026-11-29
+FOOD-020,software_meaning,doubt,"The tool senses are missing: Chef, Conda and Yocto recipes are files defining a build or a configuration.","A step-by-step procedure; in Chef, Conda and Yocto, a file defining how to build or configure something",,2026-11-29
+FOOD-020,keep,cut,"A universal picture, and it duplicates the cookbook row in this batch.",,,2026-11-29
+FOOD-021,domain,doubt,"Spaghetti is an Italian food eaten worldwide; the coinage came from American computing in the 1970s, yet the picture is not American.",,https://en.wikipedia.org/wiki/Spaghetti_code,2026-11-29
+FOOD-021,keep,cut,"Anyone who has seen a plate of pasta gets the meaning, so the term gives Americans no advantage.",,,2026-11-29
+FOOD-022,domain,wrong,"Chili heat is central to Indian, Mexican, Thai and many other cuisines far more than to American food; the usage is internet slang.","American Slang and Idioms, or reject",,2026-11-29
+FOOD-022,software_meaning,doubt,Risky is a stretch; the slang means provocative or likely to start an argument.,"Provocative, likely to start an argument",,2026-11-29
+FOOD-022,keep,cut,"Recent internet slang used worldwide, with a picture owned by many cuisines.",,,2026-11-29
+FOOD-023,software_meaning,wrong,Strawberry has no established software sense; it appears only in product names such as Strawberry Perl.,,,2026-11-29
+FOOD-023,domain,doubt,Strawberries are a global food.,,,2026-11-29
+FOOD-023,keep,cut,"Not a term in professional use, and it repeats the flavor, vanilla and chocolate rows.",,,2026-11-29
+FOOD-024,source_image,doubt,Name the scene and the size; the rule is widely credited to Jeff Bezos at Amazon.,"An American office ordering large delivery pizzas, each feeding three or four people, for a team meal",,2026-11-29
+FOOD-024,keep,keep,"American coinage from Amazon, in wide use, and American pizza sizes carry the meaning; Italians picture one pizza per person.",,,2026-11-29
+CAR-001,outsider_reading,wrong,"Cars are everywhere, and outsiders picture a car dashboard, not a carriage board.","A car instrument panel, the same picture",,2026-11-29
+CAR-001,outsider_reading_type,doubt,"If outsiders hold the same picture with the same connotation, no reading failure exists.",,,2026-11-29
+CAR-001,domain,doubt,The row itself codes is_american_specific as no; a car dashboard is a global picture.,,,2026-11-29
+CAR-001,keep,cut,"The row's own coding says the picture is not American, and drivers worldwide read the term the same way.",,,2026-11-29
+CAR-002,layer_1,wrong,"British, Australian and South African drivers know a throttle, and the row itself codes is_american_specific as no.",no,,2026-11-29
+CAR-002,outsider_reading,doubt,"Throttle as an engine control is standard British English too, as in full throttle; strangling is not the first reading in a technical setting.","An engine control, the same picture",,2026-11-29
+CAR-002,source_image,doubt,"The throttle comes from steam engines and aircraft as much as cars, so the car framing is narrow.",A valve controlling how much fuel or steam reaches an engine,,2026-11-29
+CAR-002,keep,cut,"The picture is general engineering known across the English-speaking world, as the row's own coding admits.",,,2026-11-29
+CAR-003,source_image,wrong,The row's own note says no source ties the term to Rand McNally or the Interstate system.,A folded paper road map used to plan a long drive,,2026-11-29
+CAR-003,domain,doubt,Road maps are a global object and the row codes is_american_specific as no.,,,2026-11-29
+CAR-003,origin_confidence,doubt,"The Wiktionary citation documents the figurative sense, which supports the picture; the value is fair only once the Rand McNally claim is removed.",popular_association,,2026-11-29
+CAR-003,keep,cut,"The row's own coding says the picture is not American, and any reader with a map gets the meaning.",,,2026-11-29
+CAR-004,domain,wrong,"The row's own note says no source links the software term to a road, and the branching sense is older than cars.","Reject, no fitting domain",,2026-11-29
+CAR-004,layer_1,wrong,"A fork in the road is plain English for every native speaker, and the row codes is_american_specific as no.",no,,2026-11-29
+CAR-004,outsider_reading,doubt,"In a context of branches and paths, English speakers read fork as a split, not as cutlery.","A split into two branches, the right picture",,2026-11-29
+CAR-004,software_meaning,doubt,"The older Unix sense, a process creating a copy of itself, is missing, and a project fork implies independent development, not only a copy.","Creating an independent copy of a repository or project; in Unix, a process creating a copy of itself",,2026-11-29
+CAR-004,source_image,doubt,"The cited 1980 source speaks of branches forking off, with no road in it.",A branch or path dividing in two,,2026-11-29
+CAR-004,keep,cut,"The origin is disputed, the picture is universal, and the row codes is_american_specific as no.",,,2026-11-29
+CAR-005,source_image,doubt,"Americans say gas pedal; accelerator is the British and global word for the pedal, and the term is a plain agent noun from Latin.",Pedal a driver presses to gain speed,,2026-11-29
+CAR-005,software_meaning,doubt,"Too vague; the real uses are hardware accelerator, keyboard accelerator and startup accelerator.","Hardware or a program speeding up a task: GPU accelerator, keyboard accelerator, startup accelerator",,2026-11-29
+CAR-005,domain,doubt,The word describes any device adding speed and has no tie to American cars.,,,2026-11-29
+CAR-005,keep,cut,"Plain descriptive word, not a car metaphor, and Americans call the pedal a gas pedal.",,,2026-11-29
+CAR-006,software_meaning,doubt,A micromanager holds authority over the work; a backseat driver gives unwanted direction without owning the task.,"Person who directs work they do not own; in pair programming, an observer who dictates each keystroke",,2026-11-29
+CAR-006,source_image,doubt,"The cell gives the meaning, not the scene.",Passenger in the rear seat telling the driver how to drive,,2026-11-29
+CAR-006,keep,cut,The idiom is understood across English-speaking countries and the scene exists wherever people ride in cars.,,,2026-11-29
+CAR-007,domain,wrong,"The picture is the neck of a bottle, an object known worldwide, not a car or a road.",,,2026-11-29
+CAR-007,source_image,doubt,Narrow passage hides the object behind the word.,Narrow neck of a bottle slowing the pour,,2026-11-29
+CAR-007,keep,cut,Bottles are universal and the word is standard in British English too.,,,2026-11-29
+CAR-008,software_meaning,doubt,No fixed software sense exists; the word appears only in general idioms such as put the brakes on.,,,2026-11-29
+CAR-008,keep,cut,"Every vehicle in every country has brakes, and the word has no fixed software sense.",,,2026-11-29
+CAR-009,software_meaning,wrong,"Conflicting changes are called merge conflicts; collision names hash, name and packet collisions.","Two items claim the same slot: hash collision, name collision, packet collision on a shared medium",,2026-11-29
+CAR-009,domain,doubt,"The word comes from Latin and covers any impact, with no tie to American driving.",,,2026-11-29
+CAR-009,keep,cut,General English word for any impact; not American and the stated meaning is inaccurate.,,,2026-11-29
+CAR-010,software_meaning,doubt,"The term belongs to networking, as in TCP congestion control, not to system overload in general.","Network link receiving more data than it carries, causing delay and packet loss",,2026-11-29
+CAR-010,keep,cut,Traffic jams are global and the word is standard English everywhere.,,,2026-11-29
+CAR-011,source_image,doubt,"The word covers any violent failure, such as a market crash or a disk head crash; I know no source tying the computing sense to cars.",Sudden violent impact followed by a full stop,,2026-11-29
+CAR-011,domain,doubt,Not a car-specific picture and not American.,,,2026-11-29
+CAR-011,keep,cut,Global English word; the picture gives Americans no advantage.,,,2026-11-29
+CAR-012,software_meaning,doubt,"Misses the two named tools: CruiseControl, a continuous integration server, and Cruise Control for Apache Kafka.","Steady operation without attention; also a tool name (CruiseControl CI server, Cruise Control for Kafka)",,2026-11-29
+CAR-012,source_image,doubt,Too thin to count as a scene.,Car feature holding a set speed on a long highway,,2026-11-29
+CAR-012,keep,unsure,"An American invention used most on American highways, yet drivers in other English-speaking countries know the feature by the same name.",,,2026-11-29
+CAR-013,domain,doubt,"Closed streets exist everywhere and British speakers use the phrase too, next to no through road.",,,2026-11-29
+CAR-013,keep,cut,The picture and the phrase are common across English-speaking countries.,,,2026-11-29
+CAR-014,software_meaning,doubt,"Workaround is the software word; detour has no fixed software sense beyond Microsoft Detours, a library for intercepting function calls.","An indirect route around a blocked task; also Microsoft Detours, a library for intercepting function calls",,2026-11-29
+CAR-014,domain,doubt,The word is French in origin and standard in every English.,,,2026-11-29
+CAR-014,keep,cut,Standard English word with no American-only picture and no fixed software sense.,,,2026-11-29
+CAR-015,software_meaning,doubt,Quick path to success is general slang; the tech uses are internet fast lanes in net neutrality debates and the fastlane mobile release tool.,"Priority path for some traffic or work; also fastlane, a release automation tool for mobile apps",,2026-11-29
+CAR-015,keep,cut,Multi-lane roads and the phrase are common in Britain and beyond.,,,2026-11-29
+CAR-016,domain,doubt,"The same picture and a near-identical idiom, in the driving seat, exist in British English.",,,2026-11-29
+CAR-016,keep,cut,Transparent to anyone who has seen a car; British English has its own form of the idiom.,,,2026-11-29
+CAR-017,source_image,doubt,Test vehicle is too thin and misses the buyer; Wiktionary describes buyers kicking tires on early cars to judge them before purchase.,Buyer on a car sales lot kicking a tire to judge the car before paying,https://en.wiktionary.org/wiki/kick_the_tires,2026-11-29
+CAR-017,keep,keep,"American car-buying idiom in common use for trying software before adopting it; note Wiktionary gives it no regional label, so layer_1 needs annotator data.",,,2026-11-29
+CAR-018,source_image,wrong,"Merge is a plain English verb from Latin, and computing used it for combining sorted files long before version control; I know no evidence pointing to road lanes.",Two streams joining into one,,2026-11-29
+CAR-018,domain,wrong,"The term is a literal description of combining, not a car picture.",,,2026-11-29
+CAR-018,keep,cut,"Literal verb, not a metaphor and not American.",,,2026-11-29
+CAR-019,domain,wrong,Milestones date to Roman roads and stand along British and Indian roads; the picture predates cars and is not American.,,,2026-11-29
+CAR-019,keep,cut,"Old World picture, older than the car, and familiar across the English-speaking world.",,,2026-11-29
+CAR-020,domain,wrong,"Boarding refers to ships and aircraft, not cars; the word is human resources jargon.",Silicon Valley Business,,2026-11-29
+CAR-020,software_meaning,doubt,"The main use is for departing employees, not only users.","Process for a departing employee or customer: remove access, return equipment, close accounts",,2026-11-29
+CAR-020,source_image,doubt,"Vehicle hides the real picture, a ship or aircraft.",Stepping off a ship or plane at the end of a trip,,2026-11-29
+CAR-020,keep,cut,Back-formation from CAR-021 onboarding with no picture of its own; fold it into the onboarding row if the row stays.,,,2026-11-29
+CAR-021,domain,wrong,"Boarding refers to ships and aircraft, not cars; the word is management jargon.",Silicon Valley Business,,2026-11-29
+CAR-021,software_meaning,doubt,Covers users only; the term applies to new employees as much as new users.,Process of introducing a new employee or a new user to a company or product,,2026-11-29
+CAR-021,source_image,doubt,"Vehicle hides the real picture, a ship or aircraft.",Stepping on board a ship or plane and being shown around by the crew,,2026-11-29
+CAR-021,keep,unsure,"American management jargon in heavy use, but the boarding picture is global and gives Americans no head start; it fits domain 2 if kept, merged with CAR-020.",,,2026-11-29
+CAR-022,software_meaning,doubt,Same meaning as validated row CAR-002 throttling in the master file; this row is a duplicate.,Merge into CAR-002 as throttle/throttling,,2026-11-29
+CAR-022,source_image,doubt,"Throttle valves come from steam engines and serve aircraft and motorcycles too; the picture is general engineering, not American cars.",Valve controlling how much fuel and air reach an engine,,2026-11-29
+CAR-022,keep,cut,"Duplicate of CAR-002 throttling, and the throttle valve is a global engineering part.",,,2026-11-29
+CAR-023,source_image,wrong,"Traffic means the flow of vehicles, not congestion; the word first meant trade, and telephone traffic came before network traffic.",Vehicles moving along shared roads,,2026-11-29
+CAR-023,domain,doubt,Road traffic is global and the word is far older than the car.,,,2026-11-29
+CAR-023,keep,cut,Global word and global picture; overlaps CAR-010 congestion.,,,2026-11-29
+CAR-024,keep,keep,"Hood for the engine cover is American usage (British: bonnet), and the phrase is common in technical writing.",,,2026-11-29
+HOUSE-001,image_teaches,doubt,"Two phrases fail on the software side: collection runs on memory pressure more than on a schedule, and the programmer never puts anything out, since the collector finds unused data itself.",Removes what nobody uses; happens without your effort; someone else does the hauling; you do not pick the time,,2026-11-29
+HOUSE-001,layer_1,doubt,Conflicts with is_american_specific no: British and Australian developers know household waste pickup and read the term correctly.,no,,2026-11-29
+HOUSE-001,domain,doubt,"The row codes is_american_specific no, so American Household overstates the source; only the word garbage is North American.",,,2026-11-29
+HOUSE-001,origin_source,doubt,"Too thin to check; a full citation is needed, and McCarthy's 1960 paper describes the process.","John McCarthy, Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I, Communications of the ACM, 1960",,2026-11-29
+HOUSE-001,keep,unsure,"Core term in active use, yet the row itself says the picture is not American, so it fails one inclusion criterion.",,,2026-11-29
+HOUSE-002,layer_1,doubt,"Wiktionary labels the play-area sense US and Canada and gives sandpit as the UK word, so British readers lack the word too; no also conflicts with is_american_specific yes.",yes,https://en.wiktionary.org/wiki/sandbox,2026-11-29
+HOUSE-002,keep,keep,Meets all three criteria; only the layer_1 value needs a second look.,,,2026-11-29
+HOUSE-003,outsider_reading_type,doubt,"The outsider reading names the right object, fabric fluff, which the codebook calls literal; opaque is for words with no picture.",literal,,2026-11-29
+HOUSE-003,keep,keep,"Origin checks out: Wikipedia confirms Johnson, Bell Labs, 1978 and the dryer lint trap analogy.",,,2026-11-29
+HOUSE-004,layer_1,wrong,"Breaker panels are in homes worldwide and the row codes is_american_specific no, so native English speakers abroad read the term correctly.",no,,2026-11-29
+HOUSE-004,domain,doubt,Not American by the row's own coding; the device is global electrical equipment.,,,2026-11-29
+HOUSE-004,software_meaning,doubt,"Leaves out the core behaviour: after repeated failures the breaker stops further calls for a period, then tests recovery.","Pattern stopping calls to a failing service after repeated errors, then retrying after a wait",,2026-11-29
+HOUSE-004,neutral_alternative,doubt,Failure cutoff pattern is not a term in use; no plain replacement has currency.,,,2026-11-29
+HOUSE-004,keep,cut,Fails is_american_specific by its own coding; the electrical device is known worldwide.,,,2026-11-29
+HOUSE-005,software_meaning,doubt,"Misses the common planned sense: a blackout window or blackout period, when deploys or alerts are suspended.",Total outage; also a planned period when deploys or alerts are blocked,,2026-11-29
+HOUSE-005,domain,doubt,General English word with a strong British wartime sense; not household and not American.,,,2026-11-29
+HOUSE-005,keep,cut,Global English word; British readers know it at least as well as Americans.,,,2026-11-29
+HOUSE-006,software_meaning,doubt,Misses the planned sense: a short deliberate outage warning users of a coming removal.,Degraded service under load; also a short planned outage to warn users before a feature is removed,,2026-11-29
+HOUSE-006,keep,keep,"American power-grid word, uncommon in British English, and in current use for degraded service; regional spread deserves one dictionary check.",,,2026-11-29
+HOUSE-007,domain,doubt,Tidying is universal and the phrase is plain English.,,,2026-11-29
+HOUSE-007,keep,cut,"Plain description, not a metaphor and not American.",,,2026-11-29
+HOUSE-008,source_image,doubt,"Floor space is a derived sense; the base picture is the mark of a foot, known everywhere.","Mark a foot leaves on the ground, extended to the floor area a machine occupies",,2026-11-29
+HOUSE-008,domain,wrong,Not a household picture and not American.,,,2026-11-29
+HOUSE-008,keep,cut,Universal picture with no American content.,,,2026-11-29
+HOUSE-009,software_meaning,doubt,"Fuse is rare as a software protection term; circuit breaker holds the role, and FUSE in Linux is an acronym for Filesystem in Userspace.",,,2026-11-29
+HOUSE-009,keep,cut,"Not American, rare in software, and the protective sense is covered by HOUSE-004 circuit breaker.",,,2026-11-29
+HOUSE-010,domain,wrong,"The picture comes from electronics, where logic was fixed in wiring, not from the home.",,,2026-11-29
+HOUSE-010,source_image,doubt,"Gives the meaning, not a scene.",Device with wires soldered in place and no plug or switch,,2026-11-29
+HOUSE-010,keep,cut,Electronics term with no American household picture behind it.,,,2026-11-29
+HOUSE-011,domain,doubt,Keeping house is universal and the word is standard in every English.,,,2026-11-29
+HOUSE-011,keep,cut,Universal picture; an outsider guesses the meaning as easily as an American.,,,2026-11-29
+HOUSE-012,source_image,wrong,"The computing sense follows the accounting sense, expenses of a business not assigned to goods or services; Wiktionary lists both and shows no storage sense behind them.","Business running costs such as rent and lighting, paid whatever is produced",https://en.wiktionary.org/wiki/overhead,2026-11-29
+HOUSE-012,domain,wrong,"The source is business accounting, not the home, and it is not American-specific.",,,2026-11-29
+HOUSE-012,keep,cut,Source picture is wrong and the accounting term is shared by all English-speaking business.,,,2026-11-29
+HOUSE-013,domain,doubt,Wall sockets and plugs are in homes worldwide.,,,2026-11-29
+HOUSE-013,keep,cut,"Real metaphor, but the picture is global.",,,2026-11-29
+HOUSE-014,software_meaning,doubt,A power cycle removes and restores electrical power; a restart of software alone is a reboot.,Switch a device fully off and on again to clear its state,,2026-11-29
+HOUSE-014,domain,wrong,Technical description with no household scene behind it.,,,2026-11-29
+HOUSE-014,keep,cut,"Literal technical description, not a metaphor.",,,2026-11-29
+HOUSE-015,source_image,wrong,"Boot is short for bootstrap, from the idiom to pull oneself up by one's bootstraps; it has no link to kicking.",Pulling yourself up by the straps of your own boots,https://en.wikipedia.org/wiki/Booting,2026-11-29
+HOUSE-015,domain,wrong,Not a household picture; the source is an idiom.,American Slang and Idioms,,2026-11-29
+HOUSE-015,keep,cut,"Source picture is a folk reading, Americans get no help from the word either, and the bootstrap picture already sits in BIZ-009.",,,2026-11-29
+HOUSE-016,domain,doubt,Household recycling bins are global and bin is the everyday British word; Americans more often say recycling bin or trash.,,,2026-11-29
+HOUSE-016,keep,cut,A Microsoft interface name with a global picture; overlaps HOUSE-020 trash in the master file.,,,2026-11-29
+HOUSE-017,source_image,doubt,"Americans call the wall fitting an outlet; socket is the usual British and global word, so the picture is not American.",Wall socket a plug fits into,,2026-11-29
+HOUSE-017,domain,doubt,"The electrical socket is a global household object, not an American one.",,,2026-11-29
+HOUSE-017,keep,cut,"The plug and socket picture is global, so the term fails the American-specific criterion.",,,2026-11-29
+HOUSE-018,domain,doubt,"Spring cleaning is a British and global custom too, so American Household overstates the source.",,,2026-11-29
+HOUSE-018,keep,cut,"The picture is shared across English-speaking and many other cultures, so it is not American-specific.",,,2026-11-29
+HOUSE-019,software_meaning,doubt,Switch more often names the switch statement or a network switch; the toggle control is one sense among several.,A control with two states; also a branching statement and a network device,,2026-11-29
+HOUSE-019,domain,doubt,"The light switch is a global object, not an American one.",,,2026-11-29
+HOUSE-019,keep,cut,The light switch is a global picture and the word is plain technical English.,,,2026-11-29
+HOUSE-020,software_meaning,doubt,"Trash names the holding folder, and the key point is recovery before emptying.",Folder holding deleted files until emptied,,2026-11-29
+HOUSE-020,keep,unsure,"The word is American English, but the waste bin picture is global and English speakers everywhere read it correctly.",,,2026-11-29
+HOUSE-021,domain,doubt,"Pulling a plug is a global action, not an American household picture.",,,2026-11-29
+HOUSE-021,keep,cut,"Near literal for hardware and a global picture elsewhere, so it fails two inclusion criteria.",,,2026-11-29
+HOUSE-022,software_meaning,doubt,"Too thin. The common uses are wiring up components, autowiring dependencies and data sent over the wire.",Connecting components to each other; data in transit over a network,,2026-11-29
+HOUSE-022,domain,doubt,"Electrical wiring is a global picture, not an American household one.",,,2026-11-29
+HOUSE-022,keep,cut,Global electrical picture with no American content.,,,2026-11-29
+FRONTIER-001,outsider_reading_type,doubt,"The British cowboy builder sense, reckless and unqualified, lands close to the software meaning, so the reading is near correct, not misleading.",literal,,2026-11-29
+FRONTIER-001,layer_1,doubt,"The film cowboy is known worldwide and British English has its own negative cowboy sense, so native English speakers outside the US get the meaning.",no,,2026-11-29
+FRONTIER-001,lost_connotation,doubt,The term is listed as an anti-pattern and is used as criticism in most teams; the admiration is faint.,"The American cowboy is half hero, so the insult is softer for Americans",,2026-11-29
+FRONTIER-001,keep,keep,"Clear American picture, in daily use, and the hero versus bodger split between US and UK readers is worth recording.",,,2026-11-29
+FRONTIER-002,image_teaches,wrong,The target is not named in advance in software: nobody knows the bug until a hunter finds it. Only the scope and the price list are posted.,A public reward; open to anyone; paid on delivery; terms posted in advance,,2026-11-29
+FRONTIER-002,outsider_reading,doubt,Bounty hunters are known worldwide through westerns and Star Wars; the chocolate bar reading is unlikely in a security context.,"A reward for catching someone, known from films",,2026-11-29
+FRONTIER-002,outsider_reading_type,doubt,"If outsiders know the bounty hunter from films, the reading is literal, not misleading.",literal,,2026-11-29
+FRONTIER-002,layer_1,doubt,"Bounty is ordinary British English for a reward, with a long history of state bounties, so UK and Australian readers guess the meaning.",no,,2026-11-29
+FRONTIER-002,origin_source,doubt,Wikipedia dates Netscape's program to 1995 but also lists Hunter and Ready's 1983 offer of a Volkswagen Beetle for bugs; neither source ties the name to the Wild West poster.,"Netscape bug bounty program, 1995. Earlier reward: Hunter and Ready, 1983. The Wild West link is an association, not a documented coinage",https://en.wikipedia.org/wiki/Bug_bounty_program,2026-11-29
+FRONTIER-002,origin_confidence,doubt,"The source attests the program, not the frontier picture behind the word.",popular_association,https://en.wikipedia.org/wiki/Bug_bounty_program,2026-11-29
+FRONTIER-002,keep,keep,Core security term with a clear western picture; fix the image_teaches phrase and soften the layer claim.,,,2026-11-29
+FRONTIER-003,source_image,wrong,"Folk etymology. The row's own origin_source gives the older sense, the holder of wagered stakes, and the business sense comes from a 1963 Stanford Research Institute memo, not from Gold Rush claims.",A neutral person holding the money bet by two sides,https://en.wikipedia.org/wiki/Stakeholder_(corporate),2026-11-29
+FRONTIER-003,domain,wrong,No frontier source is documented; the business sense is management jargon.,Silicon Valley Business,,2026-11-29
+FRONTIER-003,layer_1,wrong,"The word is standard business English in the UK, Australia and worldwide, so it is not opaque to native English speakers.",no,,2026-11-29
+FRONTIER-003,is_metaphor,doubt,Having a stake in something is a dead metaphor from betting; few readers see any picture.,no,,2026-11-29
+FRONTIER-003,outsider_reading,doubt,Outsiders learn the word as plain business vocabulary and read it the same way Americans do.,"Someone with an interest in the result, the same reading Americans have",,2026-11-29
+FRONTIER-003,keep,cut,"The row already codes it as not American-specific with low transparency, and the Gold Rush picture is folk etymology; it also overlaps FRONTIER-017 stake.",,,2026-11-29
+FRONTIER-004,source_image,wrong,"This is a definition, not a picture.","An abandoned factory site with polluted soil, waiting for redevelopment",,2026-11-29
+FRONTIER-004,domain,wrong,The term comes from urban planning and real estate. Wikipedia dates it to a 1992 US congressional hearing; no frontier link exists.,American Industrial Trades,https://en.wikipedia.org/wiki/Brownfield_land,2026-11-29
+FRONTIER-004,keep,cut,"A planning term used in the UK as much as the US, with no frontier picture; most Americans outside real estate do not hold the picture either.",,,2026-11-29
+FRONTIER-005,source_image,doubt,Claim is general legal English from Latin through French; the mining claim is one narrow sense and is also Australian and Canadian.,A miner marking a plot as his own,,2026-11-29
+FRONTIER-005,software_meaning,doubt,"The main uses differ: a token claim is an assertion about a subject, a Kubernetes volume claim is a request for storage.",An assertion about a subject in a token; a request to reserve a resource,,2026-11-29
+FRONTIER-005,domain,doubt,"The technical senses come from law and identity standards, not from the frontier.",,,2026-11-29
+FRONTIER-005,keep,cut,"Plain legal English, not a frontier metaphor and not American-specific.",,,2026-11-29
+FRONTIER-006,keep,keep,"A western ranch word, common in American office speech and unclear to readers who say pen or paddock.",,,2026-11-29
+FRONTIER-007,software_meaning,doubt,"A cliche in a definition, and it misses the main current use in AI.","The most advanced work in a field, as in frontier model",,2026-11-29
+FRONTIER-007,keep,unsure,"The American sense differs from the British border sense, but frontiers of science is long established in British English too.",,,2026-11-29
+FRONTIER-008,source_image,doubt,"Gold rushes are also national history in Australia, South Africa, Canada and New Zealand, so the picture is not American only.",,,2026-11-29
+FRONTIER-008,keep,cut,A general journalism phrase with a picture shared by several English-speaking countries.,,,2026-11-29
+FRONTIER-009,domain,wrong,"The term comes from land planning and construction, not from the frontier.",American Industrial Trades,,2026-11-29
+FRONTIER-009,source_image,doubt,"The picture is a building site on open farmland, and it is standard in British planning language.",Open farmland chosen as a new building site,,2026-11-29
+FRONTIER-009,keep,cut,"A planning and construction term shared with British English, wrongly filed under the frontier; pair the decision with FRONTIER-004 brownfield.",,,2026-11-29
+FRONTIER-010,software_meaning,doubt,Too vague. The main use is the lasso selection tool in graphics and design software; LASSO regression is an unrelated acronym.,Tool for selecting items by drawing a free loop around them,,2026-11-29
+FRONTIER-010,keep,keep,"A clear cowboy picture in every graphics tool, though films make it readable worldwide.",,,2026-11-29
+FRONTIER-011,software_meaning,wrong,"No established software use: unauthorized users are called attackers, intruders or unauthenticated users, not outlaws.",,,2026-11-29
+FRONTIER-011,source_image,doubt,Outlaw is an Old English and Norse legal word; the best known outlaw in English is Robin Hood.,,,2026-11-29
+FRONTIER-011,keep,cut,Not in professional use as a software term and not American in origin.,,,2026-11-29
+FRONTIER-012,source_image,doubt,"The word is French military vocabulary, in English since the 1500s, and the figurative sense is standard in British English.",,,2026-11-29
+FRONTIER-012,keep,cut,"General English, understood the same way everywhere.",,,2026-11-29
+FRONTIER-013,source_image,doubt,Posse comitatus is English common law from Latin; the western film gave Americans the picture.,Townsmen on horseback gathered by a sheriff to chase an outlaw,,2026-11-29
+FRONTIER-013,software_meaning,doubt,I know of no steady software use; the IndieWeb term POSSE is an acronym.,,,2026-11-29
+FRONTIER-013,keep,cut,"Rare in professional software speech, so it fails the active use criterion.",,,2026-11-29
+FRONTIER-014,keep,unsure,"The cattle picture is American, but the summary sense is common in British journalism and is not software vocabulary.",,,2026-11-29
+FRONTIER-015,software_meaning,wrong,No established use for a resource thief. The Rustler library takes its name from the Rust language.,,,2026-11-29
+FRONTIER-015,keep,cut,Not in professional use with the stated meaning.,,,2026-11-29
+FRONTIER-016,software_meaning,wrong,The real use is the build sheriff or tree sheriff at Chromium and Mozilla: an engineer on rotation who keeps the build green. It is not a security administrator.,Engineer on rotation who keeps the shared build healthy,,2026-11-29
+FRONTIER-016,source_image,doubt,Sheriff is an Old English office still found in England and Scotland; name the western picture.,Lone lawman with a star badge keeping order in a western town,,2026-11-29
+FRONTIER-016,keep,keep,Keep with the corrected meaning: the western lawman picture explains the build sheriff role and differs from the British office.,,,2026-11-29
+FRONTIER-017,source_image,wrong,"The interest sense comes from the gambling stake, a wager, not from land claim markers.",Money placed on a bet,,2026-11-29
+FRONTIER-017,domain,wrong,No frontier source for this sense.,,,2026-11-29
+FRONTIER-017,software_meaning,doubt,Misses the current technical sense in proof of stake blockchains.,A share or interest in a result; tokens locked as a deposit in proof of stake,,2026-11-29
+FRONTIER-017,keep,cut,"Folk etymology, not American-specific, and it duplicates FRONTIER-003 stakeholder.",,,2026-11-29
+FRONTIER-018,software_meaning,doubt,Add the product use: Salesforce calls its users and learning community Trailblazers.,Innovator; also the Salesforce name for its community members,,2026-11-29
+FRONTIER-018,keep,keep,"American trail-marking picture, used as a Salesforce brand, and the fire misreading is a real gap.",,,2026-11-29
+FRONTIER-019,keep,keep,"American picture and common in engineering talk, though films carry it to the whole world.",,,2026-11-29
+POP-001,domain,doubt,"The word reached software through hacker culture and the Jargon File, and the row's own acquired_through says subculture.",American Hacker Subculture,,2026-11-29
+POP-001,term_type,doubt,Grok is now also a product name and a Logstash filter name.,,,2026-11-29
+POP-001,keep,unsure,"An invented word, coded is_metaphor no, so it fails one inclusion criterion; keep it only as a low transparency contrast case.",,,2026-11-29
+POP-002,domain,wrong,"Boot camp is US Navy and Marine recruit training; the source is military, not pop culture.",Military and Cold War,,2026-11-29
+POP-002,keep,keep,American military picture in daily use; move it to the military domain.,,,2026-11-29
+POP-003,domain,wrong,"Easter egg hunts are a Christian holiday custom with German roots, common in Britain and Europe; this is not American pop culture.",,,2026-11-29
+POP-003,source_image,doubt,"The teaching part of the picture is the hunt, not the treat.",Eggs hidden around a garden for children to hunt at Easter,,2026-11-29
+POP-003,keep,unsure,"The barrier is real for readers outside Christian cultures, but the picture is shared by Britain, Europe and Australia, so it is not American-specific.",,,2026-11-29
+POP-004,software_meaning,doubt,"One sense among many: ghost records, ghost images in disk cloning, ghosting in displays and ghosting a contact.",A leftover trace of something deleted or gone,,2026-11-29
+POP-004,domain,wrong,"Ghosts belong to every culture, not to American pop culture.",,,2026-11-29
+POP-004,keep,cut,A global picture with no American content.,,,2026-11-29
+POP-005,domain,wrong,Wikipedia traces the word to British Royal Air Force slang in Malta in the 1920s; the American film came in 1984.,,https://en.wikipedia.org/wiki/Gremlin,2026-11-29
+POP-005,software_meaning,doubt,"A gremlin is an unexplained, intermittent fault, not any bug.",Unexplained intermittent fault; also a chaos engineering tool name,,2026-11-29
+POP-005,keep,cut,"British origin and equally familiar to British readers, so it is not American-specific.",,,2026-11-29
+POP-006,source_image,wrong,"This is the meaning itself, not a prior picture; the word is a literal agent noun.",,,2026-11-29
+POP-006,domain,doubt,"A global social media word, not American pop culture.",,,2026-11-29
+POP-006,keep,cut,"A literal word, not a metaphor, and used the same way worldwide.",,,2026-11-29
+POP-007,software_meaning,wrong,"In engineering, magic means behavior whose mechanism is hidden, as in magic numbers and magic methods, and it is often criticism.",Behavior or values whose mechanism is hidden from the programmer,,2026-11-29
+POP-007,domain,wrong,"Magic is a global picture, not American pop culture.",,,2026-11-29
+POP-007,keep,cut,Global picture with no American content.,,,2026-11-29
+POP-008,domain,wrong,Anatomy is universal; nothing here is American pop culture.,,,2026-11-29
+POP-008,keep,cut,Universal picture with no American content.,,,2026-11-29
+POP-009,source_image,doubt,"The sketch is from Monty Python's Flying Circus, a BBC series from 1970, so the teaching picture is British television. Only the tinned meat is American.",A cafe where every dish has Spam and a chorus chants the word over all talk,https://en.wikipedia.org/wiki/Spamming,2026-11-29
+POP-009,domain,wrong,"The source is British comedy carried by hacker culture, not American pop culture.",American Hacker Subculture,https://en.wikipedia.org/wiki/Spamming,2026-11-29
+POP-009,keep,cut,"The picture behind the term is a British sketch, and the tinned meat alone teaches an American nothing.",,,2026-11-29
+POP-010,source_image,wrong,This restates the meaning; the phrase is a literal compound with no prior picture.,,,2026-11-29
+POP-010,domain,wrong,"This is business jargon, not pop culture.",Silicon Valley Business,,2026-11-29
+POP-010,keep,cut,"A literal business phrase, not a metaphor.",,,2026-11-29
+POP-011,source_image,wrong,"This is the software meaning, not a source picture. Wikipedia lists competing origins: fishing by dragging bait, the Norse monster, and early 1990s Usenet use in trolling for newbies.",Dragging a baited line behind a boat; later the Norse monster under a bridge,https://en.wikipedia.org/wiki/Troll_(slang),2026-11-29
+POP-011,domain,wrong,Neither the fishing method nor the Norse monster is American pop culture; the row also duplicates an entry under American Hacker Subculture.,American Hacker Subculture,,2026-11-29
+POP-011,software_meaning,doubt,Too broad. The point is deliberate provocation for a reaction.,Person who posts to provoke angry replies,,2026-11-29
+POP-011,keep,cut,"Disputed origin with Norse and general English sources, so it is not American-specific; resolve the duplicate listing either way.",,,2026-11-29
+POP-012,domain,doubt,"The vampire comes from European folklore and an Irish novel, Dracula (1897), not from American life.",,,2026-11-29
+POP-012,software_meaning,doubt,"Too vague; the bare word is not a standard software term, only compounds are.","A thing draining a host: vampire tap on thick Ethernet cable, vampire power, vampire attack pulling liquidity from a rival protocol",,2026-11-29
+POP-012,keep,cut,"The picture is European and global, and the bare word is not a standard professional term.",,,2026-11-29
+POP-013,domain,doubt,"The wizard picture is European (Merlin, Tolkien) and known worldwide, not American pop culture.",,,2026-11-29
+POP-013,software_meaning,doubt,"Misses the main software sense, the step-by-step setup assistant.",Step-by-step setup assistant; also a person with rare expert skill,,2026-11-29
+POP-013,keep,cut,A global fantasy picture; British and other readers get the same help from it as Americans.,,,2026-11-29
+TRADE-001,source_image,doubt,"The row's own origin_source and notes give electronics, not plumbing, as the origin.",Powering on a new circuit board and watching for smoke,,2026-11-29
+TRADE-001,outsider_reading_type,doubt,"The outsider pictures smoke, the right object without the sense, which fits literal.",literal,,2026-11-29
+TRADE-001,layer_1,doubt,"British and Australian engineers use the phrase, and is_american_specific is already no, so yes conflicts.",no,,2026-11-29
+TRADE-001,domain,doubt,Neither the plumbing picture nor the electronics picture belongs to American trades in particular.,,,2026-11-29
+TRADE-001,keep,cut,"Its own coding says not American-specific, so validated status conflicts with the three-yes rule.",,,2026-11-29
+TRADE-002,domain,doubt,"Architect is a Greek word for a profession known worldwide, not an American trade picture.",,,2026-11-29
+TRADE-002,keep,cut,A global profession; the picture helps every reader equally.,,,2026-11-29
+TRADE-003,domain,doubt,The blueprint process was invented in England by John Herschel in 1842 and the word is common to all English varieties.,,,2026-11-29
+TRADE-003,software_meaning,doubt,Vague; most software uses mean a reusable template.,Reusable design or template for building a system or component,,2026-11-29
+TRADE-003,keep,cut,British invention and a word in general English use; no American picture is needed.,,,2026-11-29
+TRADE-004,domain,doubt,Drilling is a global picture with no American content.,,,2026-11-29
+TRADE-004,software_meaning,doubt,Loose; the term has a specific reporting sense.,Move from summary data to the detailed records beneath it,,2026-11-29
+TRADE-004,keep,cut,Transparent to any reader who knows a drill; not American-specific.,,,2026-11-29
+TRADE-005,domain,doubt,"The blacksmith forge is ancient and global, not an American trade picture.",,,2026-11-29
+TRADE-005,software_meaning,wrong,"Create or build is not the software sense; forge names a code hosting platform, and the verb means to fake data.","Platform for hosting and collaborating on code (SourceForge, Forgejo); also to fake data, as in a forged packet",,2026-11-29
+TRADE-005,keep,cut,"Global picture, and the stated software meaning is inaccurate.",,,2026-11-29
+TRADE-006,domain,doubt,Building foundations are a global picture with no American content.,,,2026-11-29
+TRADE-006,keep,cut,Transparent to every reader; not American-specific.,,,2026-11-29
+TRADE-007,domain,doubt,A general English word with no American picture behind it.,,,2026-11-29
+TRADE-007,software_meaning,doubt,Code foundation repeats TRADE-006 and misses the point of a framework.,Reusable structure setting the shape of an application; the developer fills in the specifics,,2026-11-29
+TRADE-007,keep,cut,"General English, transparent worldwide; overlaps with foundation in this batch.",,,2026-11-29
+TRADE-008,domain,doubt,"A hammer is a global object, not an American trade picture.",,,2026-11-29
+TRADE-008,software_meaning,doubt,"Command line tool describes one product, the Foreman Hammer CLI; the common use is the verb.","To send heavy repeated load to a system; also a product name (Foreman Hammer CLI, Hammer.js)",,2026-11-29
+TRADE-008,keep,cut,"A global object, and the row describes one product name, not a shared term.",,,2026-11-29
+TRADE-009,domain,doubt,"The idiom is used across English varieties, British included, and is not tied to software.",,,2026-11-29
+TRADE-009,keep,cut,General English idiom; not American-specific and not a software term.,,,2026-11-29
+TRADE-010,source_image,doubt,Wikipedia says the Unix term is named by analogy to a physical pipeline and quotes McIlroy on plumbing; it gives no oil or gas link.,A long pipe carrying fluid through joined sections,https://en.wikipedia.org/wiki/Pipeline_(Unix),2026-11-29
+TRADE-010,domain,doubt,Pipes and pipelines are a global picture.,,,2026-11-29
+TRADE-010,keep,cut,Transparent to every reader; nothing American in the picture.,,,2026-11-29
+TRADE-011,source_image,doubt,"Fowler calls the origin uncertain: mathematical factoring is the obvious source, the first print use is in Thinking Forth (1984), and Software Refactory was a later pun by Opdyke and Johnson.","Factoring an expression into simpler parts, as in school mathematics",https://martinfowler.com/bliki/EtymologyOfRefactoring.html,2026-11-29
+TRADE-011,domain,doubt,No industrial trade picture stands behind the word; it is a technical coinage from factoring.,,https://martinfowler.com/bliki/EtymologyOfRefactoring.html,2026-11-29
+TRADE-011,keep,cut,"A technical coinage from factoring, not a metaphor from American life.",,,2026-11-29
+TRADE-012,domain,doubt,Scaffolding is seen on building sites worldwide.,,,2026-11-29
+TRADE-012,software_meaning,doubt,"The common use is generated starter code, as in Rails scaffold, and it is often kept.",Generated starter code for a project or feature; also temporary support code for tests,,2026-11-29
+TRADE-012,keep,cut,"Global picture, transparent to all readers.",,,2026-11-29
+TRADE-013,domain,doubt,A toolbox is a global household object.,,,2026-11-29
+TRADE-013,keep,cut,Transparent everywhere; not American-specific.,,,2026-11-29
+TRADE-014,software_meaning,doubt,"Wrench is mainly a settings icon, not an established word for a configuration tool.",Icon for settings or configuration; seldom used as a word,,2026-11-29
+TRADE-014,keep,cut,"An icon more than a term; the one American angle is the word itself, since British English says spanner.",,,2026-11-29
+CYBER-001,source_image,doubt,"The row's own origin_source ties the computing term to a bear drawn to honey, and honey trap is the usual espionage phrase, common in British use.","A pot of honey set out as bait, as for a bear; in spy stories, a lure for a target",,2026-11-29
+CYBER-001,layer_1,doubt,"is_american_specific is no, and British readers know honey as bait from Winnie-the-Pooh and honey trap from spy news.",no,,2026-11-29
+CYBER-001,keep,cut,Its own coding says not American-specific; the bait picture is global.,,,2026-11-29
+CYBER-002,source_image,doubt,"A back door is not secret, only less watched.","Rear door of a house, out of sight of the street",,2026-11-29
+CYBER-002,keep,cut,Houses have back doors everywhere; not American-specific.,,,2026-11-29
+CYBER-003,keep,cut,A global garment and a general English verb; no American picture.,,,2026-11-29
+CYBER-004,source_image,doubt,"Interception spy is not a scene, and the Wikipedia page gives no origin for the name.",A third person standing between two people and relaying their words,https://en.wikipedia.org/wiki/Man-in-the-middle_attack,2026-11-29
+CYBER-004,keep,cut,"A descriptive phrase, not a metaphor from American life; it is also being replaced by on-path attack.",,,2026-11-29
+CYBER-005,source_image,doubt,The masked ball is a European tradition; costume party gives it an American frame it does not have.,Masked ball where guests hide their identity,,2026-11-29
+CYBER-005,keep,cut,"European picture, known worldwide.",,,2026-11-29
+CYBER-006,source_image,doubt,"Fishing with ph describes the spelling, not a scene.",Casting a baited hook and waiting for a fish to bite,,2026-11-29
+CYBER-006,software_meaning,doubt,Deceptive data theft leaves out the method.,Fraudulent messages posing as a trusted sender to trick people into giving up credentials or data,,2026-11-29
+CYBER-006,keep,unsure,The fishing picture is global and helps everyone; only the ph respelling comes from American hacker culture.,,,2026-11-29
+CYBER-007,keep,cut,Sniffing is a global picture; no American content.,,,2026-11-29
+CYBER-008,software_meaning,doubt,Personalized attack is too broad and drops the phishing link.,Phishing message tailored to one named person or organization,,2026-11-29
+CYBER-008,keep,cut,A derivative of CYBER-006 with a global picture; fold it into the phishing row as a variant.,,,2026-11-29
+CYBER-009,source_image,doubt,"Impersonation is a definition, not a picture; Wiktionary says the word was coined by English comedian Arthur Roberts in 1884 for a card game.",A parody film or sketch imitating a well-known original,https://en.wiktionary.org/wiki/spoof,2026-11-29
+CYBER-009,keep,cut,"A British coinage and an invented word, so it fails both the metaphor and the American tests.",,,2026-11-29
+CYBER-010,keep,cut,Greek myth taught worldwide; not American.,,,2026-11-29
+CYBER-011,source_image,doubt,"Big game hunting is a land picture; the term extends the fishing pun to the biggest catch, with casino slang as a second layer.","Going after a whale, the biggest catch in the sea; in casinos a whale is a top-spending gambler",,2026-11-29
+CYBER-011,software_meaning,doubt,Leaves out the phishing method.,Phishing aimed at senior executives,,2026-11-29
+CYBER-011,keep,unsure,"The sea picture is global, but the casino sense of whale is American; the author should decide which picture drives the term.",,,2026-11-29
+HACK-001,domain,doubt,"The picture is an American folk saying, not hacker culture; only the coinage is from a programmer.",American Slang and Idioms,,2026-11-29
+HACK-001,outsider_reading_type,doubt,"The outsider pictures a real duck, a wrong picture, which fits misleading better than opaque.",misleading,,2026-11-29
+HACK-001,keep,keep,"American saying, clear metaphor, in daily use in Python and Ruby work.",,,2026-11-29
+HACK-002,is_metaphor,doubt,"The name is a pun on a slang word and two symbol names; the picture teaches nothing about function, as image_teaches admits.",no,,2026-11-29
+HACK-002,source_image,doubt,"Civil War frontier slang overstates the row's own source, which says origin unknown, first attested 1854.","The American idiom the whole shebang, meaning everything, plus hash-bang for the #! characters",,2026-11-29
+HACK-002,keep,keep,American idiom in daily professional use; it belongs in the low-transparency group reported separately.,,,2026-11-29
+HACK-003,source_image,doubt,Angry fire is not a scene.,A fire flaring up and spreading,,2026-11-29
+HACK-003,keep,cut,Fire as anger is a universal picture; the hacker coinage adds no American content.,,,2026-11-29
+HACK-004,source_image,doubt,"Wikipedia traces the word to Middle Low German Geck, fool, with freaks called Gecken shown in 18th-century Austria; the American carnival act is one later stage.","Sideshow performer in American travelling carnivals, from an older German word for fool",https://en.wikipedia.org/wiki/Geek,2026-11-29
+HACK-004,software_meaning,doubt,"A label for a person, not a software or engineering concept.",,,2026-11-29
+HACK-004,keep,cut,"The carnival picture is dead for Americans too, and the word is a social label, not a software term.",,,2026-11-29
+HACK-005,software_meaning,doubt,"Leaves out the most common daily sense, the quick inelegant workaround.",Quick or inelegant workaround; a clever technical trick; an unauthorized break-in,,2026-11-29
+HACK-005,keep,unsure,"The MIT coinage is American, but the rough-cut picture is plain English and the word is known worldwide.",,,2026-11-29
+HACK-006,source_image,doubt,"One who hacks is a definition, not a picture, and the row repeats HACK-005.",Same picture as HACK-005: chopping roughly,,2026-11-29
+HACK-006,keep,cut,Duplicate of HACK-005; merge the two as hack/hacker.,,,2026-11-29
+HACK-007,source_image,doubt,Elite misspelling describes a respelling; there is no picture.,No picture: elite respelled with digits on 1980s bulletin boards,,2026-11-29
+HACK-007,keep,cut,"A respelling, not a metaphor, and dated outside the LeetCode brand name.",,,2026-11-29
+HACK-008,keep,cut,A general English verb; the picture is not American.,,,2026-11-29
+HACK-009,source_image,doubt,"1950s slang is a date, not a picture; Wikipedia gives the first documented use as a creature name in Dr. Seuss, If I Ran the Zoo (1950), calls the 1951 slang sense presumably unrelated, and leaves the origin open.","No picture: Detroit slang for a dull, square person, reported by Newsweek in 1951",https://en.wikipedia.org/wiki/Nerd,2026-11-29
+HACK-009,software_meaning,doubt,"A label for a person, not a software or engineering concept.",,,2026-11-29
+HACK-009,keep,cut,"American slang, but an invented word with no picture, and not a software term.",,,2026-11-29
+HACK-010,source_image,doubt,"The cell gives a word derivation, not a scene an American holds.",Online game chat where veteran players mock a newcomer,,2026-11-29
+HACK-010,domain,doubt,"Noob spread through global online gaming and leetspeak, not through American hacker culture alone.",,,2026-11-29
+HACK-010,keep,cut,"A respelling, not a metaphor, and shared by online gamers in every country.",,,2026-11-29
+HACK-011,source_image,doubt,"The typo story is repeated widely with thin sourcing, and the cell holds a derivation, not a picture.",Gamer slang own: to beat an opponent so fully you own them,https://en.wikipedia.org/wiki/Pwn,2026-11-29
+HACK-011,domain,doubt,The word belongs to global gaming and security culture; Have I Been Pwned is an Australian project.,,,2026-11-29
+HACK-011,keep,cut,"A respelling of slang, opaque to Americans outside the subculture and shared by gamers worldwide.",,,2026-11-29
+SLANG-001,source_image,doubt,Wikipedia calls the comic book link a guess and says the nickname more likely came from letterpress printing; 1950s American dictation and typesetting manuals used it.,"Printing and typing trade slang for the exclamation mark, a mark for a loud sound",https://en.wikipedia.org/wiki/Exclamation_mark,2026-11-29
+SLANG-001,domain,doubt,"The source is printing and secretarial trade jargon, closer to American Industrial Trades than to slang.",American Industrial Trades,,2026-11-29
+SLANG-001,keep,unsure,"The name is American (British programmers said pling), yet the picture teaches little even to Americans.",,,2026-11-29
+SLANG-002,source_image,doubt,"An anxiety is not a picture, and the acronym predates wide social media use.",,,2026-11-29
+SLANG-002,software_meaning,doubt,The cell expands the acronym and gives no technology or business meaning.,Pressure to adopt a tool or make an investment because others are doing so,,2026-11-29
+SLANG-002,keep,cut,"An acronym, not a metaphor, and common in English worldwide.",,,2026-11-29
+SLANG-003,source_image,wrong,"Hash is not an American evolution of pound; it is the UK and Australian name, likely from hatch, and Americans say pound sign.",Cross-hatching: crossed lines drawn in a grid,https://en.wikipedia.org/wiki/Number_sign,2026-11-29
+SLANG-003,domain,wrong,"The name is British and Commonwealth usage, so American Slang does not fit.",,https://en.wikipedia.org/wiki/Number_sign,2026-11-29
+SLANG-003,software_meaning,doubt,"In software, hash far more often means a hash function or hash table; the row covers the symbol only.","The # symbol, as in hashtag and hashbang",,2026-11-29
+SLANG-003,keep,cut,The barrier runs the other way: hash is the non-American name and Americans are the outsiders here.,,,2026-11-29
+SLANG-004,source_image,doubt,"Casual approval is the meaning, not a picture; an initialism has no source image.",,,2026-11-29
+SLANG-004,software_meaning,doubt,The cell expands the letters and omits the use.,A reviewer's approval of a code change,,2026-11-29
+SLANG-004,keep,cut,"An initialism learned on the job by everyone, Americans included; no metaphor and no American picture.",,,2026-11-29
+SLANG-005,source_image,doubt,"The initialism circulated on forums and Usenet before Reddit launched in 2005, and a website is not a picture.",Early 2000s web forum reply to an overlong post,,2026-11-29
+SLANG-005,software_meaning,doubt,The cell expands the letters and omits the professional use.,A short summary placed at the top of a long document or message,,2026-11-29
+SLANG-005,keep,cut,An initialism from global internet culture; no metaphor and no American picture.,,,2026-11-29
+SLANG-006,software_meaning,doubt,The cell misses the function: a put-down aimed at a person seen as too online.,A jibe telling someone too absorbed in online life to step away,,2026-11-29
+SLANG-006,source_image,doubt,A label for the meme's age group is not a picture.,Stepping outside onto a lawn after hours at a screen,,2026-11-29
+SLANG-006,keep,cut,Global internet slang with little professional use and no American-only picture.,,,2026-11-29
+SLANG-008,source_image,doubt,"Drake is Canadian, and his 2011 song spread a phrase already in circulation.","A 2011 pop slogan for reckless fun, spread by the song The Motto",,2026-11-29
+SLANG-008,software_meaning,doubt,The cell expands the acronym and gives no software meaning.,"Doing something risky with no review or tests, as in a YOLO deploy or a YOLO mode which skips confirmations",,2026-11-29
+SLANG-008,keep,cut,"An acronym, not a metaphor, spread by a Canadian artist and known across global pop culture.",,,2026-11-29
+AI-001,keep,keep,"A true metaphor from American casino slang; the outsider pictures a robber, not a slot machine.",,,2026-11-29
+AI-002,domain,doubt,The verb came from online games in the late 1990s and covers any software feature; it is not AI vocabulary first.,American Pop Culture,,2026-11-29
+AI-002,software_meaning,doubt,"Users also say nerfed when they only suspect a quiet downgrade, so on purpose is the user's claim.","A model or feature made weaker, or believed to have been made weaker, by its maker",,2026-11-29
+AI-002,keep,keep,A brand-based metaphor with a clear American childhood picture and wide current use.,,,2026-11-29
+AI-003,subdomain,doubt,"Wiktionary gives poker as the original figurative sense, marked originally US; hustling is a later extension.",Poker,https://en.wiktionary.org/wiki/sandbag,2026-11-29
+AI-003,keep,keep,An American poker metaphor with a misleading flood-defence reading for outsiders.,,,2026-11-29
+AI-004,domain,doubt,"Bake-off was network and procurement jargon long before AI, so the field-of-use domain undersells it.",American Food Culture,,2026-11-29
+AI-004,source_image,doubt,"The Pillsbury contest gave the word, yet most outsiders now hold the same picture through The Great British Bake Off.",,,2026-11-29
+AI-004,keep,unsure,"American coinage, but the baking-contest picture is now shared across the English-speaking world.",,,2026-11-29
+AI-005,software_meaning,doubt,"These are separate models from different labs, not one family.","Language models from different labs, each named to continue a Sesame Street joke",,2026-11-29
+AI-005,source_image,doubt,"Sesame Street airs in many countries, often with local versions, so some outsiders hold the picture.",,,2026-11-29
+AI-005,keep,unsure,"Names, not metaphors, and the picture teaches nothing; fits the low-transparency group reported separately.",,,2026-11-29
+AI-006,source_image,doubt,"The nearer source is the phrase research frontier or frontier of science, which British English shares; the American West sits one step behind it.","The research frontier: the outer edge of what is known, itself modelled on the edge of settlement",,2026-11-29
+AI-006,term_type,doubt,The phrase is a policy and marketing label more than a concept in code or tooling.,workplace_idiom,,2026-11-29
+AI-006,keep,unsure,Overlaps FRONTIER-007 frontier; fold it into the older row as a usage unless the author wants a separate AI entry.,,,2026-11-29
+AI-007,domain,doubt,"This is investor jargon used for every technology boom, not AI vocabulary.",Wild West and Frontier,,2026-11-29
+AI-007,keep,keep,A clear Gold Rush picture taught in American schools; the outsider sees only tools.,,,2026-11-29
+AI-008,term_type,doubt,The phrase lives in policy speeches and press coverage; software teams seldom use it at work.,,,2026-11-29
+AI-008,keep,keep,"The American side of the event is the picture; readers elsewhere remember Sputnik as a success, so the tone flips.",,,2026-11-29
+AI-009,term_type,doubt,"This is policy and press language, not daily workplace vocabulary for developers.",,,2026-11-29
+AI-009,keep,keep,A named American event used as a metaphor; the name alone points an outsider to a New York building site.,,,2026-11-29
+AI-010,source_image,doubt,"The phrase described the Anglo-German naval build-up before 1914, so the Cold War scene is one instance of a shared picture.",Rival powers building weapons because the other side builds them,,2026-11-29
+AI-010,subdomain,doubt,Cold War is too narrow for a phrase older than the Cold War.,Military rivalry,,2026-11-29
+AI-010,keep,cut,A global historical phrase; readers in every country hold the same picture.,,,2026-11-29
+AI-011,subdomain,doubt,"Spy fiction with sleepers is British as much as American, and the real cases were Soviet.",Spy fiction,,2026-11-29
+AI-011,keep,unsure,"A real metaphor in active research use, but the spy picture is shared across English-speaking and European culture.",,,2026-11-29
+AI-012,subdomain,doubt,"The software line runs through Unix jails and iPhone jailbreaking, not prison films.","Prison escape, via phone unlocking",,2026-11-29
+AI-012,keep,cut,"Prison escape is a global picture, as the row's own note says.",,,2026-11-29
+AI-013,source_image,doubt,"In the technical term a shot is an example shown, not an attempt made, so the picture misleads; one-shot is also ordinary English in Britain.",One-shot: done in a single try,,2026-11-29
+AI-013,subdomain,doubt,Idiom names no source of a picture.,,,2026-11-29
+AI-013,keep,cut,"General English, low transparency for Americans too, and the picture does not match the technical sense.",,,2026-11-29
+AI-014,source_image,wrong,"No source ties the name to school leavers; the Wikipedia page credits Hinton and colleagues in 2012 and gives no such link, and the word plainly describes units dropping out.",Units dropping out of the network for one training step,https://en.wikipedia.org/wiki/Dilution_(neural_networks),2026-11-29
+AI-014,subdomain,wrong,School follows from the unsupported source image.,,,2026-11-29
+AI-014,keep,cut,A literal description coined by a British-born researcher in Canada; the American school picture is an invention of the row.,,,2026-11-29
+AI-015,domain,doubt,"The idiom is general across programming, security and policing, not AI vocabulary.",American Pop Culture,https://en.wikipedia.org/wiki/Whac-A-Mole,2026-11-29
+AI-015,source_image,doubt,"The game began in Japan in 1975 as Mogura Taiji; only the name is American, coined by Aaron Fechter.",,https://en.wikipedia.org/wiki/Whac-A-Mole,2026-11-29
+AI-015,keep,keep,Strong picture and high transparency; code the Japanese origin of the game in the notes.,,,2026-11-29
+AI-016,domain,doubt,"A general business idiom, in use long before the current AI wave.",American Food Culture,,2026-11-29
+AI-016,keep,keep,"A clear fast-food picture with high transparency; belongs under food, not AI.",,,2026-11-29
+AI-017,source_image,doubt,"Golf is Scottish in origin and played worldwide, and game high-score tables give the same picture everywhere.",,,2026-11-29
+AI-017,subdomain,doubt,Sports TV is not an American source.,Golf,,2026-11-29
+AI-017,keep,cut,"Close to a literal description, and the golf picture is not American.",,,2026-11-29
+AI-018,keep,unsure,Same source and same weakness as POP-001 grok; keep only if the author wants the distinct technical sense as its own row.,,,2026-11-29
+AI-019,domain,doubt,"The word is analytics and business talk, not AI vocabulary; the picture is baseball.",American Sports,,2026-11-29
+AI-019,software_meaning,doubt,The cell drops the core of the story: finding undervalued assets on a small budget.,Using statistics to find what others undervalue and to outperform richer rivals,,2026-11-29
+AI-019,keep,keep,A named American baseball story; outsiders get no picture from the word.,,,2026-11-29
+AI-020,keep,cut,"A real metaphor, but lotteries exist everywhere and the picture transfers intact.",,,2026-11-29
+AI-021,subdomain,doubt,Slang names no source of a picture.,Internet slang,,2026-11-29
+AI-021,keep,unsure,"In heavy use and a real metaphor, but vibe is everyday English for young speakers in every country.",,,2026-11-29
+AI-022,source_image,doubt,The cell restates the meaning; it gives no scene.,,,2026-11-29
+AI-022,term_type,doubt,"A label from online debate and press coverage, seldom workplace language.",,,2026-11-29
+AI-022,keep,cut,"Doom plus a suffix is a plain derivation, not a metaphor, and nothing in it is American.",,,2026-11-29
+AI-023,source_image,doubt,The comic book link is unsourced; the word is plain onomatopoeia spread by one online community's debates around 2008.,A sound word for sudden ignition,,2026-11-29
+AI-023,subdomain,doubt,Comics is not an established source.,Internet subculture,,2026-11-29
+AI-023,keep,cut,An invented sound word with low transparency for Americans too; niche community jargon.,,,2026-11-29
+AI-024,source_image,doubt,"Feeling-based is an adjective, not a picture.","Vibe: a mood you go along with, without analysis",,2026-11-29
+AI-024,software_meaning,doubt,Intent-described programming is vague and misses the defining trait: not reviewing the code.,Building software by describing what you want to an AI model and accepting its code with little or no review,,2026-11-29
+AI-024,subdomain,doubt,Slang names no source of a picture.,Internet slang,,2026-11-29
+AI-024,keep,unsure,"Coinage is documented (Andrej Karpathy, February 2025) and use is heavy, but vibe is global English; shares its picture with AI-021 vibe check.",,,2026-11-29

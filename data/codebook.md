@@ -132,8 +132,35 @@ The four measured columns are computed from `annotations.csv`. Nobody types them
 | `notes` | Open questions for the reviewer. |
 | `contributor` | Who documented the term. |
 | `source_citation` | "Original research", "Paper Appendix A", "Community contribution", or a citation. |
+| `review_state` | Where the row stands in the full review that began in November 2026. See below. |
 | `reviewed_by` | Who reviewed the row. |
 | `reviewed_on` | Review date, YYYY-MM-DD. |
+
+**`review_state`**
+
+- `unreviewed`: no human reviewer has judged the row yet. Every row started here on 2026-11-29, validated terms included. Cells in an unreviewed row are drafts. An AI assistant wrote many of them.
+- `in_review`: at least one reviewer has answered; the author has not decided.
+- `reviewed`: the author read the reviews and settled the row.
+
+`status` and `review_state` answer different questions. `status` says whether the term belongs in the dataset. `review_state` says whether people other than the author have checked the row.
+
+## Review files
+
+- `reviews.csv`: one row per reviewer per term per question. Imported from review workbooks by `scripts/import-reviews.py`.
+- `reviewers.csv`: one row per reviewer. Country, first language, years in the United States. A name appears only when the reviewer gave one for credit.
+- `agent-review.csv`: doubts raised by an automated first pass. Leads for human reviewers, not verdicts.
+
+| Question in `reviews.csv` | Answers |
+|---|---|
+| `picture_ok` | Is `source_image` the picture Americans have? agree, disagree, not sure |
+| `teaches_ok` | Does the picture teach the meaning? agree, disagree, not sure |
+| `meaning_ok` | Is `software_meaning` right? agree, disagree, not sure |
+| `outsider_ok` | Is `outsider_reading` what an outsider reads first? agree, disagree, not sure |
+| `origin_ok` | Is the claimed origin right? agree, disagree, not sure |
+| `american_specific` | Is the picture American, not global? yes, no, not sure |
+| `keep` | Keep the term? keep, cut, not sure |
+| `first_reading` | Free text: what the reviewer thought the term meant the first time |
+| `comment` | Free text |
 
 ## Annotations file
 

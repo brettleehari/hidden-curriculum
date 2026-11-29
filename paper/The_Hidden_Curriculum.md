@@ -203,7 +203,7 @@ Table 8 shows the mental-model record for each validated term: what the picture 
 
 | Term | What the picture teaches | Outsider reading | Guessable for an American |
 |---|---|---|---|
-| curveball | Looks routine at first; changes direction late; hard to react to in time; nobody is to blame for missing it |  |  |
+| curveball | Looks routine at first; changes direction late; hard to react to in time; nobody is to blame for missing it | Wrong picture | high |
 | Hail Mary | Final seconds; low odds; nothing left to lose; one big attempt | Wrong picture | high |
 | home run | The best possible result; scores at once; unmistakable; everyone cheers | Wrong picture | high |
 | playbook | Plans prepared in advance; one play per situation; the whole team knows each play; chosen fast under pressure | Wrong picture | high |
@@ -239,7 +239,7 @@ Table 8 shows the mental-model record for each validated term: what the picture 
 
 *Table 8. Mental-model records for validated terms, generated from the master dataset. 33 of 33 records are drafts awaiting the author's confirmation.*
 
-Three counts summarize the table. 18 of 33 terms rate high: an American guesses the meaning from the picture alone. 13 pictures are acquired through childhood, the household, or sport, years before any programming. 11 terms hand the outsider a wrong picture, not a blank.
+Three counts summarize the table. 19 of 33 terms rate high: an American guesses the meaning from the picture alone. 14 pictures are acquired through childhood, the household, or sport, years before any programming. 12 terms hand the outsider a wrong picture, not a blank.
 
 ## 7. Case Studies
 

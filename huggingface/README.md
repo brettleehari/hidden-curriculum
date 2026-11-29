@@ -45,9 +45,9 @@ The counts below are author-coded. One researcher assigned them. No annotator ha
 
 - Layer 1 among validated: 27 of 33 (82%)
 - Mental model block: 0 confirmed by the author, 33 draft
-- Insider transparency among validated: high 18, medium 9, low 5
-- Outsider reading among validated: literal 13, misleading 11, opaque 8
-- How Americans acquire the image: tv_film 11, daily_life 9, sport 6, childhood 6, workplace 5, household 4, school_history 4, subculture 4
+- Insider transparency among validated: high 19, medium 9, low 5
+- Outsider reading among validated: literal 13, misleading 12, opaque 8
+- How Americans acquire the image: tv_film 11, daily_life 9, sport 7, childhood 7, workplace 5, household 4, school_history 4, subculture 4
 
 Evidence coverage among validated terms:
 
@@ -117,7 +117,7 @@ Human-readable version, one story per term: https://brettleehari.github.io/hidde
 
 ## Review Line
 
-1. A contributor opens a pull request on the master CSV. The website form writes the row.
+1. A contributor opens a pull request on the master CSV. The website form writes the row. Reviewers without a GitHub account fill in a workbook from the website.
 2. An automated review checks required fields, minimum detail, domain, and duplicates.
 3. A maintainer checks three inclusion criteria: the term is a metaphor, it traces to a specific American cultural domain, and it is in active professional use.
 4. On approval the term lands in the master CSV and the full dataset is validated again.
@@ -134,9 +134,19 @@ Three numbers circulate for this project. They describe three different lists.
 
 The twelfth domain is American Slang. Core Git is not a domain here. Slang holds candidates only, with no validated term yet.
 
+## Review Round, November 2026
+
+Every row started a full review on 2026-11-29 with `review_state = unreviewed`, validated terms included.
+
+- An AI assistant drafted the mental-model block and the inclusion criteria for every candidate. Treat every cell in an unreviewed row as a draft.
+- An automated first pass then judged every row. Its doubts are in `agent-review.csv`: a column, a verdict, a reason, and a source where one was opened. They are leads for reviewers, not verdicts.
+- Human reviewers answer in a workbook or by pull request. Their answers land in `reviews.csv`, one row per reviewer per term per question, with the reviewer's country and first language in `reviewers.csv`.
+
+Filter on `review_state = reviewed` once the round closes. Until then, cite nothing here as a finding.
+
 ## Limitations
 
-One researcher classified the terms. Inter-rater agreement is unmeasured. Every percentage and split on this card is author-coded. `usage_example` is empty on every row, and `origin_source` is empty on most. Current State reports the coverage. Mental-model blocks marked `draft` await the author's review. Rows with `is_american_specific = no` or `origin_confidence = disputed` are open questions, kept visible on purpose. The measured columns are empty until annotation runs. Read the paper's Limitations section before citing a number.
+One researcher classified the terms. An AI assistant drafted most cells. Inter-rater agreement is unmeasured. Every percentage and split on this card is author-coded. `usage_example` is empty on every row, and `origin_source` is empty on most. Current State reports the coverage. Mental-model blocks marked `draft` await the author's review. Rows with `is_american_specific = no` or `origin_confidence = disputed` are open questions, kept visible on purpose. The measured columns are empty until annotation runs. Read the paper's Limitations section before citing a number.
 
 ## Citation
 

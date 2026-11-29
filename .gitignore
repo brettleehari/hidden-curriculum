@@ -8,3 +8,6 @@ __pycache__/
 benchmark/results/mock-*.csv
 site/public/paper/
 paper/*.pdf
+site/public/review/
+# Filled review workbooks hold reviewer details. Import them, never commit them.
+*.xlsx
