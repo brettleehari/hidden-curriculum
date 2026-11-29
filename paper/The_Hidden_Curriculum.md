@@ -573,7 +573,7 @@ This is a living list. Send additions, corrections, and translations through git
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
-| ballpark | Baseball stadium | Rough estimate |
+| ballpark figure | A baseball stadium. A ball hit anywhere inside the ballpark is still in play | A rough estimate, close enough to plan with |
 | bench | Sports reserve seating | Remove from active duty |
 | block | Sports obstruction | Prevent progress |
 | champion | Sports winner | Advocate strongly for |
