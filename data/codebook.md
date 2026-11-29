@@ -21,9 +21,9 @@ The dataset stores the picture, what it teaches, what an outsider sees instead, 
 | `term_id` | Stable ID. Domain prefix plus three digits, e.g. `SPORTS-004`. Never reused. |
 | `term` | The word or phrase. Variants share a row, separated by a slash: `lint/linter`. |
 | `status` | Where the term stands on the review line. See below. |
-| `domain` | One of the 12 domains. |
+| `domain` | One of the 13 domains. Domains 1 to 12 name where the picture comes from. Domain 13, AI and Machine Learning, names a field of use; the source of the picture goes in `subdomain`. |
 | `subdomain` | Optional finer source: Football, Cold War, Roads. |
-| `domain_id` | Number of the domain, 1 through 12. |
+| `domain_id` | Number of the domain, 1 through 13. |
 | `term_type` | What kind of word it is. See below. |
 
 **`status`**

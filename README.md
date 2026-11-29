@@ -91,7 +91,7 @@ A submission failing the gate at approval time is reopened with the reasons. Not
 
 - All required fields present, with minimum detail
 - `affects_all_non_americans` is yes or no
-- Domain is one of the 12, and `domain_id` and the `term_id` prefix agree with it
+- Domain is one of the 13, and `domain_id` and the `term_id` prefix agree with it
 - No duplicate IDs, no duplicate terms (slash variants count: lint and lint/linter collide)
 - Every coded value is in the codebook; a confirmed mental model is complete
 - A submission matching a candidate promotes the candidate row instead of adding a second one
@@ -158,6 +158,9 @@ Full definitions with examples: [data/codebook.md](data/codebook.md). The measur
 | 10 | CYBER | Cybersecurity |
 | 11 | HACK | American Hacker Subculture |
 | 12 | SLANG | American Slang |
+| 13 | AI | AI and Machine Learning |
+
+Domains 1 to 12 name where the picture comes from. Domain 13 names a field of use, added because AI vocabulary is growing fast. Its terms record the source of the picture in `subdomain` (Casino, Toys, Cold War, and so on).
 
 ## Benchmark
 

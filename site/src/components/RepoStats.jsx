@@ -61,7 +61,7 @@ export default function RepoStats() {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-10">
           {[
             { label: 'Terms in Dataset', value: live.length },
-            { label: 'Cultural Domains', value: 12 },
+            { label: 'Cultural Domains', value: stats.byDomain.length },
             { label: 'Stars', value: loading ? '...' : (repoData?.stargazers_count ?? 0) },
             { label: 'Forks', value: loading ? '...' : (repoData?.forks_count ?? 0) },
             { label: 'Open Issues', value: loading ? '...' : (repoData?.open_issues_count ?? 0) },

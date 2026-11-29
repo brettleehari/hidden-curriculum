@@ -15,6 +15,9 @@ const featured = validated.find((t) => t.term === 'sandbox')
   || validated.find((t) => t.insider_transparency === 'high')
   || validated[0];
 
+// The newest domain: AI vocabulary, all of it still in review.
+const aiTerms = terms.filter((t) => t.domain_id === 13);
+
 const top = (obj) => Object.entries(obj || {}).sort((a, b) => b[1] - a[1]);
 
 // Four ways into the same data. Each lens groups the stories differently.
@@ -110,13 +113,15 @@ export default function Stories() {
 
   const shown = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const pool = candidatesVisible ? [...validated, ...candidates] : validated;
+    // A domain with no validated terms yet shows its terms in review.
+    const emptyDomain = lens === 'domain' && value && !validated.some((t) => String(t.domain_id) === value);
+    const pool = candidatesVisible || emptyDomain ? [...validated, ...candidates] : validated;
     return pool.filter((t) => {
       if (q && !`${t.term} ${t.source_image} ${t.software_meaning}`.toLowerCase().includes(q)) return false;
       if (value && !activeLens.match(t, value)) return false;
       return true;
     });
-  }, [query, value, activeLens, candidatesVisible]);
+  }, [query, value, activeLens, candidatesVisible, lens]);
 
   const highCount = stats.transparency.high || 0;
   const [topAcquired] = top(stats.acquiredThrough);
@@ -165,6 +170,25 @@ export default function Stories() {
             <p className="text-rose-50 text-sm">terms hand everyone else a wrong picture, not a blank. {topAcquired ? `The most common source of pictures: ${ACQUIRED[topAcquired[0]] || topAcquired[0]}.` : ''}</p>
           </div>
         </div>
+
+        <p className="text-xs text-slate-500 -mt-8 mb-12">These three counts are the author's estimates from draft stories. They are predictions, not measurements. Annotation by readers will test them.</p>
+
+        {aiTerms.length > 0 && (
+          <div className="mb-12 rounded-2xl border border-indigo-200 bg-indigo-50 p-6 md:p-8">
+            <div className="text-xs font-semibold uppercase tracking-wide text-indigo-700 mb-2">New and growing</div>
+            <h3 className="text-2xl font-bold text-slate-900 mb-2">The AI Vocabulary</h3>
+            <p className="text-slate-700 max-w-3xl mb-4">
+              AI work is minting new terms every month, and many carry an American picture: a slot machine, a foam toy, a children's TV show, the Gold Rush. {aiTerms.length} terms are in review. Pick one and help write its story.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {aiTerms.map((t) => (
+                <a key={t.term_id} href={termHash(t)} className="px-3 py-1.5 rounded-full text-sm font-semibold bg-white border border-indigo-200 text-indigo-900 hover:ring-2 hover:ring-indigo-400 transition">
+                  {t.term}
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Four ways in */}
         <h3 className="text-2xl font-bold text-slate-900 mb-4">Find Your Way In</h3>

@@ -15,6 +15,7 @@ export const DOMAIN_STYLE = {
   10: { badge: 'bg-rose-100 text-rose-800', bar: 'bg-rose-600' },
   11: { badge: 'bg-violet-100 text-violet-800', bar: 'bg-violet-500' },
   12: { badge: 'bg-teal-100 text-teal-800', bar: 'bg-teal-500' },
+  13: { badge: 'bg-indigo-100 text-indigo-800', bar: 'bg-indigo-500' },
 };
 
 export const ACQUIRED = {

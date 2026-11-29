@@ -28,6 +28,7 @@ body:
         - "Cybersecurity"
         - "American Hacker Subculture"
         - "American Slang"
+        - "AI and Machine Learning"
         - "Other"
     validations:
       required: true

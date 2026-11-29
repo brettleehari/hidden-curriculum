@@ -12,7 +12,7 @@ Independent Researcher. Chennai, India; Dallas, USA. github.com/brettleehari
 
 Every culture which pioneers a field leaves its metaphors in the vocabulary. Tamil gave English "catamaran." Persian scholarship gave "algorithm." Japanese manufacturing gave "kaizen" and "kanban." American computing gave "punt," "sandbox," "dashboard," "cowboy coding," and hundreds more. This paper documents the American share and asks what happens when nobody marks it as American.
 
-The paper makes four contributions. First, a taxonomy of 298 culturally embedded terms across 12 American cultural domains (33 validated, 265 awaiting review), printed in full in Appendix A. Each validated term carries a mental-model record: the picture an American already holds, what the picture teaches for free, and what everyone else sees instead. Second, a two-layer barrier model. Layer 1 is cultural and affects every developer raised outside the United States, including native English speakers from the UK, Australia, and South Africa. Layer 2 is linguistic and compounds on top for non-native English speakers. In a 30-term representative sample, 23 terms (77%) sit in Layer 1. Third, an AI amplification argument backed by a six-term pilot: no explanation gave full cultural disclosure, every explanation presented the term as universal, and none acknowledged a non-American reader. Fourth, a research agenda with five study designs.
+The paper makes four contributions. First, a taxonomy of 321 culturally embedded terms across 13 domains (33 validated, 288 awaiting review), printed in full in Appendix A. Each validated term carries a mental-model record: the picture an American already holds, what the picture teaches for free, and what everyone else sees instead. Second, a two-layer barrier model. Layer 1 is cultural and affects every developer raised outside the United States, including native English speakers from the UK, Australia, and South Africa. Layer 2 is linguistic and compounds on top for non-native English speakers. In a 30-term representative sample, 23 terms (77%) sit in Layer 1. Third, an AI amplification argument backed by a six-term pilot: no explanation gave full cultural disclosure, every explanation presented the term as universal, and none acknowledged a non-American reader. Fourth, a research agenda with five study designs.
 
 The paper is a reference framework. It supplies the taxonomy, the model, and the testable designs. It does not claim proof of causal effects.
 
@@ -34,7 +34,7 @@ Prior work frames this as an English problem. This paper makes a narrower and st
 
 ### 1.1 Contributions
 
-- **C1.** A taxonomy of American cultural metaphors in software engineering and technology business vocabulary: 298 terms, 12 domains, full list in Appendix A.
+- **C1.** A taxonomy of American cultural metaphors in software engineering and technology business vocabulary: 321 terms, 13 domains, full list in Appendix A.
 - **C2.** A two-layer cultural and linguistic barrier model, with a first quantification on 30 terms.
 - **C3.** An AI amplification framework: a five-stage feedback loop, plus a pilot measurement of cultural disclosure in AI-mediated explanations.
 - **C4.** A research agenda with five study designs, each stated so other researchers are able to run it.
@@ -50,7 +50,7 @@ This paper is not anti-American. Vocabulary follows whoever does the pioneering 
 | Indian mathematics, via Arabic | zero as a numeral | Mathematics |
 | Japanese manufacturing | kaizen, kanban | Process improvement |
 | Greek | cybernetics, technology | Science, engineering |
-| American English | punt, sandbox, dashboard, cowboy coding | Computing: 298 terms in this paper |
+| American English | punt, sandbox, dashboard, cowboy coding | Computing: 321 terms in this paper |
 
 *Table 1. Every pioneering culture embeds its vocabulary in the field it builds.*
 
@@ -123,7 +123,7 @@ Table 3 in Section 6 classifies 30 representative terms. By the flags in the tab
 
 The group facing both layers, raised outside the United States and working in a second language, is the global majority of software developers.
 
-## 6. The Hidden Curriculum: 298 Terms in 12 Domains
+## 6. The Hidden Curriculum: 321 Terms in 13 Domains
 
 "Hidden curriculum" is an education term for what learners must absorb alongside the stated content. In software engineering, the hidden curriculum is the cultural context inside the terminology.
 
@@ -142,10 +142,13 @@ The group facing both layers, raised outside the United States and working in a 
 | 9 | American Industrial Trades | 1 | 13 | 14 | smoke test, architect, blueprint, drill down, forge |
 | 10 | Cybersecurity | 1 | 10 | 11 | honeypot, backdoor, cloak, man in the middle, masquerade |
 | 11 | American Hacker Subculture | 2 | 9 | 11 | duck typing, shebang, flame, geek, hack |
-| 12 | American Slang | 0 | 8 | 8 | bang, FOMO, hash, LGTM, TL;DR |
-| | **Total** | **33** | **265** | **298** | |
+| 12 | American Slang | 0 | 7 | 7 | bang, FOMO, hash, LGTM, TL;DR |
+| 13 | AI and Machine Learning | 0 | 24 | 24 | vibe coding, multi-armed bandit, nerfed, sandbagging, bake-off |
+| | **Total** | **33** | **288** | **321** | |
 
 *Table 2. Domain statistics, generated from the master dataset. Counts match Appendix A row for row.*
+
+Twelve domains name where the picture comes from. The thirteenth, AI and Machine Learning, names a field of use: it collects the fast-growing vocabulary of AI work, and each of its terms records the source of its picture (casino, toys, Cold War, and so on) as a subdomain. Every term in it is a candidate at the time of writing.
 
 Each term carries its review status. Validated terms passed the inclusion review. Candidates await it. Some validated terms carry an open flag against an inclusion criterion or a disputed origin; the dataset lists each flag.
 
@@ -498,7 +501,7 @@ These limits fit the paper's position as a reference framework. The contribution
 
 Software engineering vocabulary is not culturally neutral. It grew in a specific place and time and borrowed from the life around it: football fields, highways, kitchens, ranches, Cold War bunkers, and startup offices. The borrowing was natural. Leaving it unmarked is the problem.
 
-This paper contributes four things. A taxonomy of 298 terms in 12 domains, printed in full, with a mental-model record for each validated term. A two-layer model in which the cultural layer reaches every developer raised outside the United States and the linguistic layer compounds for those working in a second language. A feedback loop explaining how AI turns a learnable barrier into an invisible one, with a first measurement. And five study designs open to anyone with a participant pool.
+This paper contributes four things. A taxonomy of 321 terms in 13 domains, printed in full, with a mental-model record for each validated term. A two-layer model in which the cultural layer reaches every developer raised outside the United States and the linguistic layer compounds for those working in a second language. A feedback loop explaining how AI turns a learnable barrier into an invisible one, with a first measurement. And five study designs open to anyone with a participant pool.
 
 The paper does not argue for replacing the vocabulary wholesale. It argues for awareness: what feels universal is often cultural, and what feels neutral is often the product of one place and one period.
 
@@ -512,7 +515,7 @@ Send corrections, additions, and translations. There is always room for improvem
 - Dataset mirror: huggingface.co/datasets/brettleehari/hidden-curriculum
 - Website and submission form: brettleehari.github.io/hidden-curriculum
 
-One master file holds every term with a review status. This build holds 33 validated terms with the full schema and 265 candidates with a cultural source and a technical meaning, awaiting review. Table 2, Table 8, and Appendix A of this paper are generated from the master file by the same pipeline which builds the website and the HuggingFace mirror, so a change to the data changes all three. The CDi benchmark code is in the same repository.
+One master file holds every term with a review status. This build holds 33 validated terms with the full schema and 288 candidates with a cultural source and a technical meaning, awaiting review. Table 2, Table 8, and Appendix A of this paper are generated from the master file by the same pipeline which builds the website and the HuggingFace mirror, so a change to the data changes all three. The CDi benchmark code is in the same repository.
 
 ## References
 
@@ -562,7 +565,7 @@ One master file holds every term with a review status. This build holds 33 valid
 
 ## Appendix A. Complete Taxonomy
 
-This appendix lists every term in the dataset: 298 terms, 33 validated and 265 awaiting review. It is generated from the master file. A check mark (✓) marks a validated term. Each row gives the term, the picture an American holds, and the technical or business meaning.
+This appendix lists every term in the dataset: 321 terms, 33 validated and 288 awaiting review. It is generated from the master file. A check mark (✓) marks a validated term. Each row gives the term, the picture an American holds, and the technical or business meaning.
 
 This is a living list. Send additions, corrections, and translations through github.com/brettleehari/hidden-curriculum.
 
@@ -911,7 +914,7 @@ This is a living list. Send additions, corrections, and translations through git
 | pwn | Typo of own | Defeat or compromise |
 | shebang ✓ | The whole shebang: Civil War frontier slang plus hash-bang | The #! line at start of Unix scripts specifying interpreter |
 
-### A.12 American Slang (8 terms)
+### A.12 American Slang (7 terms)
 
 | Term | American cultural source | Technical or business meaning |
 |---|---|---|
@@ -921,5 +924,33 @@ This is a living list. Send additions, corrections, and translations through git
 | LGTM | Casual approval | Looks Good To Me |
 | TL;DR | Reddit/forum | Too Long; Did Not Read |
 | touch grass | Gen Z meme | Engage with physical world |
-| vibe coding | Feeling-based | Intent-described programming |
 | YOLO | Drake song | You Only Live Once |
+
+### A.13 AI and Machine Learning (24 terms)
+
+| Term | American cultural source | Technical or business meaning |
+|---|---|---|
+| arms race | The American and Soviet build-up of nuclear weapons | Labs or countries rushing to build stronger AI ahead of rivals |
+| bake-off | The Pillsbury Bake-Off, a national baking contest held since 1949 | A head-to-head comparison of models or vendors on the same task |
+| BERT/ELMo/ERNIE/Big Bird | Muppet characters from the children's show Sesame Street | A family of language models named after the characters as a running joke |
+| doomer | Internet slang for someone expecting collapse | Someone who expects advanced AI to end badly |
+| dropout | A student who leaves high school before finishing | Switching off random units during training to prevent overfitting |
+| foom | A comic-book sound effect for a sudden burst of flame | A sudden, runaway jump in AI capability |
+| frontier model | The moving edge of settled land in the American West | The most capable AI models available at a given time |
+| grokking | Grok, a Martian word from a 1961 American novel | A model suddenly generalizing long after it memorized the training data |
+| jailbreak | A prison escape; later, unlocking an iPhone | A prompt which gets a model past its safety rules |
+| leaderboard | The ranked scoreboard at a golf tournament | A public ranking of models on a benchmark |
+| lottery ticket hypothesis | A cheap ticket with a small chance of a large prize | The idea of a small subnetwork inside a large one able to train to the same accuracy |
+| Manhattan Project | The secret wartime program which built the atomic bomb | A huge, state-backed crash effort to build advanced AI |
+| moneyball | A baseball team using statistics to beat richer teams, told in a 2003 book and a 2011 film | Replacing expert judgement with data-driven decisions |
+| multi-armed bandit | A one-armed bandit: slang for a slot machine with a pull lever | Choosing among options with unknown payoffs while learning which one pays best |
+| nerfed | Nerf: foam toy guns and balls built to be harmless | A model or feature made weaker on purpose, often for safety or cost |
+| picks and shovels | Merchants who grew rich selling tools to gold miners in 1849 | Companies selling chips and infrastructure to AI builders |
+| sandbagging | A player hiding real skill to win bigger later | A model deliberately underperforming on an evaluation |
+| secret sauce | The undisclosed sauce on a fast-food burger | The undisclosed technique behind the performance of a model |
+| sleeper agent | A spy living an ordinary life until a signal activates them | A model behaving normally until a hidden trigger switches on harmful behavior |
+| Sputnik moment | The 1957 shock when the Soviet Union launched a satellite before the United States | A rival's surprise advance forcing a rethink of AI strategy |
+| vibe check | Vibe: a gut feeling about a person or a place | Judging a model by trying it informally instead of running a benchmark |
+| vibe coding | Feeling-based | Intent-described programming |
+| whack-a-mole | An arcade game: hit one mole and another pops up | Fixing failures one by one while new ones keep appearing |
+| zero-shot/few-shot | A shot: one attempt, as in "give it a shot" | Solving a task with no examples, or a handful, in the prompt |

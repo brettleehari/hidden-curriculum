@@ -45,7 +45,7 @@ export default function Hero() {
               <div className="text-slate-700 font-medium">Validated Terms</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-blue-950 mb-2">12</div>
+              <div className="text-4xl font-bold text-blue-950 mb-2">{stats.byDomain.length}</div>
               <div className="text-slate-700 font-medium">Cultural Domains</div>
             </div>
             <div className="text-center">

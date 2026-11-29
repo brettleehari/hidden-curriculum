@@ -23,15 +23,18 @@ function Beat({ icon, step, title, tone, children }) {
 export function StoryArc({ term }) {
   const teaches = split(term.image_teaches);
   const outsider = OUTSIDER[term.outsider_reading_type];
+  // Number only the steps this term has, so a short story reads 1, 2, 3.
+  let n = 0;
+  const next = () => String(++n);
   return (
     <div>
-      <Beat icon={Eye} step="1" title="The picture" tone="bg-blue-100 text-blue-800">
+      <Beat icon={Eye} step={next()} title="The picture" tone="bg-blue-100 text-blue-800">
         <p className="text-slate-500 text-sm mb-1">An American already has this picture.</p>
         <p className="text-lg text-slate-900">{term.source_image}</p>
       </Beat>
 
       {teaches.length > 0 && (
-        <Beat icon={Lightbulb} step="2" title="What the picture teaches" tone="bg-amber-100 text-amber-800">
+        <Beat icon={Lightbulb} step={next()} title="What the picture teaches" tone="bg-amber-100 text-amber-800">
           <p className="text-slate-500 text-sm mb-2">Before the first line of code, an American knows:</p>
           <ul className="flex flex-wrap gap-2">
             {teaches.map((t) => (
@@ -41,27 +44,27 @@ export function StoryArc({ term }) {
         </Beat>
       )}
 
-      <Beat icon={Code2} step="3" title="The software meaning" tone="bg-slate-200 text-slate-800">
+      <Beat icon={Code2} step={next()} title="The software meaning" tone="bg-slate-200 text-slate-800">
         <p className="text-lg text-slate-900">{term.software_meaning}</p>
         {teaches.length > 0 && <p className="text-slate-500 text-sm mt-1">For an American, the meaning arrives with the word.</p>}
       </Beat>
 
       {term.outsider_reading && (
-        <Beat icon={Globe} step="4" title="What everyone else sees" tone="bg-rose-100 text-rose-800">
+        <Beat icon={Globe} step={next()} title="What everyone else sees" tone="bg-rose-100 text-rose-800">
           <p className="text-lg text-slate-900">{term.outsider_reading}</p>
           {outsider && <p className="text-rose-700 text-sm mt-1">{outsider.line}</p>}
         </Beat>
       )}
 
       {term.lost_connotation && (
-        <Beat icon={CloudOff} step="5" title="What stays lost" tone="bg-violet-100 text-violet-800">
+        <Beat icon={CloudOff} step={next()} title="What stays lost" tone="bg-violet-100 text-violet-800">
           <p className="text-slate-500 text-sm mb-1">Even after memorizing the definition:</p>
           <p className="text-slate-900">{term.lost_connotation}</p>
         </Beat>
       )}
 
       {term.bridge_note && (
-        <Beat icon={Link2} step="6" title="The bridge" tone="bg-green-100 text-green-800">
+        <Beat icon={Link2} step={next()} title="The bridge" tone="bg-green-100 text-green-800">
           <p className="bg-green-50 border border-green-200 rounded-lg p-4 text-slate-900">{term.bridge_note}</p>
           {term.neutral_alternative && (
             <p className="text-sm text-slate-600 mt-2">Plain alternative: <span className="font-semibold text-slate-900">{term.neutral_alternative}</span></p>
@@ -167,7 +170,7 @@ export default function StoryDetail({ term, all, onClose }) {
                   )}
                 </dl>
                 {term.mental_model_status === 'draft' && (
-                  <p className="mt-6 text-xs text-slate-500">Draft story. The author has not confirmed beats 2, 5, and 6 yet.</p>
+                  <p className="mt-6 text-xs text-slate-500">Draft story. The author has not confirmed "What the picture teaches", "What stays lost", and "The bridge" yet.</p>
                 )}
               </>
             )}

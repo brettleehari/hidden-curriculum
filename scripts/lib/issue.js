@@ -3,7 +3,7 @@
 //   1. The API format written by api/submit-term.js:  **Term:** playbook
 //   2. The issue form format written by GitHub:       ### Term\n\nplaybook
 
-const { checkRecord, findDuplicate, nextTermId, domainFromText, plain } = require('./dataset');
+const { DOMAINS, checkRecord, findDuplicate, nextTermId, domainFromText, plain } = require('./dataset');
 
 // field key -> labels used across the two formats
 const FIELD_LABELS = {
@@ -104,7 +104,7 @@ function evaluateSubmission(fields, records, { login = '' } = {}) {
   if (/^other\b/i.test(fields.domain)) {
     const i = errors.findIndex((e) => e.startsWith('domain "'));
     if (i !== -1) errors.splice(i, 1);
-    errors.push('domain is "Other". A maintainer must assign one of the 12 domains before approval');
+    errors.push('domain is "Other". A maintainer must assign one of the ' + DOMAINS.length + ' domains before approval');
   }
 
   if (existing && !promoting) {

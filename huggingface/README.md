@@ -38,7 +38,7 @@ This block is generated from the master CSV on every sync.
 
 <!-- stats:start -->
 - Validated terms: 33
-- Candidate terms awaiting review: 265
+- Candidate terms awaiting review: 288
 - Layer 1 among validated (author classification): 27 of 33 (82%)
 - Mental model block: 0 confirmed by the author, 33 draft
 - Terms with annotator measurements: 0
@@ -59,7 +59,8 @@ This block is generated from the master CSV on every sync.
 | 9. American Industrial Trades | 1 | 13 |
 | 10. Cybersecurity | 1 | 10 |
 | 11. American Hacker Subculture | 2 | 9 |
-| 12. American Slang | 0 | 8 |
+| 12. American Slang | 0 | 7 |
+| 13. AI and Machine Learning | 0 | 24 |
 <!-- stats:end -->
 
 ## One Table, Filter by Status

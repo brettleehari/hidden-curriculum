@@ -24,7 +24,9 @@ const ANNOTATION_COLUMNS = [
   'guessed_meaning', 'guessed_correctly', 'annotated_on',
 ];
 
-// The 12 canonical domains. `match` lists the lowercase prefixes a
+// The canonical domains. Domains 1 to 12 name where the picture comes from.
+// Domain 13 names a field of use: its terms record the source of the picture
+// in `subdomain`. `match` lists the lowercase prefixes a
 // domain value is allowed to start with when it arrives from a form.
 const DOMAINS = [
   { id: 1, prefix: 'SPORTS', name: 'American Sports', match: ['american sports'] },
@@ -39,6 +41,7 @@ const DOMAINS = [
   { id: 10, prefix: 'CYBER', name: 'Cybersecurity', match: ['cybersecurity'] },
   { id: 11, prefix: 'HACK', name: 'American Hacker Subculture', match: ['american hacker subculture'] },
   { id: 12, prefix: 'SLANG', name: 'American Slang', match: ['american slang'] },
+  { id: 13, prefix: 'AI', name: 'AI and Machine Learning', match: ['ai and machine learning', 'ai and ml'] },
 ];
 
 function domainFromText(text) {
@@ -159,12 +162,12 @@ function checkRecord(rec, schema = SCHEMA, { requireId = true } = {}) {
 
   const domain = DOMAINS.find((d) => d.name === rec.domain) || null;
   if (rec.domain && !domain) {
-    errors.push(`domain "${rec.domain}" is not one of the 12 domains`);
+    errors.push(`domain "${rec.domain}" is not one of the ${DOMAINS.length} domains`);
   }
   if (requireId) {
     const id = Number(rec.domain_id);
-    if (!Number.isInteger(id) || id < 1 || id > 12) {
-      errors.push(`domain_id "${rec.domain_id}" is not an integer from 1 to 12`);
+    if (!Number.isInteger(id) || id < 1 || id > DOMAINS.length) {
+      errors.push(`domain_id "${rec.domain_id}" is not an integer from 1 to ${DOMAINS.length}`);
     } else if (domain && domain.id !== id) {
       errors.push(`domain_id ${id} does not match domain "${rec.domain}" (expected ${domain.id})`);
     }

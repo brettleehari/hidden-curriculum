@@ -12,7 +12,7 @@ Independent Researcher. Chennai, India; Dallas, USA. github.com/brettleehari
 
 Every culture which pioneers a field leaves its metaphors in the vocabulary. Tamil gave English "catamaran." Persian scholarship gave "algorithm." Japanese manufacturing gave "kaizen" and "kanban." American computing gave "punt," "sandbox," "dashboard," "cowboy coding," and hundreds more. This paper documents the American share and asks what happens when nobody marks it as American.
 
-The paper makes four contributions. First, a taxonomy of {{total}} culturally embedded terms across 12 American cultural domains ({{validated}} validated, {{candidates}} awaiting review), printed in full in Appendix A. Each validated term carries a mental-model record: the picture an American already holds, what the picture teaches for free, and what everyone else sees instead. Second, a two-layer barrier model. Layer 1 is cultural and affects every developer raised outside the United States, including native English speakers from the UK, Australia, and South Africa. Layer 2 is linguistic and compounds on top for non-native English speakers. In a 30-term representative sample, 23 terms (77%) sit in Layer 1. Third, an AI amplification argument backed by a six-term pilot: no explanation gave full cultural disclosure, every explanation presented the term as universal, and none acknowledged a non-American reader. Fourth, a research agenda with five study designs.
+The paper makes four contributions. First, a taxonomy of {{total}} culturally embedded terms across {{n_domains}} domains ({{validated}} validated, {{candidates}} awaiting review), printed in full in Appendix A. Each validated term carries a mental-model record: the picture an American already holds, what the picture teaches for free, and what everyone else sees instead. Second, a two-layer barrier model. Layer 1 is cultural and affects every developer raised outside the United States, including native English speakers from the UK, Australia, and South Africa. Layer 2 is linguistic and compounds on top for non-native English speakers. In a 30-term representative sample, 23 terms (77%) sit in Layer 1. Third, an AI amplification argument backed by a six-term pilot: no explanation gave full cultural disclosure, every explanation presented the term as universal, and none acknowledged a non-American reader. Fourth, a research agenda with five study designs.
 
 The paper is a reference framework. It supplies the taxonomy, the model, and the testable designs. It does not claim proof of causal effects.
 
@@ -34,7 +34,7 @@ Prior work frames this as an English problem. This paper makes a narrower and st
 
 ### 1.1 Contributions
 
-- **C1.** A taxonomy of American cultural metaphors in software engineering and technology business vocabulary: {{total}} terms, 12 domains, full list in Appendix A.
+- **C1.** A taxonomy of American cultural metaphors in software engineering and technology business vocabulary: {{total}} terms, {{n_domains}} domains, full list in Appendix A.
 - **C2.** A two-layer cultural and linguistic barrier model, with a first quantification on 30 terms.
 - **C3.** An AI amplification framework: a five-stage feedback loop, plus a pilot measurement of cultural disclosure in AI-mediated explanations.
 - **C4.** A research agenda with five study designs, each stated so other researchers are able to run it.
@@ -123,7 +123,7 @@ Table 3 in Section 6 classifies 30 representative terms. By the flags in the tab
 
 The group facing both layers, raised outside the United States and working in a second language, is the global majority of software developers.
 
-## 6. The Hidden Curriculum: {{total}} Terms in 12 Domains
+## 6. The Hidden Curriculum: {{total}} Terms in {{n_domains}} Domains
 
 "Hidden curriculum" is an education term for what learners must absorb alongside the stated content. In software engineering, the hidden curriculum is the cultural context inside the terminology.
 
@@ -132,6 +132,8 @@ The group facing both layers, raised outside the United States and working in a 
 <!-- data:domain-table -->
 
 *Table 2. Domain statistics, generated from the master dataset. Counts match Appendix A row for row.*
+
+Twelve domains name where the picture comes from. The thirteenth, AI and Machine Learning, names a field of use: it collects the fast-growing vocabulary of AI work, and each of its terms records the source of its picture (casino, toys, Cold War, and so on) as a subdomain. Every term in it is a candidate at the time of writing.
 
 Each term carries its review status. Validated terms passed the inclusion review. Candidates await it. Some validated terms carry an open flag against an inclusion criterion or a disputed origin; the dataset lists each flag.
 
@@ -450,7 +452,7 @@ These limits fit the paper's position as a reference framework. The contribution
 
 Software engineering vocabulary is not culturally neutral. It grew in a specific place and time and borrowed from the life around it: football fields, highways, kitchens, ranches, Cold War bunkers, and startup offices. The borrowing was natural. Leaving it unmarked is the problem.
 
-This paper contributes four things. A taxonomy of {{total}} terms in 12 domains, printed in full, with a mental-model record for each validated term. A two-layer model in which the cultural layer reaches every developer raised outside the United States and the linguistic layer compounds for those working in a second language. A feedback loop explaining how AI turns a learnable barrier into an invisible one, with a first measurement. And five study designs open to anyone with a participant pool.
+This paper contributes four things. A taxonomy of {{total}} terms in {{n_domains}} domains, printed in full, with a mental-model record for each validated term. A two-layer model in which the cultural layer reaches every developer raised outside the United States and the linguistic layer compounds for those working in a second language. A feedback loop explaining how AI turns a learnable barrier into an invisible one, with a first measurement. And five study designs open to anyone with a participant pool.
 
 The paper does not argue for replacing the vocabulary wholesale. It argues for awareness: what feels universal is often cultural, and what feels neutral is often the product of one place and one period.
 

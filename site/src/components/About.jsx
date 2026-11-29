@@ -28,7 +28,7 @@ export default function About() {
         <div className="bg-white rounded-lg p-6 border border-slate-200">
           <h3 className="text-lg font-bold text-slate-900 mb-4">How to Cite</h3>
           <p className="font-mono text-sm text-slate-700 bg-slate-50 p-4 rounded border-l-4 border-amber-500">
-            Sudharsan, H. P. (2026). The Hidden Curriculum of Software Engineering: How American Cultural Metaphors Shape Global Technical Vocabulary and Why AI Is Making Them Invisible. arXiv preprint.
+            Sudharsan, H. P. (2026). The Hidden Curriculum of Software Engineering: How American Cultural Metaphors Shape Global Technical Vocabulary and Why AI Is Making Them Invisible. Preprint.
           </p>
         </div>
       </div>

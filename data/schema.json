@@ -29,7 +29,7 @@
     "status": { "type": "string", "enum": ["validated", "candidate", "rejected"] },
     "domain": { "type": "string" },
     "subdomain": { "type": "string" },
-    "domain_id": { "type": "integer", "minimum": 1, "maximum": 12 },
+    "domain_id": { "type": "integer", "minimum": 1, "maximum": 13 },
     "term_type": { "type": "string", "enum": ["technical_term", "tool_name", "workplace_idiom"] },
     "source_image": { "type": "string", "minLength": 10 },
     "image_teaches": { "type": "string" },

@@ -18,6 +18,7 @@ const byTerm = (a, b) => a.term.toLowerCase().localeCompare(b.term.toLowerCase()
 
 const tokens = {
   total: live.length,
+  n_domains: DOMAINS.length,
   validated: stats.validated,
   candidates: stats.candidates,
   layer1: stats.layer1,

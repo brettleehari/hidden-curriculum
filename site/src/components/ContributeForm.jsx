@@ -15,6 +15,7 @@ const domains = [
   'Cybersecurity',
   'American Hacker Subculture',
   'American Slang',
+  'AI and Machine Learning',
   'Other',
 ];
 
