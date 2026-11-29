@@ -14,7 +14,7 @@ A community-driven dataset and web application documenting American cultural met
 
 Paper title: "The Hidden Curriculum of Software Engineering: How American Cultural Metaphors Shape Global Technical Vocabulary and Why AI Is Making Them Invisible"
 
-Author: Hari Prasad Sudharsan (github.com/brettleehari)
+Author: Hariprasad Sudharshan (github.com/brettleehari)
 
 ## Core Thesis (Guide All Development Decisions by This)
 
@@ -281,7 +281,7 @@ export function timeAgo(dateString) { ... }  // "2 hours ago", "3 days ago"
 - On error: show red message with retry option
 
 **About Section**
-- Author bio: "I am Hari Prasad Sudharsan, a Chennai-born, Dallas-based AI and telecom professional with 20 years of experience. I moved to the United States and spent two years documenting every American cultural metaphor I encountered in software engineering. This project is the result."
+- Author bio: "I am Hariprasad Sudharshan, a Chennai-born, Dallas-based AI and telecom professional with 20 years of experience. I moved to the United States and spent two years documenting every American cultural metaphor I encountered in software engineering. This project is the result."
 - Citation block
 - Links to paper, dataset, repo
 
@@ -707,7 +707,7 @@ These files are already created and available in the publish/final/ directory:
 ## Citation
 
 ```
-Sudharsan, H. P. (2026). The Hidden Curriculum of Software Engineering:
+Sudharshan, H. (2026). The Hidden Curriculum of Software Engineering:
 How American Cultural Metaphors Shape Global Technical Vocabulary
 and Why AI Is Making Them Invisible. arXiv preprint.
 ```

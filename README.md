@@ -20,7 +20,7 @@ The goal is not to judge. It is to make invisible cultural assumptions visible.
 - Site: https://brettleehari.github.io/hidden-curriculum/
 - Dataset mirror: https://huggingface.co/datasets/brettleehari/hidden-curriculum
 - Paper: https://brettleehari.github.io/hidden-curriculum/paper/The_Hidden_Curriculum.pdf (source in `paper/`)
-- Author: Hari Prasad Sudharsan
+- Author: Hariprasad Sudharshan
 
 ## One Source of Truth
 
@@ -175,7 +175,7 @@ Domains 1 to 12 name where the picture comes from. Domain 13 names a field of us
 ## Citation
 
 ```
-Sudharsan, H. P. (2026). The Hidden Curriculum of Software Engineering:
+Sudharshan, H. (2026). The Hidden Curriculum of Software Engineering:
 How American Cultural Metaphors Shape Global Technical Vocabulary
 and Why AI Is Making Them Invisible.
 ```

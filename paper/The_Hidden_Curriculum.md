@@ -1,6 +1,6 @@
 ---
 title: "The Hidden Curriculum of Software Engineering: How American Cultural Metaphors Shape Global Technical Vocabulary and Why AI Is Making Them Invisible"
-author: "Hari Prasad Sudharsan"
+author: "Hariprasad Sudharshan"
 date: "Consolidated edition, November 2026"
 ---
 

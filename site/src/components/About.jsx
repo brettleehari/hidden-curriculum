@@ -9,7 +9,7 @@ export default function About() {
 
         <div className="bg-blue-50 rounded-lg p-8 border border-blue-200 mb-8">
           <p className="text-lg text-slate-800 leading-relaxed mb-6">
-            I am Hari Prasad Sudharsan, a Chennai-born, Dallas-based AI and telecom professional with 20 years of experience. I moved to the United States and spent two years documenting every American cultural metaphor I encountered in software engineering. This project is the result.
+            I am Hariprasad Sudharshan, a Chennai-born, Dallas-based AI and telecom professional with 20 years of experience. I moved to the United States and spent two years documenting every American cultural metaphor I encountered in software engineering. This project is the result.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
@@ -28,7 +28,7 @@ export default function About() {
         <div className="bg-white rounded-lg p-6 border border-slate-200">
           <h3 className="text-lg font-bold text-slate-900 mb-4">How to Cite</h3>
           <p className="font-mono text-sm text-slate-700 bg-slate-50 p-4 rounded border-l-4 border-amber-500">
-            Sudharsan, H. P. (2026). The Hidden Curriculum of Software Engineering: How American Cultural Metaphors Shape Global Technical Vocabulary and Why AI Is Making Them Invisible. Preprint.
+            Sudharshan, H. (2026). The Hidden Curriculum of Software Engineering: How American Cultural Metaphors Shape Global Technical Vocabulary and Why AI Is Making Them Invisible. Preprint.
           </p>
         </div>
       </div>

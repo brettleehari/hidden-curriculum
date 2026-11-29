@@ -141,9 +141,9 @@ One researcher classified the terms. Inter-rater agreement is unmeasured. Every 
 ## Citation
 
 ```
-@dataset{sudharsan2026hidden,
+@dataset{sudharshan2026hidden,
   title={Hidden Curriculum: American Cultural Metaphors in Software Terminology},
-  author={Sudharsan, Hari Prasad},
+  author={Sudharshan, Hariprasad},
   year={2026},
   url={https://huggingface.co/datasets/brettleehari/hidden-curriculum}
 }
@@ -155,4 +155,4 @@ CC BY 4.0. Share, adapt, and build on it with attribution.
 
 ## Contact
 
-Hari Prasad Sudharsan, Independent Researcher. GitHub: github.com/brettleehari
+Hariprasad Sudharshan, Independent Researcher. GitHub: github.com/brettleehari
