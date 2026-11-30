@@ -4,12 +4,14 @@
 Usage: python3 scripts/build-review-sheet.py [output.xlsx]
 
 The workbook is for reviewers without a GitHub account. They fill it in,
-send it back, and scripts/import-reviews.py turns it into data/reviews.csv.
+email it to the address in site/src/config.js, and a maintainer runs
+scripts/import-reviews.py to turn it into data/reviews.csv.
 The workbook is a derived file. Never edit it by hand.
 """
 import csv
 import datetime
 import os
+import re
 import sys
 
 from openpyxl import Workbook
@@ -21,6 +23,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MASTER = os.path.join(ROOT, 'data', 'hidden-curriculum.csv')
 AGENT = os.path.join(ROOT, 'data', 'agent-review.csv')
+CONFIG = os.path.join(ROOT, 'site', 'src', 'config.js')
 DEFAULT_OUT = os.path.join(ROOT, 'site', 'public', 'review', 'hidden-curriculum-review.xlsx')
 
 # Shown to the reviewer, read-only by convention. (header, master column, width)
@@ -73,7 +76,17 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
+def review_email():
+    """The return address. site/src/config.js is the one place it is written."""
+    with open(CONFIG, encoding='utf-8') as f:
+        found = re.search(r"REVIEW_EMAIL\s*=\s*'([^'@\s]+@[^'@\s]+)'", f.read())
+    if not found:
+        sys.exit('No REVIEW_EMAIL in site/src/config.js. The sheet needs a return address.')
+    return found.group(1)
+
+
 def build(out):
+    email = review_email()
     terms = [t for t in read_csv(MASTER) if t['status'] != 'rejected']
     terms.sort(key=lambda t: (int(t['domain_id']), t['term_id']))
     today = datetime.date.today().isoformat()
@@ -96,7 +109,8 @@ def build(out):
         ('2. Open the Review sheet. Each row is one term.', False),
         ('3. Answer in the amber columns. Pick from the list in each cell. Skip any cell or any row.', False),
         ('4. Review the terms you know. Ten honest rows help more than 300 guesses.', False),
-        ('5. Save the file and send it back to the author.', False),
+        (f'5. Save the file. Attach it to an email to {email}', False),
+        ('6. We upload your answers for you. No GitHub account needed. Your email address is never published.', False),
         ('', False),
         ('Most stories here are drafts written with an AI assistant. None is confirmed. Disagree freely.', False),
         ('Your answers are published as open data without your name, unless you give one for credit.', False),

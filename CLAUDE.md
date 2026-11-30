@@ -4,7 +4,7 @@
 > - Schema v2 replaces the 12-column schema below. See `data/schema.json` and `data/codebook.md`. One table holds validated and candidate terms, with a mental-model block per term.
 > - `data/hidden-curriculum.csv` is the single source of truth. The story site, the HuggingFace mirror, and the paper tables are generated from it. Do not hand-edit derived files.
 > - The site shows stories (`Stories.jsx`, `StoryDetail.jsx`), not the 8-column table. Numbers on the site come from `stats.json`, never from hard-coded text such as "290+".
-> - Contributions arrive as pull requests only (decided 2026-11-29). The site form builds a CSV row and sends the contributor to GitHub's web editor. The issue path and the Vercel function exist and are switched off.
+> - Contributions arrive two ways (decided 2026-11-29). GitHub users open a pull request: the site form builds a CSV row and sends them to GitHub's web editor. Everyone else emails arivu.ai.org@gmail.com, either the filled review workbook (downloadable from the site) or the row the form built, and a maintainer uploads it for them. The address is set once in `site/src/config.js`. No server: the issue path and the Vercel function exist and are switched off.
 > - The site opens with a guessing question, then the stories. Project status lives at `#/project`.
 
 

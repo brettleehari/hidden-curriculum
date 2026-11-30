@@ -55,6 +55,8 @@ Current counts live in the [dataset card](huggingface/README.md). They regenerat
 
 Contributions arrive as pull requests against the master CSV. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Contributors without a GitHub account email arivu.ai.org@gmail.com: a filled review workbook, or a term row built by the site form. A maintainer uploads it for them, and it passes the same gate. The site has no server and no upload endpoint.
+
 ```
 Contributor fills the form on the site
   the form writes the CSV row; new terms enter as "candidate"
@@ -111,13 +113,15 @@ Every row is open for review, validated terms included. `review_state` tracks it
 ```
 master CSV  ->  review workbook (Excel, on the site)  ->  reviewer fills it in
                                                               |
-data/reviews.csv  <-  scripts/import-reviews.py  <-  workbook sent back
+data/reviews.csv  <-  scripts/import-reviews.py  <-  workbook emailed back
 ```
 
 1. Reviewers download the workbook from the site. No account needed.
-2. They answer for the terms they know and send the file to the maintainer.
+2. They answer for the terms they know and email the file to arivu.ai.org@gmail.com. The address is set once, in `site/src/config.js`. The site and the workbook both read it from there.
 3. The maintainer runs `python3 scripts/import-reviews.py filled.xlsx`. Add `--dry-run` to preview.
-4. Commit `data/reviews.csv` and `data/reviewers.csv`. Never commit the workbook: it holds the reviewer's details. `.gitignore` blocks `*.xlsx`.
+4. Commit `data/reviews.csv` and `data/reviewers.csv`. Never commit the workbook or the email: they hold the reviewer's details. `.gitignore` blocks `*.xlsx`.
+
+A term row arriving by email goes in as a pull request opened by the maintainer, with the sender in `contributor`.
 
 Importing a second file from the same reviewer replaces their earlier answers.
 

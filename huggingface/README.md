@@ -117,7 +117,7 @@ Human-readable version, one story per term: https://brettleehari.github.io/hidde
 
 ## Review Line
 
-1. A contributor opens a pull request on the master CSV. The website form writes the row. Reviewers without a GitHub account fill in a workbook from the website.
+1. A contributor opens a pull request on the master CSV. The website form writes the row. Contributors without a GitHub account email a filled workbook or a term row from the website, and a maintainer uploads it for them.
 2. An automated review checks required fields, minimum detail, domain, and duplicates.
 3. A maintainer checks three inclusion criteria: the term is a metaphor, it traces to a specific American cultural domain, and it is in active professional use.
 4. On approval the term lands in the master CSV and the full dataset is validated again.

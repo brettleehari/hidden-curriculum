@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Copy, Check, ExternalLink, ChevronDown, Download } from 'lucide-react';
+import { Copy, Check, ExternalLink, ChevronDown, Download, Mail } from 'lucide-react';
 import terms from '../data/terms.json';
 import stats from '../data/stats.json';
-import { REPO_URL, REVIEW_SHEET_URL } from '../config';
+import { REPO_URL, REVIEW_SHEET_URL, REVIEW_EMAIL, mailTo } from '../config';
 
 const EDIT_URL = `${REPO_URL}/edit/main/data/hidden-curriculum.csv`;
 const byId = Object.fromEntries(terms.map((t) => [t.term_id, t]));
@@ -36,9 +36,10 @@ const field = 'w-full px-4 py-2 border border-slate-400 rounded-lg focus:outline
 const label = 'block text-sm font-semibold text-slate-900 mb-1';
 const hint = 'text-sm text-slate-600 mb-2';
 
-// Contributions arrive as pull requests. This form builds the CSV row and
-// walks the contributor through GitHub's web editor. No account on any
-// other service, no server.
+// Two ways in, no server. With a GitHub account: this form builds the CSV
+// row and walks the contributor through GitHub's web editor. Without one:
+// the contributor emails the review sheet or the row, and a maintainer
+// uploads it for them.
 export default function ContributeForm() {
   const [existing, setExisting] = useState(readHash);
   const [form, setForm] = useState(() => fromTerm(readHash()));
@@ -111,17 +112,37 @@ export default function ContributeForm() {
           You only need two things: a term, and what you first thought it meant. If you grew up outside the United States, your first reading is the evidence this project needs.
         </p>
         <p className="text-slate-600 mb-8">
-          Terms arrive as pull requests on GitHub. This form writes the row for you. You need a GitHub account.
+          This form writes the row for you. With a GitHub account, you open a pull request. Without one, you email the row and we upload it for you.
         </p>
 
         <div className="mb-8 bg-white border border-slate-200 rounded-xl p-6">
           <h3 className="text-xl font-bold text-slate-900 mb-2">Review the terms, no account needed</h3>
           <p className="text-slate-700 mb-4">
-            Every term is open for review, including the validated ones. Download the sheet, answer for the terms you know, and send it back to the author. Ten honest rows help more than 300 guesses.
+            Every term is open for review, including the validated ones. Ten honest rows help more than 300 guesses.
           </p>
-          <a href={REVIEW_SHEET_URL} download className="inline-flex items-center bg-slate-900 hover:bg-slate-700 text-white px-5 py-2.5 rounded-lg font-semibold transition">
-            <Download className="mr-2 w-4 h-4" /> Download the review sheet (Excel)
-          </a>
+          <ol className="space-y-4 text-slate-800">
+            <li className="flex flex-wrap items-center gap-3">
+              <span className="font-bold">1.</span>
+              <a href={REVIEW_SHEET_URL} download className="inline-flex items-center bg-slate-900 hover:bg-slate-700 text-white px-5 py-2.5 rounded-lg font-semibold transition">
+                <Download className="mr-2 w-4 h-4" /> Download the review sheet (Excel)
+              </a>
+            </li>
+            <li>
+              <span className="font-bold">2.</span> Answer for the terms you know. Save the file.
+            </li>
+            <li className="flex flex-wrap items-center gap-3">
+              <span className="font-bold">3.</span>
+              <a href={mailTo('Hidden Curriculum review sheet', 'My filled review sheet is attached.')} className="inline-flex items-center bg-slate-900 hover:bg-slate-700 text-white px-5 py-2.5 rounded-lg font-semibold transition">
+                <Mail className="mr-2 w-4 h-4" /> Email the filled sheet
+              </a>
+              <span className="basis-full text-sm text-slate-600">
+                Attach the saved file and send it to <a href={mailTo('Hidden Curriculum review sheet')} className="underline font-semibold">{REVIEW_EMAIL}</a>. We upload your answers for you. Your email address is never published.
+              </span>
+            </li>
+          </ol>
+          <p className="mt-4 text-sm text-slate-600">
+            You use GitHub? The form below turns a term into a pull request.
+          </p>
         </div>
 
         {existing && (
@@ -220,7 +241,7 @@ export default function ContributeForm() {
         {built && (
           <div className="mt-8 bg-white rounded-xl border-2 border-green-300 p-6 md:p-8" aria-live="polite">
             <h3 className="text-xl font-bold text-slate-900 mb-1">Your row is ready</h3>
-            <p className="text-slate-700 mb-4">ID <code className="bg-slate-100 px-1.5 py-0.5 rounded">{termId}</code>. Three steps turn it into a pull request.</p>
+            <p className="text-slate-700 mb-4">ID <code className="bg-slate-100 px-1.5 py-0.5 rounded">{termId}</code>. Three steps turn it into a pull request. No GitHub account? Email the row instead.</p>
             <pre className="bg-slate-900 text-slate-100 text-xs rounded-lg p-4 overflow-x-auto whitespace-pre-wrap break-all mb-4">{row}</pre>
             <ol className="space-y-4 text-slate-800">
               <li className="flex flex-wrap items-center gap-3">
@@ -244,6 +265,19 @@ export default function ContributeForm() {
                 <span className="font-bold">3.</span> Press "Commit changes", then "Create pull request". Suggested title: <em>Add term: {tidy(form.term)}</em>
               </li>
             </ol>
+            <div className="mt-6 pt-5 border-t border-slate-200">
+              <h4 className="font-bold text-slate-900 mb-1">No GitHub account?</h4>
+              <p className="text-slate-700 mb-3">
+                Email the row to <span className="font-semibold">{REVIEW_EMAIL}</span>. We open the pull request for you and credit the name in your row.
+              </p>
+              <a
+                href={mailTo(`Hidden Curriculum term: ${tidy(form.term)}`, `Please add this row to data/hidden-curriculum.csv for me.\n\n${row}\n`)}
+                className="inline-flex items-center bg-slate-900 hover:bg-slate-700 text-white px-4 py-2 rounded font-semibold transition"
+              >
+                <Mail className="mr-2 w-4 h-4" /> Email my row
+              </a>
+              <p className="mt-2 text-sm text-slate-600">If no mail app opens, copy the row and paste it into a new message.</p>
+            </div>
             <p className="mt-5 text-sm text-slate-600">
               An automated check validates your row and reports what changed. A maintainer reviews it. After the merge, your term appears here, on HuggingFace, and in the paper's appendix.
             </p>
