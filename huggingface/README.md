@@ -38,7 +38,7 @@ This block is generated from the master CSV on every sync.
 
 <!-- stats:start -->
 - Validated terms: 33
-- Candidate terms awaiting review: 288
+- Candidate terms awaiting review: 289
 - Terms with annotator measurements: 0
 
 The counts below are author-coded. One researcher assigned them. No annotator has tested them. Cite them as classifications, not findings.
@@ -59,7 +59,7 @@ Evidence coverage among validated terms:
 | 1. American Sports | 7 | 49 |
 | 2. Silicon Valley Business | 3 | 50 |
 | 3. Military and Cold War | 4 | 39 |
-| 4. American Food Culture | 3 | 21 |
+| 4. American Food Culture | 3 | 22 |
 | 5. American Car Culture | 4 | 20 |
 | 6. American Household | 4 | 18 |
 | 7. Wild West and Frontier | 3 | 16 |

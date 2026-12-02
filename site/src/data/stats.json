@@ -1,7 +1,7 @@
 {
-  "total": 321,
+  "total": 322,
   "validated": 33,
-  "candidates": 288,
+  "candidates": 289,
   "rejected": 0,
   "layer1": 27,
   "layer1Pct": 82,
@@ -56,8 +56,8 @@
       "id": 4,
       "name": "American Food Culture",
       "count": 3,
-      "candidates": 21,
-      "nextId": "FOOD-025"
+      "candidates": 22,
+      "nextId": "FOOD-026"
     },
     {
       "id": 5,
