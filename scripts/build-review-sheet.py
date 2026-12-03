@@ -103,6 +103,7 @@ def build(out):
         (f'Dataset snapshot: {today}. {len(terms)} terms.', False),
         ('', False),
         ('The claim under review: an American already holds a picture from daily life. The picture teaches the software meaning for free. Everyone else memorizes.', False),
+        ('Nobody is wrong here. Americans use these words without noticing the picture. Everyone else meets the word without it. Your answers help both sides understand each other.', False),
         ('', False),
         ('How to review', True),
         ('1. Fill in the five lines below. Your country and first language matter most.', False),

@@ -24,6 +24,8 @@ Two-layer model:
 - Layer 1: Cultural barrier. Affects all non-Americans. A British developer does not know American football ("punt"). An Australian does not connect "grandfathered" to post-Civil War voting laws. 80% of documented terms.
 - Layer 2: Linguistic barrier. Compounds on top for non-English speakers. An Indian developer from Chennai faces Layer 1 PLUS English language processing overhead. 100% of terms.
 
+Framing rule: nobody is at fault. Americans do not notice the picture behind their words: they believe the word is plain English, and English is global. Outsiders learned English from textbooks, where idiom and slang rarely appear, and do not stop a client to ask. Living in your own country does not help, because vocabulary follows the business: the side with the larger market sets the words. The same would happen in reverse if an industry and its buyers concentrated in an Asian country for a hundred years. The purpose is mutual understanding and clearer communication, never blame. Keep this framing in the paper, the site, the dataset card, and every invitation.
+
 ## Architecture Overview
 
 ```

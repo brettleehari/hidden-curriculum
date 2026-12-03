@@ -13,7 +13,7 @@ The dataset uses a two-layer model:
 - Layer 1, cultural. The term is opaque to all non-Americans, including native English speakers from the UK, Australia, and South Africa.
 - Layer 2, linguistic. The barrier compounds for non-native English speakers.
 
-The goal is not to judge. It is to make invisible cultural assumptions visible.
+Nobody is wrong here. A speaker believes the word is plain English and does not notice the picture behind it. A listener who learned English from textbooks hears an ordinary word and does not ask. Vocabulary follows the business, so the same would happen in reverse wherever an industry and its buyers concentrate. The goal is not to judge. It is to mark the pictures so both sides understand each other.
 
 ## Resources
 
@@ -124,6 +124,18 @@ data/reviews.csv  <-  scripts/import-reviews.py  <-  workbook emailed back
 A term row arriving by email goes in as a pull request opened by the maintainer, with the sender in `contributor`.
 
 Importing a second file from the same reviewer replaces their earlier answers.
+
+### The author's daily batch
+
+The author settles every row, 10 to 30 a day.
+
+```bash
+python3 scripts/daily-review.py --count 20                  # writes review-today.xlsx
+python3 scripts/daily-review.py --apply review-today.xlsx   # writes decisions to the master CSV, runs the gate
+python3 scripts/daily-review.py --status                    # rows settled, days left
+```
+
+Each row gets a decision: validate, candidate, or reject with a reason. Corrected cells go back to the master file. Settled rows carry `review_state` `reviewed`, the author's name, and the date. Validated terms come first, then the candidates the machine pass kept, then the unsure ones, then the proposed cuts.
 
 `data/agent-review.csv` holds the doubts an automated first pass raised on every row. The workbook shows them on a separate sheet so reviewers answer first.
 

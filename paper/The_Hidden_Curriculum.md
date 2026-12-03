@@ -10,7 +10,7 @@ Independent Researcher. Chennai, India; Dallas, USA. github.com/brettleehari
 
 ## Abstract
 
-Every culture which pioneers a field leaves its metaphors in the vocabulary. Tamil gave English "catamaran." Persian scholarship gave "algorithm." Japanese manufacturing gave "kaizen" and "kanban." American computing gave "punt," "sandbox," "dashboard," "cowboy coding," and hundreds more. This paper documents the American share and asks what happens when nobody marks it as American.
+Every culture which pioneers a field leaves its metaphors in the vocabulary. Tamil gave English "catamaran." Persian scholarship gave "algorithm." Japanese manufacturing gave "kaizen" and "kanban." American computing gave "punt," "sandbox," "dashboard," "cowboy coding," and hundreds more. This paper documents the American share and asks what happens when nobody marks it as American. It assigns no fault. A speaker using everyday words expects to be understood, and the same pattern would arise wherever an industry and its buyers concentrate.
 
 The paper makes four contributions. First, a taxonomy of 323 culturally embedded terms across 13 domains (33 validated, 290 awaiting review), printed in full in Appendix A. Each validated term carries a mental-model record: the picture an American already holds, what the picture teaches for free, and what everyone else sees instead. Second, a two-layer barrier model. Layer 1 is cultural and affects every developer raised outside the United States, including native English speakers from the UK, Australia, and South Africa. Layer 2 is linguistic and compounds on top for non-native English speakers. In a 30-term representative sample, 23 terms (77%) sit in Layer 1. Third, an AI amplification argument backed by a six-term pilot: no explanation gave full cultural disclosure, every explanation presented the term as universal, and none acknowledged a non-American reader. Fourth, a research agenda with five study designs.
 
@@ -57,6 +57,22 @@ This paper is not anti-American. Vocabulary follows whoever does the pioneering 
 American engineers sat at the center of the software revolution. Their daily life entered the vocabulary: their car dashboards, their dryer lint traps, their children's sandboxes, their Sunday football games. Nobody sat down and decided a kitchen toaster should name a notification pattern. It happened without a plan. This is how language works.
 
 The question is not whether American culture belongs in programming vocabulary. The question is what happens when one culture's metaphors become the global standard and most learners process them as outsiders. The intervention is not to erase American influence. The intervention is to recognize it, mark it, and build plurality into how we teach and design technology.
+
+### 2.1 Nobody is at fault
+
+Two things happen on the same conference call, and neither is a failing.
+
+The insider does not notice. An American client joins a call with a delivery team in Chennai and says "let's punt on this." The client believes the word is English. English is a global language, so the client expects a global audience to follow. The picture behind the word arrived in childhood, so it does not feel like knowledge. It feels like plain speech. The speaker gets no signal when a listener on the call holds a different picture, or none.
+
+The outsider does not ask. The word sounds like ordinary English, the call moves on, and the client holds the contract. Stopping a client to ask about a football term feels costly. The gap stays silent on both sides.
+
+Textbooks do not close the gap. Most of the world learns English from text: school books, grammar, formal writing. Idiom and slang rarely reach those books. People learn them by living in the place. A developer with strong textbook English still meets "punt" for the first time on the call.
+
+Home ground does not close it either. The team in Chennai sits in its own city and still works in the client's vocabulary. Vocabulary follows the business. The side holding the larger market sets the words, and the side seeking the work learns them. This is economics, not arrogance.
+
+Neither person is wrong. Circumstances produce the gap: where the industry grew, and where its buyers are. The pattern is not American. If the economic center of an industry sits in Bengaluru, Shenzhen, or Seoul for the next hundred years, expect its vocabulary to fill with local sport, local food, and local history. An engineer from Dallas will join the call and nod. The roles swap. The mechanism stays.
+
+The aim of this paper is understanding in both directions. Speakers learn which of their words carry a local picture. Listeners learn the picture, or learn to ask. Both sides then communicate with less guessing.
 
 ## 3. Related Work
 
@@ -503,7 +519,7 @@ Software engineering vocabulary is not culturally neutral. It grew in a specific
 
 This paper contributes four things. A taxonomy of 323 terms in 13 domains, printed in full, with a mental-model record for each validated term. A two-layer model in which the cultural layer reaches every developer raised outside the United States and the linguistic layer compounds for those working in a second language. A feedback loop explaining how AI turns a learnable barrier into an invisible one, with a first measurement. And five study designs open to anyone with a participant pool.
 
-The paper does not argue for replacing the vocabulary wholesale. It argues for awareness: what feels universal is often cultural, and what feels neutral is often the product of one place and one period.
+The paper does not argue for replacing the vocabulary wholesale. It argues for awareness: what feels universal is often cultural, and what feels neutral is often the product of one place and one period. Nobody in this account is wrong. The aim is for both sides to understand each other and communicate with less guessing.
 
 For me, learning to program meant absorbing a cultural curriculum without recognizing it. VB and C in English felt abstract, and the reason was never the English. For the next generation of developers in India, Brazil, Egypt, Nigeria, and Vietnam, it does not have to go the same way. The work begins with documentation. It continues with tooling. It succeeds when 47 million developers think clearly without translating through someone else's culture.
 

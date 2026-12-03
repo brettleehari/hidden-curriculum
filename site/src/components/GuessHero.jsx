@@ -125,7 +125,10 @@ export function ContributionsBand() {
           Every pioneering culture leaves its words behind. Tamil gave English <em>catamaran</em>. Persian scholarship gave <em>algorithm</em>. Japan gave <em>kanban</em>. America gave software its vocabulary.
         </p>
         <p className="mt-4 text-slate-700">
-          This project blames nobody. It marks where the words come from, so nobody has to guess.
+          Nobody is wrong here. An American client says the word on a call and believes it is plain English. The listener learned English from textbooks, where the word never appeared, and does not stop a client to ask.
+        </p>
+        <p className="mt-3 text-slate-700">
+          Vocabulary follows the business. If the largest buyers of software sat in Chennai, Shenzhen, or Seoul, the words would come from there, and an American would be the one guessing. This project marks where the words come from, so both sides understand each other.
         </p>
       </div>
     </section>

@@ -30,6 +30,8 @@ American cultural metaphors embedded in software engineering terminology, with t
 
 An American meets a software term and a picture is already there. The picture teaches the meaning for free. Everyone else memorizes.
 
+Nobody is wrong here. A speaker believes the word is plain English. A listener who learned English from textbooks does not ask. Vocabulary follows the business, so the same would happen in reverse wherever an industry and its buyers concentrate. The dataset marks the pictures so both sides understand each other.
+
 Each row stores the picture (`source_image`), what it teaches (`image_teaches`), what a reader raised elsewhere sees instead (`outsider_reading`), and a one-line bridge for outsiders (`bridge_note`). Measured guess rates for both groups will fill the `intuition_gap` column once annotation runs.
 
 ## Current State
