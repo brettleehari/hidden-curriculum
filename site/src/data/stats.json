@@ -1,7 +1,7 @@
 {
-  "total": 322,
+  "total": 323,
   "validated": 33,
-  "candidates": 289,
+  "candidates": 290,
   "rejected": 0,
   "layer1": 27,
   "layer1Pct": 82,
@@ -112,8 +112,8 @@
       "id": 12,
       "name": "American Slang",
       "count": 0,
-      "candidates": 7,
-      "nextId": "SLANG-009"
+      "candidates": 8,
+      "nextId": "SLANG-010"
     },
     {
       "id": 13,

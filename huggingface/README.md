@@ -38,7 +38,7 @@ This block is generated from the master CSV on every sync.
 
 <!-- stats:start -->
 - Validated terms: 33
-- Candidate terms awaiting review: 289
+- Candidate terms awaiting review: 290
 - Terms with annotator measurements: 0
 
 The counts below are author-coded. One researcher assigned them. No annotator has tested them. Cite them as classifications, not findings.
@@ -67,7 +67,7 @@ Evidence coverage among validated terms:
 | 9. American Industrial Trades | 1 | 13 |
 | 10. Cybersecurity | 1 | 10 |
 | 11. American Hacker Subculture | 2 | 9 |
-| 12. American Slang | 0 | 7 |
+| 12. American Slang | 0 | 8 |
 | 13. AI and Machine Learning | 0 | 24 |
 <!-- stats:end -->
 
